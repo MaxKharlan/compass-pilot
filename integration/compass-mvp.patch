@@ -1,0 +1,148 @@
+diff --git a/app.py b/app.py
+index 6220191..70e7acd 100644
+--- a/app.py
++++ b/app.py
+@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
+ from reportlab.graphics.barcode.qr import QrCodeWidget
+ 
+ from db import BASE, CONFIG, connect, digest, initialize, password_hash, save_staff
++from rag_review import process_next_review
+ from notifications import EVENTS, alert_seconds, dispatch_notifications, target_seconds
+ 
+ FRONTEND = BASE / "frontend" / "dist"
+@@ -49,14 +50,28 @@ async def lifespan(_application):
+     initialize()
+     configure_staff_passwords()
+     worker = asyncio.create_task(notification_loop())
++    reviewer = asyncio.create_task(review_loop())
+     try:
+         yield
+     finally:
++        reviewer.cancel()
++        with suppress(asyncio.CancelledError):
++            await reviewer
+         worker.cancel()
+         with suppress(asyncio.CancelledError):
+             await worker
+ 
+ 
++async def review_loop():
++    while True:
++        try:
++            if await asyncio.to_thread(process_next_review):
++                continue
++        except Exception:
++            LOGGER.exception("RAG review worker failed")
++        await asyncio.sleep(1)
++
++
+ async def notification_loop():
+     while True:
+         try:
+@@ -292,6 +307,13 @@ def guest_message(payload: GuestMessage, request: Request, response: Response):
+         ticket = ensure_ticket(connection, token, now, topic)
+         check_open(ticket)
+         add_message(connection, ticket["id"], "guest", body, now, payload.request_id)
++        connection.execute(
++            """INSERT OR IGNORE INTO rag_reviews (ticket_id, message_id)
++               SELECT ticket_id, id FROM messages WHERE ticket_id = ? AND sender = 'guest'
++               AND request_id = ? AND id = (SELECT min(id) FROM messages
++                                            WHERE ticket_id = ? AND sender = 'guest')""",
++            (ticket["id"], payload.request_id, ticket["id"]),
++        )
+         return conversation(connection, ticket, guest=True)
+ 
+ 
+@@ -379,14 +401,15 @@ def queue(request: Request):
+     now = int(time.time())
+     with connect() as connection:
+         tickets = connection.execute(
+-            """SELECT tickets.*, (SELECT body FROM messages
++            """SELECT tickets.*, rag_reviews.level AS rag_level, rag_reviews.state AS rag_state, (SELECT body FROM messages
+                    WHERE ticket_id = tickets.id AND sender = 'guest' ORDER BY id DESC LIMIT 1) AS preview
+-               FROM tickets
++               FROM tickets LEFT JOIN rag_reviews ON rag_reviews.ticket_id = tickets.id
+                WHERE ? = 'coordinator' OR assigned_to IS NULL OR assigned_to = ?
+                ORDER BY closed_at IS NOT NULL, urgent DESC, created_at, id""",
+             (user["role"], user["username"]),
+         ).fetchall()
+-    rows = [{**serialize_ticket(ticket), "preview": ticket["preview"]} for ticket in tickets]
++    rows = [{**serialize_ticket(ticket), "preview": ticket["preview"],
++             "rag_level": ticket["rag_level"], "rag_state": ticket["rag_state"]} for ticket in tickets]
+     return {"tickets": rows, "now": now, "alert_seconds": alert_seconds(),
+             "target_seconds": target_seconds(), "instructions": lines("volunteer_instructions.txt")}
+ 
+diff --git a/db.py b/db.py
+index a47f28f..6f201b0 100644
+--- a/db.py
++++ b/db.py
+@@ -49,6 +49,12 @@ CREATE TABLE IF NOT EXISTS messages (
+     request_id TEXT NOT NULL,
+     UNIQUE(ticket_id, sender, request_id)
+ );
++CREATE TABLE IF NOT EXISTS rag_reviews (
++    ticket_id INTEGER PRIMARY KEY REFERENCES tickets(id),
++    message_id INTEGER NOT NULL REFERENCES messages(id),
++    state TEXT NOT NULL DEFAULT 'pending',
++    level INTEGER CHECK(level BETWEEN 1 AND 4)
++);
+ CREATE TABLE IF NOT EXISTS outbox (
+     id INTEGER PRIMARY KEY,
+     ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+diff --git a/frontend/src/Queue.jsx b/frontend/src/Queue.jsx
+index 977a576..b49b892 100644
+--- a/frontend/src/Queue.jsx
++++ b/frontend/src/Queue.jsx
+@@ -38,6 +38,10 @@ function TicketList({ queue, selected, filter, onSelect, onFilter, busy }) {
+                 <span className="ticket-topline"><strong>Обращение #{ticket.id}</strong><time>{timing}</time></span>
+                 <span className="ticket-preview">{ticket.preview ?? ticket.topic ?? "Запрошена срочная поддержка"}</span>
+                 <span className="ticket-tags">
++                  {ticket.rag_state && <span className="badge">
++                    {ticket.rag_level ? `Оценка RAG · ${ticket.rag_level}/4` :
++                      ticket.rag_state === "pending" ? "RAG оценивает" : "Нужна оценка волонтёра"}
++                  </span>}
+                   {Boolean(ticket.urgent) && <span className="badge critical">Срочно</span>}
+                   {overdue && <span className="badge wait">
+                     {age >= queue.target_seconds ? "Срок прочтения истёк" : "Долго ждёт"}
+diff --git a/rag_review.py b/rag_review.py
+new file mode 100644
+index 0000000..40440eb
+--- /dev/null
++++ b/rag_review.py
+@@ -0,0 +1,36 @@
++"""Local, staff-only first-message review for the single-process Compass MVP."""
++import json
++import os
++from http.client import HTTPException
++from urllib.request import Request, urlopen
++
++from db import connect
++
++
++def process_next_review():
++    with connect() as conn:
++        job = conn.execute(
++            """SELECT r.ticket_id, m.body FROM rag_reviews r JOIN messages m ON m.id = r.message_id
++               JOIN tickets t ON t.id = r.ticket_id
++               WHERE r.state = 'pending' AND t.closed_at IS NULL ORDER BY r.ticket_id LIMIT 1"""
++        ).fetchone()
++    if job is None:
++        return False
++
++    url = os.getenv("COMPASS_RAG_URL", "http://127.0.0.1:8000/triage")
++    level = None
++    try:
++        req = Request(url, data=json.dumps({"message": job["body"]}).encode(),
++                      headers={"Content-Type": "application/json"}, method="POST")
++        with urlopen(req, timeout=70) as response:
++            result = json.load(response)
++        if isinstance(result, dict) and result.get("status") in ("urgent_rule", "model_suggestion"):
++            candidate = result.get("urgency_level")
++            if type(candidate) is int and 1 <= candidate <= 4:
++                level = candidate
++    except (OSError, HTTPException, ValueError):
++        pass  # Keep the ticket visible for manual review.
++    with connect(write=True) as conn:
++        conn.execute("UPDATE rag_reviews SET level = ?, state = ? WHERE ticket_id = ? AND state = 'pending'",
++                     (level, "suggested" if level else "manual", job["ticket_id"]))
++    return True
