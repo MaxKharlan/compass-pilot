@@ -1,14 +1,14 @@
 diff --git a/app.py b/app.py
-index 6220191..70e7acd 100644
+index 6220191..f6c2b40 100644
 --- a/app.py
 +++ b/app.py
 @@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
  from reportlab.graphics.barcode.qr import QrCodeWidget
- 
+
  from db import BASE, CONFIG, connect, digest, initialize, password_hash, save_staff
 +from rag_review import process_next_review
  from notifications import EVENTS, alert_seconds, dispatch_notifications, target_seconds
- 
+
  FRONTEND = BASE / "frontend" / "dist"
 @@ -49,14 +50,28 @@ async def lifespan(_application):
      initialize()
@@ -24,8 +24,8 @@ index 6220191..70e7acd 100644
          worker.cancel()
          with suppress(asyncio.CancelledError):
              await worker
- 
- 
+
+
 +async def review_loop():
 +    while True:
 +        try:
@@ -39,21 +39,37 @@ index 6220191..70e7acd 100644
  async def notification_loop():
      while True:
          try:
-@@ -292,6 +307,13 @@ def guest_message(payload: GuestMessage, request: Request, response: Response):
+@@ -291,7 +306,12 @@ def guest_message(payload: GuestMessage, request: Request, response: Response):
+             topic = option["topic"]
          ticket = ensure_ticket(connection, token, now, topic)
          check_open(ticket)
-         add_message(connection, ticket["id"], "guest", body, now, payload.request_id)
-+        connection.execute(
-+            """INSERT OR IGNORE INTO rag_reviews (ticket_id, message_id)
-+               SELECT ticket_id, id FROM messages WHERE ticket_id = ? AND sender = 'guest'
-+               AND request_id = ? AND id = (SELECT min(id) FROM messages
-+                                            WHERE ticket_id = ? AND sender = 'guest')""",
-+            (ticket["id"], payload.request_id, ticket["id"]),
-+        )
+-        add_message(connection, ticket["id"], "guest", body, now, payload.request_id)
++        message = add_message(connection, ticket["id"], "guest", body, now, payload.request_id)
++        if message is not None:
++            connection.execute(
++                "INSERT INTO rag_reviews (ticket_id, message_id) VALUES (?, ?)",
++                (ticket["id"], message["id"]),
++            )
          return conversation(connection, ticket, guest=True)
- 
- 
-@@ -379,14 +401,15 @@ def queue(request: Request):
+
+
+@@ -317,11 +337,12 @@ def reset_chat(request: Request, response: Response):
+
+
+ def add_message(connection, ticket_id, sender, body, now, request_id):
+-    connection.execute(
++    return connection.execute(
+         """INSERT INTO messages (ticket_id, sender, body, sent_at, request_id)
+-           VALUES (?, ?, ?, ?, ?) ON CONFLICT(ticket_id, sender, request_id) DO NOTHING""",
++           VALUES (?, ?, ?, ?, ?) ON CONFLICT(ticket_id, sender, request_id) DO NOTHING
++           RETURNING id""",
+         (ticket_id, sender, body, now, request_id),
+-    )
++    ).fetchone()
+
+
+ def mark_urgent(connection, ticket_id, urgent, now, actor):
+@@ -379,14 +400,18 @@ def queue(request: Request):
      now = int(time.time())
      with connect() as connection:
          tickets = connection.execute(
@@ -61,7 +77,10 @@ index 6220191..70e7acd 100644
 +            """SELECT tickets.*, rag_reviews.level AS rag_level, rag_reviews.state AS rag_state, (SELECT body FROM messages
                     WHERE ticket_id = tickets.id AND sender = 'guest' ORDER BY id DESC LIMIT 1) AS preview
 -               FROM tickets
-+               FROM tickets LEFT JOIN rag_reviews ON rag_reviews.ticket_id = tickets.id
++               FROM tickets LEFT JOIN rag_reviews ON rag_reviews.message_id = (
++                   SELECT message_id FROM rag_reviews WHERE ticket_id = tickets.id
++                   ORDER BY message_id DESC LIMIT 1
++               )
                 WHERE ? = 'coordinator' OR assigned_to IS NULL OR assigned_to = ?
                 ORDER BY closed_at IS NOT NULL, urgent DESC, created_at, id""",
              (user["role"], user["username"]),
@@ -71,24 +90,62 @@ index 6220191..70e7acd 100644
 +             "rag_level": ticket["rag_level"], "rag_state": ticket["rag_state"]} for ticket in tickets]
      return {"tickets": rows, "now": now, "alert_seconds": alert_seconds(),
              "target_seconds": target_seconds(), "instructions": lines("volunteer_instructions.txt")}
- 
+
 diff --git a/db.py b/db.py
-index a47f28f..6f201b0 100644
+index f0ce9be..fbbe3c4 100644
 --- a/db.py
 +++ b/db.py
-@@ -49,6 +49,12 @@ CREATE TABLE IF NOT EXISTS messages (
-     request_id TEXT NOT NULL,
-     UNIQUE(ticket_id, sender, request_id)
- );
+@@ -10,6 +10,15 @@ import time
+ BASE = Path(__file__).resolve().parent
+ CONFIG = BASE / "config"
+
++RAG_REVIEWS_SCHEMA = """
 +CREATE TABLE IF NOT EXISTS rag_reviews (
-+    ticket_id INTEGER PRIMARY KEY REFERENCES tickets(id),
-+    message_id INTEGER NOT NULL REFERENCES messages(id),
++    message_id INTEGER PRIMARY KEY REFERENCES messages(id),
++    ticket_id INTEGER NOT NULL REFERENCES tickets(id),
 +    state TEXT NOT NULL DEFAULT 'pending',
 +    level INTEGER CHECK(level BETWEEN 1 AND 4)
-+);
- CREATE TABLE IF NOT EXISTS outbox (
-     id INTEGER PRIMARY KEY,
-     ticket_id INTEGER NOT NULL REFERENCES tickets(id),
++)
++"""
++
+ SCHEMA = """
+ CREATE TABLE IF NOT EXISTS staff (
+     username TEXT PRIMARY KEY,
+@@ -106,6 +115,7 @@ def initialize():
+         connection.executescript(SCHEMA)
+     options = json.loads((CONFIG / "quick_options.json").read_text(encoding="utf-8"))
+     with connect(write=True) as connection:
++        initialize_rag_reviews(connection)
+         connection.execute("DELETE FROM quick_options WHERE parent_id IS NOT NULL")
+         connection.execute("DELETE FROM quick_options")
+         for position, option in enumerate(options):
+@@ -115,6 +125,26 @@ def initialize():
+         connection.execute("DELETE FROM staff_sessions WHERE expires_at <= ?", (int(time.time()),))
+
+
++def initialize_rag_reviews(connection):
++    columns = connection.execute("PRAGMA table_info(rag_reviews)").fetchall()
++    legacy = any(column["name"] == "ticket_id" and column["pk"] for column in columns)
++    if legacy:
++        connection.execute("ALTER TABLE rag_reviews RENAME TO rag_reviews_legacy")
++    connection.execute(RAG_REVIEWS_SCHEMA)
++    if legacy:
++        connection.execute(
++            """INSERT INTO rag_reviews (message_id, ticket_id, state, level)
++               SELECT message_id, ticket_id, state, level FROM rag_reviews_legacy"""
++        )
++        connection.execute("DROP TABLE rag_reviews_legacy")
++    connection.execute(
++        "CREATE INDEX IF NOT EXISTS idx_rag_reviews_ticket ON rag_reviews(ticket_id, message_id DESC)"
++    )
++    connection.execute(
++        "CREATE INDEX IF NOT EXISTS idx_rag_reviews_pending ON rag_reviews(message_id) WHERE state = 'pending'"
++    )
++
++
+ def insert_option(connection, option, parent_id, position):
+     connection.execute(
+         "INSERT INTO quick_options VALUES (?, ?, ?, ?, ?)",
 diff --git a/frontend/src/Queue.jsx b/frontend/src/Queue.jsx
 index 977a576..b49b892 100644
 --- a/frontend/src/Queue.jsx
@@ -106,11 +163,11 @@ index 977a576..b49b892 100644
                      {age >= queue.target_seconds ? "Срок прочтения истёк" : "Долго ждёт"}
 diff --git a/rag_review.py b/rag_review.py
 new file mode 100644
-index 0000000..40440eb
+index 0000000..6c886b4
 --- /dev/null
 +++ b/rag_review.py
-@@ -0,0 +1,36 @@
-+"""Local, staff-only first-message review for the single-process Compass MVP."""
+@@ -0,0 +1,37 @@
++"""Local, staff-only review of new guest messages in Compass."""
 +import json
 +import os
 +from http.client import HTTPException
@@ -122,9 +179,8 @@ index 0000000..40440eb
 +def process_next_review():
 +    with connect() as conn:
 +        job = conn.execute(
-+            """SELECT r.ticket_id, m.body FROM rag_reviews r JOIN messages m ON m.id = r.message_id
-+               JOIN tickets t ON t.id = r.ticket_id
-+               WHERE r.state = 'pending' AND t.closed_at IS NULL ORDER BY r.ticket_id LIMIT 1"""
++            """SELECT r.message_id, m.body FROM rag_reviews r JOIN messages m ON m.id = r.message_id
++               WHERE r.state = 'pending' ORDER BY r.message_id LIMIT 1"""
 +        ).fetchone()
 +    if job is None:
 +        return False
@@ -143,6 +199,8 @@ index 0000000..40440eb
 +    except (OSError, HTTPException, ValueError):
 +        pass  # Keep the ticket visible for manual review.
 +    with connect(write=True) as conn:
-+        conn.execute("UPDATE rag_reviews SET level = ?, state = ? WHERE ticket_id = ? AND state = 'pending'",
-+                     (level, "suggested" if level else "manual", job["ticket_id"]))
++        conn.execute(
++            "UPDATE rag_reviews SET level = ?, state = ? WHERE message_id = ? AND state = 'pending'",
++            (level, "suggested" if level is not None else "manual", job["message_id"]),
++        )
 +    return True
