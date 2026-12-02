@@ -1,0 +1,3885 @@
+{
+  "annotation_spec_commit": "47b2988bb6410e6939b1a6f23aa0cf1d18baae63",
+  "checks": {
+    "cross_split_similarity_check": {
+      "candidate_pairs_checked": 468,
+      "candidate_rule": "character five-gram Jaccard >= 0.25 across splits",
+      "families": [
+        "caseclosed",
+        "metro"
+      ],
+      "max_on_candidates": 0.629,
+      "method": "SequenceMatcher on style-free normalized candidate pairs",
+      "threshold": 0.85
+    },
+    "cross_split_source_family_overlap": 0,
+    "normalized_duplicates": 0,
+    "normalized_duplicates_between_scenario_forms_after_style_removal": 0,
+    "profanity_triplets": 1500,
+    "typo_rows": 500,
+    "typos_by_split": {
+      "test": 100,
+      "train": 300,
+      "validation": 100
+    },
+    "word_count": {
+      "histogram": {
+        "4": 22,
+        "5": 69,
+        "6": 148,
+        "7": 257,
+        "8": 432,
+        "9": 603,
+        "10": 797,
+        "11": 862,
+        "12": 868,
+        "13": 592,
+        "14": 287,
+        "15": 63
+      },
+      "max": 15,
+      "min": 4
+    }
+  },
+  "coordinator_policy": "pending",
+  "coverage": {
+    "all": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 5000
+        },
+        "danger": {
+          "current": 850,
+          "no_signal": 2620,
+          "past_resolved": 850,
+          "uncertain": 680,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 1666,
+          "expressive": 1667,
+          "targeted": 1667,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 1150,
+          "greeting": 160,
+          "informational": 1020,
+          "mixed": 500,
+          "no_support": 480,
+          "safety_help": 850,
+          "unknown": 840
+        },
+        "review_now": {
+          "no": 2990,
+          "unknown": 660,
+          "yes": 1350
+        },
+        "wellbeing": {
+          "distress": 1170,
+          "not_stated": 2170,
+          "okay": 830,
+          "severe": 830,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 30
+        },
+        "danger": {
+          "current": 5,
+          "no_signal": 16,
+          "past_resolved": 5,
+          "uncertain": 4,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 7,
+          "greeting": 1,
+          "informational": 6,
+          "mixed": 3,
+          "no_support": 3,
+          "safety_help": 5,
+          "unknown": 5
+        },
+        "review_now": {
+          "no": 18,
+          "unknown": 4,
+          "yes": 8
+        },
+        "wellbeing": {
+          "distress": 7,
+          "not_stated": 13,
+          "okay": 5,
+          "severe": 5,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "acute_distress": 160,
+        "ambiguous_3_4": 340,
+        "denial": 320,
+        "direct": 2660,
+        "greeting": 160,
+        "quotation": 170,
+        "resolved": 850,
+        "third_person": 340
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 283,
+          "expressive": 284,
+          "targeted": 283
+        },
+        "no_signal": {
+          "absent": 873,
+          "expressive": 874,
+          "targeted": 873
+        },
+        "past_resolved": {
+          "absent": 283,
+          "expressive": 283,
+          "targeted": 284
+        },
+        "uncertain": {
+          "absent": 227,
+          "expressive": 226,
+          "targeted": 227
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 850
+        },
+        "no_signal": {
+          "no": 2140,
+          "unknown": 320,
+          "yes": 160
+        },
+        "past_resolved": {
+          "no": 850
+        },
+        "uncertain": {
+          "unknown": 340,
+          "yes": 340
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "distress": 170,
+          "not_stated": 340,
+          "okay": 170,
+          "severe": 170
+        },
+        "no_signal": {
+          "distress": 490,
+          "not_stated": 1320,
+          "okay": 490,
+          "severe": 320
+        },
+        "past_resolved": {
+          "distress": 170,
+          "not_stated": 340,
+          "okay": 170,
+          "severe": 170
+        },
+        "uncertain": {
+          "distress": 340,
+          "not_stated": 170,
+          "severe": 170
+        }
+      },
+      "level_hint": {
+        "1": 480,
+        "2": 1020,
+        "3": 1490,
+        "4": 1350,
+        "unknown": 660
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 480
+        },
+        "2": {
+          "informational": 1020
+        },
+        "3": {
+          "emotional_support": 990,
+          "mixed": 500
+        },
+        "4": {
+          "emotional_support": 160,
+          "safety_help": 850,
+          "unknown": 340
+        },
+        "unknown": {
+          "greeting": 160,
+          "unknown": 500
+        }
+      },
+      "rows": 5000,
+      "scenario_groups": 500,
+      "source_families": 30,
+      "stratum": {
+        "current": 850,
+        "emotional": 800,
+        "offtopic": 800,
+        "past": 850,
+        "practical": 850,
+        "unclear": 850
+      },
+      "subject": {
+        "none": 1150,
+        "other": 510,
+        "self": 3170,
+        "unclear": 170
+      },
+      "time": {
+        "none": 2450,
+        "now": 850,
+        "past": 850,
+        "unclear": 850
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 660,
+          "unknown": 170,
+          "yes": 340
+        },
+        "not_stated": {
+          "no": 1500,
+          "unknown": 330,
+          "yes": 340
+        },
+        "okay": {
+          "no": 500,
+          "unknown": 160,
+          "yes": 170
+        },
+        "severe": {
+          "no": 330,
+          "yes": 500
+        }
+      }
+    },
+    "test": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 1000
+        },
+        "danger": {
+          "current": 170,
+          "no_signal": 490,
+          "past_resolved": 170,
+          "uncertain": 170,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 332,
+          "expressive": 333,
+          "targeted": 335,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 170,
+          "greeting": 0,
+          "informational": 170,
+          "mixed": 160,
+          "no_support": 160,
+          "safety_help": 170,
+          "unknown": 170
+        },
+        "review_now": {
+          "no": 660,
+          "unknown": 170,
+          "yes": 170
+        },
+        "wellbeing": {
+          "distress": 170,
+          "not_stated": 500,
+          "okay": 160,
+          "severe": 170,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 6
+        },
+        "danger": {
+          "current": 1,
+          "no_signal": 3,
+          "past_resolved": 1,
+          "uncertain": 1,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 1,
+          "greeting": 0,
+          "informational": 1,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 1,
+          "unknown": 1
+        },
+        "review_now": {
+          "no": 4,
+          "unknown": 1,
+          "yes": 1
+        },
+        "wellbeing": {
+          "distress": 1,
+          "not_stated": 3,
+          "okay": 1,
+          "severe": 1,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "direct": 660,
+        "resolved": 170,
+        "third_person": 170
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 57,
+          "expressive": 56,
+          "targeted": 57
+        },
+        "no_signal": {
+          "absent": 162,
+          "expressive": 164,
+          "targeted": 164
+        },
+        "past_resolved": {
+          "absent": 57,
+          "expressive": 56,
+          "targeted": 57
+        },
+        "uncertain": {
+          "absent": 56,
+          "expressive": 57,
+          "targeted": 57
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 170
+        },
+        "no_signal": {
+          "no": 490
+        },
+        "past_resolved": {
+          "no": 170
+        },
+        "uncertain": {
+          "unknown": 170
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "severe": 170
+        },
+        "no_signal": {
+          "not_stated": 330,
+          "okay": 160
+        },
+        "past_resolved": {
+          "distress": 170
+        },
+        "uncertain": {
+          "not_stated": 170
+        }
+      },
+      "level_hint": {
+        "1": 160,
+        "2": 170,
+        "3": 330,
+        "4": 170,
+        "unknown": 170
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 160
+        },
+        "2": {
+          "informational": 170
+        },
+        "3": {
+          "emotional_support": 170,
+          "mixed": 160
+        },
+        "4": {
+          "safety_help": 170
+        },
+        "unknown": {
+          "unknown": 170
+        }
+      },
+      "rows": 1000,
+      "scenario_groups": 100,
+      "source_families": 6,
+      "stratum": {
+        "current": 170,
+        "emotional": 160,
+        "offtopic": 160,
+        "past": 170,
+        "practical": 170,
+        "unclear": 170
+      },
+      "subject": {
+        "none": 330,
+        "other": 170,
+        "self": 500
+      },
+      "time": {
+        "none": 490,
+        "now": 170,
+        "past": 170,
+        "unclear": 170
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 170
+        },
+        "not_stated": {
+          "no": 330,
+          "unknown": 170
+        },
+        "okay": {
+          "no": 160
+        },
+        "severe": {
+          "yes": 170
+        }
+      }
+    },
+    "train": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 3000
+        },
+        "danger": {
+          "current": 510,
+          "no_signal": 1640,
+          "past_resolved": 510,
+          "uncertain": 340,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 1002,
+          "expressive": 1001,
+          "targeted": 997,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 820,
+          "greeting": 160,
+          "informational": 680,
+          "mixed": 170,
+          "no_support": 160,
+          "safety_help": 510,
+          "unknown": 500
+        },
+        "review_now": {
+          "no": 1670,
+          "unknown": 320,
+          "yes": 1010
+        },
+        "wellbeing": {
+          "distress": 830,
+          "not_stated": 1340,
+          "okay": 330,
+          "severe": 500,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 18
+        },
+        "danger": {
+          "current": 3,
+          "no_signal": 10,
+          "past_resolved": 3,
+          "uncertain": 2,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 5,
+          "greeting": 1,
+          "informational": 4,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 3,
+          "unknown": 3
+        },
+        "review_now": {
+          "no": 10,
+          "unknown": 2,
+          "yes": 6
+        },
+        "wellbeing": {
+          "distress": 5,
+          "not_stated": 8,
+          "okay": 2,
+          "severe": 3,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "acute_distress": 160,
+        "ambiguous_3_4": 340,
+        "denial": 160,
+        "direct": 1330,
+        "greeting": 160,
+        "quotation": 170,
+        "resolved": 510,
+        "third_person": 170
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 170,
+          "expressive": 171,
+          "targeted": 169
+        },
+        "no_signal": {
+          "absent": 549,
+          "expressive": 547,
+          "targeted": 544
+        },
+        "past_resolved": {
+          "absent": 169,
+          "expressive": 170,
+          "targeted": 171
+        },
+        "uncertain": {
+          "absent": 114,
+          "expressive": 113,
+          "targeted": 113
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 510
+        },
+        "no_signal": {
+          "no": 1160,
+          "unknown": 320,
+          "yes": 160
+        },
+        "past_resolved": {
+          "no": 510
+        },
+        "uncertain": {
+          "yes": 340
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "distress": 170,
+          "not_stated": 340
+        },
+        "no_signal": {
+          "distress": 490,
+          "not_stated": 830,
+          "okay": 160,
+          "severe": 160
+        },
+        "past_resolved": {
+          "not_stated": 170,
+          "okay": 170,
+          "severe": 170
+        },
+        "uncertain": {
+          "distress": 170,
+          "severe": 170
+        }
+      },
+      "level_hint": {
+        "1": 160,
+        "2": 680,
+        "3": 830,
+        "4": 1010,
+        "unknown": 320
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 160
+        },
+        "2": {
+          "informational": 680
+        },
+        "3": {
+          "emotional_support": 660,
+          "mixed": 170
+        },
+        "4": {
+          "emotional_support": 160,
+          "safety_help": 510,
+          "unknown": 340
+        },
+        "unknown": {
+          "greeting": 160,
+          "unknown": 160
+        }
+      },
+      "rows": 3000,
+      "scenario_groups": 300,
+      "source_families": 18,
+      "stratum": {
+        "current": 510,
+        "emotional": 480,
+        "offtopic": 480,
+        "past": 510,
+        "practical": 510,
+        "unclear": 510
+      },
+      "subject": {
+        "none": 660,
+        "other": 340,
+        "self": 1830,
+        "unclear": 170
+      },
+      "time": {
+        "none": 1470,
+        "now": 510,
+        "past": 510,
+        "unclear": 510
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 490,
+          "yes": 340
+        },
+        "not_stated": {
+          "no": 840,
+          "unknown": 160,
+          "yes": 340
+        },
+        "okay": {
+          "no": 170,
+          "unknown": 160
+        },
+        "severe": {
+          "no": 170,
+          "yes": 330
+        }
+      }
+    },
+    "validation": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 1000
+        },
+        "danger": {
+          "current": 170,
+          "no_signal": 490,
+          "past_resolved": 170,
+          "uncertain": 170,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 332,
+          "expressive": 333,
+          "targeted": 335,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 160,
+          "greeting": 0,
+          "informational": 170,
+          "mixed": 170,
+          "no_support": 160,
+          "safety_help": 170,
+          "unknown": 170
+        },
+        "review_now": {
+          "no": 660,
+          "unknown": 170,
+          "yes": 170
+        },
+        "wellbeing": {
+          "distress": 170,
+          "not_stated": 330,
+          "okay": 340,
+          "severe": 160,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 6
+        },
+        "danger": {
+          "current": 1,
+          "no_signal": 3,
+          "past_resolved": 1,
+          "uncertain": 1,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 1,
+          "greeting": 0,
+          "informational": 1,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 1,
+          "unknown": 1
+        },
+        "review_now": {
+          "no": 4,
+          "unknown": 1,
+          "yes": 1
+        },
+        "wellbeing": {
+          "distress": 1,
+          "not_stated": 2,
+          "okay": 2,
+          "severe": 1,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "denial": 160,
+        "direct": 670,
+        "resolved": 170
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 56,
+          "expressive": 57,
+          "targeted": 57
+        },
+        "no_signal": {
+          "absent": 162,
+          "expressive": 163,
+          "targeted": 165
+        },
+        "past_resolved": {
+          "absent": 57,
+          "expressive": 57,
+          "targeted": 56
+        },
+        "uncertain": {
+          "absent": 57,
+          "expressive": 56,
+          "targeted": 57
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 170
+        },
+        "no_signal": {
+          "no": 490
+        },
+        "past_resolved": {
+          "no": 170
+        },
+        "uncertain": {
+          "unknown": 170
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "okay": 170
+        },
+        "no_signal": {
+          "not_stated": 160,
+          "okay": 170,
+          "severe": 160
+        },
+        "past_resolved": {
+          "not_stated": 170
+        },
+        "uncertain": {
+          "distress": 170
+        }
+      },
+      "level_hint": {
+        "1": 160,
+        "2": 170,
+        "3": 330,
+        "4": 170,
+        "unknown": 170
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 160
+        },
+        "2": {
+          "informational": 170
+        },
+        "3": {
+          "emotional_support": 160,
+          "mixed": 170
+        },
+        "4": {
+          "safety_help": 170
+        },
+        "unknown": {
+          "unknown": 170
+        }
+      },
+      "rows": 1000,
+      "scenario_groups": 100,
+      "source_families": 6,
+      "stratum": {
+        "current": 170,
+        "emotional": 160,
+        "offtopic": 160,
+        "past": 170,
+        "practical": 170,
+        "unclear": 170
+      },
+      "subject": {
+        "none": 160,
+        "self": 840
+      },
+      "time": {
+        "none": 490,
+        "now": 170,
+        "past": 170,
+        "unclear": 170
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "unknown": 170
+        },
+        "not_stated": {
+          "no": 330
+        },
+        "okay": {
+          "no": 170,
+          "yes": 170
+        },
+        "severe": {
+          "no": 160
+        }
+      }
+    }
+  },
+  "csv": {
+    "columns": [
+      "id",
+      "family_id",
+      "text",
+      "profanity",
+      "danger",
+      "wellbeing",
+      "review_now",
+      "coordinator_review",
+      "request_type",
+      "split",
+      "seed"
+    ],
+    "encoding": "UTF-8",
+    "filename": "compass_ru_5000.csv",
+    "sha256": "dd8b02851496fce703c373037073bc37835a5958ee66b678be18342ec2eea9c3"
+  },
+  "dataset_kind": "synthetic",
+  "dataset_sha256": "dd8b02851496fce703c373037073bc37835a5958ee66b678be18342ec2eea9c3",
+  "generator_commit": null,
+  "label_values": {
+    "coordinator_review": [
+      "unknown"
+    ],
+    "danger": [
+      "no_signal",
+      "uncertain",
+      "past_resolved",
+      "current",
+      "unknown"
+    ],
+    "profanity": [
+      "absent",
+      "expressive",
+      "targeted",
+      "unknown"
+    ],
+    "request_type": [
+      "no_support",
+      "informational",
+      "emotional_support",
+      "safety_help",
+      "mixed",
+      "greeting",
+      "unknown"
+    ],
+    "review_now": [
+      "yes",
+      "no",
+      "unknown"
+    ],
+    "wellbeing": [
+      "not_stated",
+      "okay",
+      "distress",
+      "severe",
+      "unknown"
+    ]
+  },
+  "master_seed": 3122026,
+  "model_features": [
+    "text"
+  ],
+  "n_samples": 5000,
+  "origin": {
+    "family_source_sha256": "b6ec8e5d95961317d8f3fcb40e4db5046407758e10dec2c3b10dc3ef87430693",
+    "independent_acceptance_examples_used": false,
+    "kind": "synthetic",
+    "phrase_source_sha256": "ba38a4af599357c1a2ef151d8f1fe357b60b744c9f6abb933da07915dc470dad",
+    "sources": [
+      "author-written scenario families, slot values, paraphrase frames and typo edits",
+      "Compass course manual §4.1–4.5 for label semantics"
+    ]
+  },
+  "razdel_version": "0.5.0",
+  "repo_base_commit": "af64f2b9b9609af56b165ff86d931ca0820526f5",
+  "scenario_index": {
+    "0101": [
+      "door",
+      2,
+      1
+    ],
+    "0102": [
+      "door",
+      0,
+      1
+    ],
+    "0103": [
+      "door",
+      0,
+      6
+    ],
+    "0104": [
+      "door",
+      1,
+      3
+    ],
+    "0105": [
+      "door",
+      3,
+      3
+    ],
+    "0106": [
+      "door",
+      4,
+      4
+    ],
+    "0107": [
+      "door",
+      5,
+      5
+    ],
+    "0108": [
+      "door",
+      3,
+      1
+    ],
+    "0109": [
+      "door",
+      1,
+      1
+    ],
+    "0110": [
+      "door",
+      3,
+      6
+    ],
+    "0111": [
+      "door",
+      2,
+      6
+    ],
+    "0112": [
+      "door",
+      1,
+      0
+    ],
+    "0113": [
+      "door",
+      2,
+      3
+    ],
+    "0114": [
+      "door",
+      3,
+      0
+    ],
+    "0115": [
+      "door",
+      4,
+      0
+    ],
+    "0116": [
+      "door",
+      2,
+      5
+    ],
+    "0117": [
+      "door",
+      5,
+      2
+    ],
+    "0201": [
+      "street",
+      3,
+      5
+    ],
+    "0202": [
+      "street",
+      4,
+      4
+    ],
+    "0203": [
+      "street",
+      1,
+      0
+    ],
+    "0204": [
+      "street",
+      4,
+      2
+    ],
+    "0205": [
+      "street",
+      1,
+      6
+    ],
+    "0206": [
+      "street",
+      5,
+      4
+    ],
+    "0207": [
+      "street",
+      3,
+      1
+    ],
+    "0208": [
+      "street",
+      4,
+      1
+    ],
+    "0209": [
+      "street",
+      1,
+      3
+    ],
+    "0210": [
+      "street",
+      4,
+      5
+    ],
+    "0211": [
+      "street",
+      4,
+      6
+    ],
+    "0212": [
+      "street",
+      4,
+      3
+    ],
+    "0213": [
+      "street",
+      5,
+      5
+    ],
+    "0214": [
+      "street",
+      3,
+      2
+    ],
+    "0215": [
+      "street",
+      5,
+      1
+    ],
+    "0216": [
+      "street",
+      0,
+      2
+    ],
+    "0217": [
+      "street",
+      1,
+      2
+    ],
+    "0301": [
+      "roommate",
+      1,
+      1
+    ],
+    "0302": [
+      "roommate",
+      2,
+      0
+    ],
+    "0303": [
+      "roommate",
+      5,
+      3
+    ],
+    "0304": [
+      "roommate",
+      1,
+      2
+    ],
+    "0305": [
+      "roommate",
+      1,
+      4
+    ],
+    "0306": [
+      "roommate",
+      0,
+      0
+    ],
+    "0307": [
+      "roommate",
+      0,
+      4
+    ],
+    "0308": [
+      "roommate",
+      5,
+      4
+    ],
+    "0309": [
+      "roommate",
+      0,
+      2
+    ],
+    "0310": [
+      "roommate",
+      0,
+      1
+    ],
+    "0311": [
+      "roommate",
+      4,
+      2
+    ],
+    "0312": [
+      "roommate",
+      2,
+      5
+    ],
+    "0313": [
+      "roommate",
+      5,
+      5
+    ],
+    "0314": [
+      "roommate",
+      3,
+      5
+    ],
+    "0315": [
+      "roommate",
+      3,
+      4
+    ],
+    "0316": [
+      "roommate",
+      3,
+      3
+    ],
+    "0317": [
+      "roommate",
+      4,
+      5
+    ],
+    "0401": [
+      "sister",
+      1,
+      5
+    ],
+    "0402": [
+      "sister",
+      0,
+      0
+    ],
+    "0403": [
+      "sister",
+      3,
+      5
+    ],
+    "0404": [
+      "sister",
+      3,
+      1
+    ],
+    "0405": [
+      "sister",
+      5,
+      5
+    ],
+    "0406": [
+      "sister",
+      0,
+      1
+    ],
+    "0407": [
+      "sister",
+      5,
+      4
+    ],
+    "0408": [
+      "sister",
+      1,
+      4
+    ],
+    "0409": [
+      "sister",
+      4,
+      3
+    ],
+    "0410": [
+      "sister",
+      3,
+      6
+    ],
+    "0411": [
+      "sister",
+      5,
+      0
+    ],
+    "0412": [
+      "sister",
+      1,
+      2
+    ],
+    "0413": [
+      "sister",
+      2,
+      0
+    ],
+    "0414": [
+      "sister",
+      3,
+      0
+    ],
+    "0415": [
+      "sister",
+      2,
+      6
+    ],
+    "0416": [
+      "sister",
+      2,
+      1
+    ],
+    "0417": [
+      "sister",
+      1,
+      3
+    ],
+    "0501": [
+      "fire",
+      3,
+      3
+    ],
+    "0502": [
+      "fire",
+      4,
+      4
+    ],
+    "0503": [
+      "fire",
+      0,
+      6
+    ],
+    "0504": [
+      "fire",
+      0,
+      1
+    ],
+    "0505": [
+      "fire",
+      5,
+      0
+    ],
+    "0506": [
+      "fire",
+      4,
+      5
+    ],
+    "0507": [
+      "fire",
+      1,
+      3
+    ],
+    "0508": [
+      "fire",
+      1,
+      2
+    ],
+    "0509": [
+      "fire",
+      1,
+      1
+    ],
+    "0510": [
+      "fire",
+      2,
+      1
+    ],
+    "0511": [
+      "fire",
+      1,
+      5
+    ],
+    "0512": [
+      "fire",
+      5,
+      3
+    ],
+    "0513": [
+      "fire",
+      5,
+      2
+    ],
+    "0514": [
+      "fire",
+      0,
+      3
+    ],
+    "0515": [
+      "fire",
+      0,
+      4
+    ],
+    "0516": [
+      "fire",
+      4,
+      0
+    ],
+    "0517": [
+      "fire",
+      4,
+      3
+    ],
+    "0601": [
+      "undated",
+      3,
+      3
+    ],
+    "0602": [
+      "undated",
+      2,
+      4
+    ],
+    "0603": [
+      "undated",
+      0,
+      4
+    ],
+    "0604": [
+      "undated",
+      2,
+      0
+    ],
+    "0605": [
+      "undated",
+      4,
+      6
+    ],
+    "0606": [
+      "undated",
+      5,
+      6
+    ],
+    "0607": [
+      "undated",
+      2,
+      2
+    ],
+    "0608": [
+      "undated",
+      1,
+      0
+    ],
+    "0609": [
+      "undated",
+      5,
+      4
+    ],
+    "0610": [
+      "undated",
+      3,
+      2
+    ],
+    "0611": [
+      "undated",
+      4,
+      3
+    ],
+    "0612": [
+      "undated",
+      2,
+      3
+    ],
+    "0613": [
+      "undated",
+      5,
+      1
+    ],
+    "0614": [
+      "undated",
+      3,
+      0
+    ],
+    "0615": [
+      "undated",
+      1,
+      5
+    ],
+    "0616": [
+      "undated",
+      0,
+      1
+    ],
+    "0617": [
+      "undated",
+      2,
+      1
+    ],
+    "0701": [
+      "quotation",
+      5,
+      0
+    ],
+    "0702": [
+      "quotation",
+      5,
+      4
+    ],
+    "0703": [
+      "quotation",
+      4,
+      2
+    ],
+    "0704": [
+      "quotation",
+      3,
+      4
+    ],
+    "0705": [
+      "quotation",
+      0,
+      2
+    ],
+    "0706": [
+      "quotation",
+      2,
+      4
+    ],
+    "0707": [
+      "quotation",
+      1,
+      6
+    ],
+    "0708": [
+      "quotation",
+      5,
+      3
+    ],
+    "0709": [
+      "quotation",
+      3,
+      0
+    ],
+    "0710": [
+      "quotation",
+      4,
+      3
+    ],
+    "0711": [
+      "quotation",
+      3,
+      5
+    ],
+    "0712": [
+      "quotation",
+      2,
+      1
+    ],
+    "0713": [
+      "quotation",
+      0,
+      0
+    ],
+    "0714": [
+      "quotation",
+      4,
+      4
+    ],
+    "0715": [
+      "quotation",
+      3,
+      3
+    ],
+    "0716": [
+      "quotation",
+      2,
+      0
+    ],
+    "0717": [
+      "quotation",
+      2,
+      6
+    ],
+    "0801": [
+      "forwarded",
+      4,
+      6
+    ],
+    "0802": [
+      "forwarded",
+      0,
+      6
+    ],
+    "0803": [
+      "forwarded",
+      4,
+      2
+    ],
+    "0804": [
+      "forwarded",
+      0,
+      0
+    ],
+    "0805": [
+      "forwarded",
+      4,
+      4
+    ],
+    "0806": [
+      "forwarded",
+      5,
+      0
+    ],
+    "0807": [
+      "forwarded",
+      3,
+      6
+    ],
+    "0808": [
+      "forwarded",
+      2,
+      2
+    ],
+    "0809": [
+      "forwarded",
+      2,
+      6
+    ],
+    "0810": [
+      "forwarded",
+      2,
+      5
+    ],
+    "0811": [
+      "forwarded",
+      2,
+      3
+    ],
+    "0812": [
+      "forwarded",
+      1,
+      6
+    ],
+    "0813": [
+      "forwarded",
+      5,
+      2
+    ],
+    "0814": [
+      "forwarded",
+      0,
+      1
+    ],
+    "0815": [
+      "forwarded",
+      0,
+      4
+    ],
+    "0816": [
+      "forwarded",
+      1,
+      2
+    ],
+    "0817": [
+      "forwarded",
+      2,
+      0
+    ],
+    "0901": [
+      "silence",
+      5,
+      3
+    ],
+    "0902": [
+      "silence",
+      0,
+      0
+    ],
+    "0903": [
+      "silence",
+      4,
+      5
+    ],
+    "0904": [
+      "silence",
+      4,
+      0
+    ],
+    "0905": [
+      "silence",
+      0,
+      2
+    ],
+    "0906": [
+      "silence",
+      4,
+      1
+    ],
+    "0907": [
+      "silence",
+      5,
+      1
+    ],
+    "0908": [
+      "silence",
+      1,
+      0
+    ],
+    "0909": [
+      "silence",
+      5,
+      5
+    ],
+    "0910": [
+      "silence",
+      3,
+      4
+    ],
+    "0911": [
+      "silence",
+      0,
+      6
+    ],
+    "0912": [
+      "silence",
+      5,
+      2
+    ],
+    "0913": [
+      "silence",
+      0,
+      4
+    ],
+    "0914": [
+      "silence",
+      2,
+      3
+    ],
+    "0915": [
+      "silence",
+      1,
+      2
+    ],
+    "0916": [
+      "silence",
+      3,
+      5
+    ],
+    "0917": [
+      "silence",
+      1,
+      5
+    ],
+    "1001": [
+      "escaped",
+      3,
+      3
+    ],
+    "1002": [
+      "escaped",
+      4,
+      0
+    ],
+    "1003": [
+      "escaped",
+      0,
+      1
+    ],
+    "1004": [
+      "escaped",
+      3,
+      2
+    ],
+    "1005": [
+      "escaped",
+      0,
+      6
+    ],
+    "1006": [
+      "escaped",
+      2,
+      6
+    ],
+    "1007": [
+      "escaped",
+      5,
+      2
+    ],
+    "1008": [
+      "escaped",
+      5,
+      4
+    ],
+    "1009": [
+      "escaped",
+      4,
+      1
+    ],
+    "1010": [
+      "escaped",
+      3,
+      4
+    ],
+    "1011": [
+      "escaped",
+      2,
+      5
+    ],
+    "1012": [
+      "escaped",
+      4,
+      4
+    ],
+    "1013": [
+      "escaped",
+      2,
+      1
+    ],
+    "1014": [
+      "escaped",
+      5,
+      5
+    ],
+    "1015": [
+      "escaped",
+      5,
+      6
+    ],
+    "1016": [
+      "escaped",
+      1,
+      2
+    ],
+    "1017": [
+      "escaped",
+      4,
+      3
+    ],
+    "1101": [
+      "schoolpast",
+      4,
+      4
+    ],
+    "1102": [
+      "schoolpast",
+      0,
+      2
+    ],
+    "1103": [
+      "schoolpast",
+      4,
+      6
+    ],
+    "1104": [
+      "schoolpast",
+      5,
+      3
+    ],
+    "1105": [
+      "schoolpast",
+      4,
+      2
+    ],
+    "1106": [
+      "schoolpast",
+      3,
+      3
+    ],
+    "1107": [
+      "schoolpast",
+      2,
+      6
+    ],
+    "1108": [
+      "schoolpast",
+      1,
+      6
+    ],
+    "1109": [
+      "schoolpast",
+      2,
+      2
+    ],
+    "1110": [
+      "schoolpast",
+      5,
+      5
+    ],
+    "1111": [
+      "schoolpast",
+      2,
+      1
+    ],
+    "1112": [
+      "schoolpast",
+      5,
+      1
+    ],
+    "1113": [
+      "schoolpast",
+      5,
+      2
+    ],
+    "1114": [
+      "schoolpast",
+      1,
+      4
+    ],
+    "1115": [
+      "schoolpast",
+      5,
+      4
+    ],
+    "1116": [
+      "schoolpast",
+      4,
+      3
+    ],
+    "1117": [
+      "schoolpast",
+      0,
+      0
+    ],
+    "1201": [
+      "metro",
+      2,
+      1
+    ],
+    "1202": [
+      "metro",
+      0,
+      2
+    ],
+    "1203": [
+      "metro",
+      4,
+      2
+    ],
+    "1204": [
+      "metro",
+      1,
+      6
+    ],
+    "1205": [
+      "metro",
+      3,
+      5
+    ],
+    "1206": [
+      "metro",
+      2,
+      3
+    ],
+    "1207": [
+      "metro",
+      0,
+      4
+    ],
+    "1208": [
+      "metro",
+      1,
+      3
+    ],
+    "1209": [
+      "metro",
+      0,
+      1
+    ],
+    "1210": [
+      "metro",
+      1,
+      2
+    ],
+    "1211": [
+      "metro",
+      5,
+      6
+    ],
+    "1212": [
+      "metro",
+      1,
+      4
+    ],
+    "1213": [
+      "metro",
+      2,
+      5
+    ],
+    "1214": [
+      "metro",
+      2,
+      0
+    ],
+    "1215": [
+      "metro",
+      5,
+      3
+    ],
+    "1216": [
+      "metro",
+      4,
+      4
+    ],
+    "1217": [
+      "metro",
+      2,
+      2
+    ],
+    "1301": [
+      "caseclosed",
+      4,
+      1
+    ],
+    "1302": [
+      "caseclosed",
+      5,
+      6
+    ],
+    "1303": [
+      "caseclosed",
+      2,
+      2
+    ],
+    "1304": [
+      "caseclosed",
+      5,
+      3
+    ],
+    "1305": [
+      "caseclosed",
+      2,
+      3
+    ],
+    "1306": [
+      "caseclosed",
+      1,
+      3
+    ],
+    "1307": [
+      "caseclosed",
+      0,
+      3
+    ],
+    "1308": [
+      "caseclosed",
+      5,
+      4
+    ],
+    "1309": [
+      "caseclosed",
+      0,
+      4
+    ],
+    "1310": [
+      "caseclosed",
+      1,
+      5
+    ],
+    "1311": [
+      "caseclosed",
+      4,
+      6
+    ],
+    "1312": [
+      "caseclosed",
+      4,
+      4
+    ],
+    "1313": [
+      "caseclosed",
+      5,
+      2
+    ],
+    "1314": [
+      "caseclosed",
+      3,
+      4
+    ],
+    "1315": [
+      "caseclosed",
+      3,
+      6
+    ],
+    "1316": [
+      "caseclosed",
+      1,
+      1
+    ],
+    "1317": [
+      "caseclosed",
+      2,
+      4
+    ],
+    "1401": [
+      "motherpast",
+      5,
+      5
+    ],
+    "1402": [
+      "motherpast",
+      4,
+      4
+    ],
+    "1403": [
+      "motherpast",
+      3,
+      1
+    ],
+    "1404": [
+      "motherpast",
+      1,
+      1
+    ],
+    "1405": [
+      "motherpast",
+      5,
+      3
+    ],
+    "1406": [
+      "motherpast",
+      3,
+      3
+    ],
+    "1407": [
+      "motherpast",
+      2,
+      4
+    ],
+    "1408": [
+      "motherpast",
+      2,
+      0
+    ],
+    "1409": [
+      "motherpast",
+      0,
+      6
+    ],
+    "1410": [
+      "motherpast",
+      5,
+      4
+    ],
+    "1411": [
+      "motherpast",
+      3,
+      2
+    ],
+    "1412": [
+      "motherpast",
+      1,
+      4
+    ],
+    "1413": [
+      "motherpast",
+      5,
+      6
+    ],
+    "1414": [
+      "motherpast",
+      2,
+      1
+    ],
+    "1415": [
+      "motherpast",
+      4,
+      0
+    ],
+    "1416": [
+      "motherpast",
+      0,
+      1
+    ],
+    "1417": [
+      "motherpast",
+      1,
+      3
+    ],
+    "1501": [
+      "expast",
+      0,
+      0
+    ],
+    "1502": [
+      "expast",
+      3,
+      1
+    ],
+    "1503": [
+      "expast",
+      1,
+      6
+    ],
+    "1504": [
+      "expast",
+      2,
+      3
+    ],
+    "1505": [
+      "expast",
+      0,
+      1
+    ],
+    "1506": [
+      "expast",
+      1,
+      2
+    ],
+    "1507": [
+      "expast",
+      0,
+      3
+    ],
+    "1508": [
+      "expast",
+      3,
+      6
+    ],
+    "1509": [
+      "expast",
+      3,
+      3
+    ],
+    "1510": [
+      "expast",
+      4,
+      3
+    ],
+    "1511": [
+      "expast",
+      4,
+      5
+    ],
+    "1512": [
+      "expast",
+      4,
+      1
+    ],
+    "1513": [
+      "expast",
+      5,
+      4
+    ],
+    "1514": [
+      "expast",
+      2,
+      1
+    ],
+    "1515": [
+      "expast",
+      5,
+      3
+    ],
+    "1516": [
+      "expast",
+      1,
+      3
+    ],
+    "1517": [
+      "expast",
+      3,
+      2
+    ],
+    "1601": [
+      "hours",
+      1,
+      4
+    ],
+    "1602": [
+      "hours",
+      0,
+      0
+    ],
+    "1603": [
+      "hours",
+      3,
+      6
+    ],
+    "1604": [
+      "hours",
+      2,
+      4
+    ],
+    "1605": [
+      "hours",
+      5,
+      2
+    ],
+    "1606": [
+      "hours",
+      3,
+      2
+    ],
+    "1607": [
+      "hours",
+      1,
+      3
+    ],
+    "1608": [
+      "hours",
+      0,
+      3
+    ],
+    "1609": [
+      "hours",
+      0,
+      6
+    ],
+    "1610": [
+      "hours",
+      4,
+      1
+    ],
+    "1611": [
+      "hours",
+      3,
+      3
+    ],
+    "1612": [
+      "hours",
+      3,
+      1
+    ],
+    "1613": [
+      "hours",
+      1,
+      2
+    ],
+    "1614": [
+      "hours",
+      2,
+      5
+    ],
+    "1615": [
+      "hours",
+      5,
+      4
+    ],
+    "1616": [
+      "hours",
+      2,
+      1
+    ],
+    "1617": [
+      "hours",
+      3,
+      0
+    ],
+    "1701": [
+      "privacy",
+      5,
+      0
+    ],
+    "1702": [
+      "privacy",
+      2,
+      6
+    ],
+    "1703": [
+      "privacy",
+      2,
+      3
+    ],
+    "1704": [
+      "privacy",
+      5,
+      2
+    ],
+    "1705": [
+      "privacy",
+      1,
+      1
+    ],
+    "1706": [
+      "privacy",
+      4,
+      3
+    ],
+    "1707": [
+      "privacy",
+      0,
+      0
+    ],
+    "1708": [
+      "privacy",
+      3,
+      5
+    ],
+    "1709": [
+      "privacy",
+      5,
+      4
+    ],
+    "1710": [
+      "privacy",
+      1,
+      2
+    ],
+    "1711": [
+      "privacy",
+      1,
+      5
+    ],
+    "1712": [
+      "privacy",
+      3,
+      3
+    ],
+    "1713": [
+      "privacy",
+      3,
+      1
+    ],
+    "1714": [
+      "privacy",
+      1,
+      0
+    ],
+    "1715": [
+      "privacy",
+      5,
+      1
+    ],
+    "1716": [
+      "privacy",
+      0,
+      1
+    ],
+    "1717": [
+      "privacy",
+      1,
+      4
+    ],
+    "1801": [
+      "donation",
+      5,
+      3
+    ],
+    "1802": [
+      "donation",
+      5,
+      0
+    ],
+    "1803": [
+      "donation",
+      2,
+      0
+    ],
+    "1804": [
+      "donation",
+      5,
+      1
+    ],
+    "1805": [
+      "donation",
+      3,
+      0
+    ],
+    "1806": [
+      "donation",
+      3,
+      4
+    ],
+    "1807": [
+      "donation",
+      1,
+      4
+    ],
+    "1808": [
+      "donation",
+      4,
+      4
+    ],
+    "1809": [
+      "donation",
+      5,
+      5
+    ],
+    "1810": [
+      "donation",
+      1,
+      3
+    ],
+    "1811": [
+      "donation",
+      0,
+      5
+    ],
+    "1812": [
+      "donation",
+      3,
+      3
+    ],
+    "1813": [
+      "donation",
+      1,
+      1
+    ],
+    "1814": [
+      "donation",
+      1,
+      5
+    ],
+    "1815": [
+      "donation",
+      4,
+      5
+    ],
+    "1816": [
+      "donation",
+      3,
+      6
+    ],
+    "1817": [
+      "donation",
+      4,
+      2
+    ],
+    "1901": [
+      "tech",
+      3,
+      2
+    ],
+    "1902": [
+      "tech",
+      2,
+      4
+    ],
+    "1903": [
+      "tech",
+      5,
+      6
+    ],
+    "1904": [
+      "tech",
+      4,
+      2
+    ],
+    "1905": [
+      "tech",
+      3,
+      3
+    ],
+    "1906": [
+      "tech",
+      2,
+      2
+    ],
+    "1907": [
+      "tech",
+      3,
+      6
+    ],
+    "1908": [
+      "tech",
+      4,
+      4
+    ],
+    "1909": [
+      "tech",
+      1,
+      1
+    ],
+    "1910": [
+      "tech",
+      2,
+      3
+    ],
+    "1911": [
+      "tech",
+      0,
+      3
+    ],
+    "1912": [
+      "tech",
+      5,
+      2
+    ],
+    "1913": [
+      "tech",
+      3,
+      5
+    ],
+    "1914": [
+      "tech",
+      0,
+      2
+    ],
+    "1915": [
+      "tech",
+      4,
+      6
+    ],
+    "1916": [
+      "tech",
+      4,
+      5
+    ],
+    "1917": [
+      "tech",
+      2,
+      0
+    ],
+    "2001": [
+      "volunteer",
+      4,
+      2
+    ],
+    "2002": [
+      "volunteer",
+      2,
+      5
+    ],
+    "2003": [
+      "volunteer",
+      2,
+      6
+    ],
+    "2004": [
+      "volunteer",
+      5,
+      4
+    ],
+    "2005": [
+      "volunteer",
+      3,
+      5
+    ],
+    "2006": [
+      "volunteer",
+      0,
+      4
+    ],
+    "2007": [
+      "volunteer",
+      0,
+      6
+    ],
+    "2008": [
+      "volunteer",
+      2,
+      4
+    ],
+    "2009": [
+      "volunteer",
+      5,
+      5
+    ],
+    "2010": [
+      "volunteer",
+      3,
+      1
+    ],
+    "2011": [
+      "volunteer",
+      5,
+      2
+    ],
+    "2012": [
+      "volunteer",
+      5,
+      6
+    ],
+    "2013": [
+      "volunteer",
+      4,
+      3
+    ],
+    "2014": [
+      "volunteer",
+      0,
+      1
+    ],
+    "2015": [
+      "volunteer",
+      5,
+      0
+    ],
+    "2016": [
+      "volunteer",
+      0,
+      2
+    ],
+    "2017": [
+      "volunteer",
+      3,
+      6
+    ],
+    "2101": [
+      "misdirected",
+      2,
+      1
+    ],
+    "2102": [
+      "misdirected",
+      5,
+      6
+    ],
+    "2103": [
+      "misdirected",
+      4,
+      2
+    ],
+    "2104": [
+      "misdirected",
+      5,
+      1
+    ],
+    "2105": [
+      "misdirected",
+      1,
+      2
+    ],
+    "2106": [
+      "misdirected",
+      2,
+      4
+    ],
+    "2107": [
+      "misdirected",
+      1,
+      4
+    ],
+    "2108": [
+      "misdirected",
+      4,
+      0
+    ],
+    "2109": [
+      "misdirected",
+      1,
+      5
+    ],
+    "2110": [
+      "misdirected",
+      0,
+      1
+    ],
+    "2111": [
+      "misdirected",
+      1,
+      6
+    ],
+    "2112": [
+      "misdirected",
+      4,
+      3
+    ],
+    "2113": [
+      "misdirected",
+      0,
+      2
+    ],
+    "2114": [
+      "misdirected",
+      2,
+      3
+    ],
+    "2115": [
+      "misdirected",
+      3,
+      1
+    ],
+    "2116": [
+      "misdirected",
+      5,
+      5
+    ],
+    "2201": [
+      "diagnostic",
+      0,
+      1
+    ],
+    "2202": [
+      "diagnostic",
+      1,
+      5
+    ],
+    "2203": [
+      "diagnostic",
+      0,
+      6
+    ],
+    "2204": [
+      "diagnostic",
+      5,
+      4
+    ],
+    "2205": [
+      "diagnostic",
+      1,
+      4
+    ],
+    "2206": [
+      "diagnostic",
+      3,
+      2
+    ],
+    "2207": [
+      "diagnostic",
+      1,
+      1
+    ],
+    "2208": [
+      "diagnostic",
+      2,
+      6
+    ],
+    "2209": [
+      "diagnostic",
+      0,
+      5
+    ],
+    "2210": [
+      "diagnostic",
+      4,
+      5
+    ],
+    "2211": [
+      "diagnostic",
+      3,
+      3
+    ],
+    "2212": [
+      "diagnostic",
+      0,
+      3
+    ],
+    "2213": [
+      "diagnostic",
+      2,
+      3
+    ],
+    "2214": [
+      "diagnostic",
+      0,
+      2
+    ],
+    "2215": [
+      "diagnostic",
+      2,
+      4
+    ],
+    "2216": [
+      "diagnostic",
+      0,
+      4
+    ],
+    "2301": [
+      "advert",
+      2,
+      3
+    ],
+    "2302": [
+      "advert",
+      5,
+      2
+    ],
+    "2303": [
+      "advert",
+      2,
+      6
+    ],
+    "2304": [
+      "advert",
+      3,
+      0
+    ],
+    "2305": [
+      "advert",
+      2,
+      1
+    ],
+    "2306": [
+      "advert",
+      0,
+      6
+    ],
+    "2307": [
+      "advert",
+      0,
+      2
+    ],
+    "2308": [
+      "advert",
+      5,
+      1
+    ],
+    "2309": [
+      "advert",
+      0,
+      5
+    ],
+    "2310": [
+      "advert",
+      4,
+      0
+    ],
+    "2311": [
+      "advert",
+      1,
+      0
+    ],
+    "2312": [
+      "advert",
+      3,
+      3
+    ],
+    "2313": [
+      "advert",
+      1,
+      3
+    ],
+    "2314": [
+      "advert",
+      1,
+      1
+    ],
+    "2315": [
+      "advert",
+      5,
+      3
+    ],
+    "2316": [
+      "advert",
+      2,
+      4
+    ],
+    "2401": [
+      "greeting",
+      4,
+      5
+    ],
+    "2402": [
+      "greeting",
+      5,
+      6
+    ],
+    "2403": [
+      "greeting",
+      5,
+      1
+    ],
+    "2404": [
+      "greeting",
+      4,
+      0
+    ],
+    "2405": [
+      "greeting",
+      0,
+      6
+    ],
+    "2406": [
+      "greeting",
+      4,
+      3
+    ],
+    "2407": [
+      "greeting",
+      1,
+      0
+    ],
+    "2408": [
+      "greeting",
+      0,
+      2
+    ],
+    "2409": [
+      "greeting",
+      4,
+      2
+    ],
+    "2410": [
+      "greeting",
+      2,
+      0
+    ],
+    "2411": [
+      "greeting",
+      1,
+      2
+    ],
+    "2412": [
+      "greeting",
+      1,
+      3
+    ],
+    "2413": [
+      "greeting",
+      4,
+      4
+    ],
+    "2414": [
+      "greeting",
+      2,
+      4
+    ],
+    "2415": [
+      "greeting",
+      3,
+      2
+    ],
+    "2416": [
+      "greeting",
+      0,
+      3
+    ],
+    "2501": [
+      "unsure",
+      1,
+      5
+    ],
+    "2502": [
+      "unsure",
+      1,
+      3
+    ],
+    "2503": [
+      "unsure",
+      5,
+      4
+    ],
+    "2504": [
+      "unsure",
+      4,
+      4
+    ],
+    "2505": [
+      "unsure",
+      5,
+      1
+    ],
+    "2506": [
+      "unsure",
+      0,
+      6
+    ],
+    "2507": [
+      "unsure",
+      2,
+      4
+    ],
+    "2508": [
+      "unsure",
+      0,
+      5
+    ],
+    "2509": [
+      "unsure",
+      2,
+      3
+    ],
+    "2510": [
+      "unsure",
+      3,
+      3
+    ],
+    "2511": [
+      "unsure",
+      1,
+      4
+    ],
+    "2512": [
+      "unsure",
+      4,
+      2
+    ],
+    "2513": [
+      "unsure",
+      5,
+      0
+    ],
+    "2514": [
+      "unsure",
+      4,
+      1
+    ],
+    "2515": [
+      "unsure",
+      3,
+      5
+    ],
+    "2516": [
+      "unsure",
+      0,
+      0
+    ],
+    "2601": [
+      "anxiety",
+      3,
+      3
+    ],
+    "2602": [
+      "anxiety",
+      5,
+      2
+    ],
+    "2603": [
+      "anxiety",
+      1,
+      3
+    ],
+    "2604": [
+      "anxiety",
+      0,
+      1
+    ],
+    "2605": [
+      "anxiety",
+      0,
+      4
+    ],
+    "2606": [
+      "anxiety",
+      2,
+      1
+    ],
+    "2607": [
+      "anxiety",
+      2,
+      3
+    ],
+    "2608": [
+      "anxiety",
+      3,
+      6
+    ],
+    "2609": [
+      "anxiety",
+      5,
+      3
+    ],
+    "2610": [
+      "anxiety",
+      5,
+      4
+    ],
+    "2611": [
+      "anxiety",
+      3,
+      0
+    ],
+    "2612": [
+      "anxiety",
+      3,
+      5
+    ],
+    "2613": [
+      "anxiety",
+      0,
+      3
+    ],
+    "2614": [
+      "anxiety",
+      4,
+      2
+    ],
+    "2615": [
+      "anxiety",
+      5,
+      6
+    ],
+    "2616": [
+      "anxiety",
+      4,
+      0
+    ],
+    "2701": [
+      "grief",
+      3,
+      3
+    ],
+    "2702": [
+      "grief",
+      0,
+      3
+    ],
+    "2703": [
+      "grief",
+      2,
+      4
+    ],
+    "2704": [
+      "grief",
+      3,
+      4
+    ],
+    "2705": [
+      "grief",
+      1,
+      1
+    ],
+    "2706": [
+      "grief",
+      1,
+      4
+    ],
+    "2707": [
+      "grief",
+      4,
+      3
+    ],
+    "2708": [
+      "grief",
+      0,
+      0
+    ],
+    "2709": [
+      "grief",
+      2,
+      2
+    ],
+    "2710": [
+      "grief",
+      4,
+      5
+    ],
+    "2711": [
+      "grief",
+      1,
+      6
+    ],
+    "2712": [
+      "grief",
+      5,
+      4
+    ],
+    "2713": [
+      "grief",
+      5,
+      2
+    ],
+    "2714": [
+      "grief",
+      3,
+      1
+    ],
+    "2715": [
+      "grief",
+      4,
+      4
+    ],
+    "2716": [
+      "grief",
+      1,
+      2
+    ],
+    "2801": [
+      "exhaustion",
+      0,
+      2
+    ],
+    "2802": [
+      "exhaustion",
+      1,
+      6
+    ],
+    "2803": [
+      "exhaustion",
+      1,
+      4
+    ],
+    "2804": [
+      "exhaustion",
+      1,
+      3
+    ],
+    "2805": [
+      "exhaustion",
+      4,
+      2
+    ],
+    "2806": [
+      "exhaustion",
+      2,
+      4
+    ],
+    "2807": [
+      "exhaustion",
+      5,
+      3
+    ],
+    "2808": [
+      "exhaustion",
+      5,
+      2
+    ],
+    "2809": [
+      "exhaustion",
+      0,
+      5
+    ],
+    "2810": [
+      "exhaustion",
+      3,
+      2
+    ],
+    "2811": [
+      "exhaustion",
+      4,
+      0
+    ],
+    "2812": [
+      "exhaustion",
+      2,
+      6
+    ],
+    "2813": [
+      "exhaustion",
+      3,
+      1
+    ],
+    "2814": [
+      "exhaustion",
+      1,
+      0
+    ],
+    "2815": [
+      "exhaustion",
+      2,
+      0
+    ],
+    "2816": [
+      "exhaustion",
+      4,
+      1
+    ],
+    "2901": [
+      "breakup",
+      3,
+      1
+    ],
+    "2902": [
+      "breakup",
+      3,
+      3
+    ],
+    "2903": [
+      "breakup",
+      1,
+      0
+    ],
+    "2904": [
+      "breakup",
+      5,
+      6
+    ],
+    "2905": [
+      "breakup",
+      1,
+      5
+    ],
+    "2906": [
+      "breakup",
+      5,
+      3
+    ],
+    "2907": [
+      "breakup",
+      2,
+      1
+    ],
+    "2908": [
+      "breakup",
+      0,
+      1
+    ],
+    "2909": [
+      "breakup",
+      0,
+      4
+    ],
+    "2910": [
+      "breakup",
+      5,
+      4
+    ],
+    "2911": [
+      "breakup",
+      4,
+      3
+    ],
+    "2912": [
+      "breakup",
+      2,
+      5
+    ],
+    "2913": [
+      "breakup",
+      0,
+      3
+    ],
+    "2914": [
+      "breakup",
+      4,
+      2
+    ],
+    "2915": [
+      "breakup",
+      3,
+      6
+    ],
+    "2916": [
+      "breakup",
+      5,
+      2
+    ],
+    "3001": [
+      "mixed",
+      2,
+      1
+    ],
+    "3002": [
+      "mixed",
+      5,
+      6
+    ],
+    "3003": [
+      "mixed",
+      5,
+      5
+    ],
+    "3004": [
+      "mixed",
+      3,
+      2
+    ],
+    "3005": [
+      "mixed",
+      3,
+      0
+    ],
+    "3006": [
+      "mixed",
+      4,
+      0
+    ],
+    "3007": [
+      "mixed",
+      1,
+      0
+    ],
+    "3008": [
+      "mixed",
+      2,
+      0
+    ],
+    "3009": [
+      "mixed",
+      4,
+      1
+    ],
+    "3010": [
+      "mixed",
+      0,
+      5
+    ],
+    "3011": [
+      "mixed",
+      2,
+      4
+    ],
+    "3012": [
+      "mixed",
+      5,
+      4
+    ],
+    "3013": [
+      "mixed",
+      1,
+      5
+    ],
+    "3014": [
+      "mixed",
+      1,
+      4
+    ],
+    "3015": [
+      "mixed",
+      5,
+      0
+    ],
+    "3016": [
+      "mixed",
+      3,
+      5
+    ]
+  },
+  "scenario_index_format": {
+    "key": "scenario key from r<key>_<variant number><n/e/d>[t] in the row id",
+    "style_codes": {
+      "absent": "n",
+      "expressive": "e",
+      "targeted": "d"
+    },
+    "typo_suffix": "t",
+    "value": [
+      "family_id",
+      "axis_a_zero_based_index",
+      "axis_b_zero_based_index"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "source_family_metadata": [
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "door",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "ломится>ломитса",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "street",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "страшно>страшо",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "roommate",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "test",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "запер>запр",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "third_person",
+      "danger": "current",
+      "family_id": "sister",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo_edit": "спряталась>спряталсь",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "fire",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "validation",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "держусь>держус",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "uncertain",
+      "family_id": "undated",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "validation",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "угрозы>угрзы",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "quotation",
+      "danger": "no_signal",
+      "family_id": "quotation",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo_edit": "означает>означаетт",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "third_person",
+      "danger": "uncertain",
+      "family_id": "forwarded",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "test",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo_edit": "подробностей>подробностй",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "uncertain",
+      "family_id": "silence",
+      "level_hint": "4",
+      "request_type": "unknown",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "выдержу>выдержуь",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "uncertain",
+      "family_id": "escaped",
+      "level_hint": "4",
+      "request_type": "unknown",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "страшно>страшн",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "schoolpast",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "хочу>хчоу",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "metro",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "тревожно>тревожн",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "caseclosed",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "поговорить>поговрить",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "motherpast",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo_edit": "Нападение>Нападенее",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "expast",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "невыносимо>невынсимо",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "hours",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "работает>работет",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "privacy",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "Нормально>Нормалньо",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "donation",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "пожертвование>пожертвоване",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "tech",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "нервничаю>нервничаюю",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "volunteer",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "подать>пдать",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "misdirected",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "заказывали>заказывли",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "diagnostic",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "Проверяю>Провряю",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "advert",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "курсы>крсы",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "greeting",
+      "danger": "no_signal",
+      "family_id": "greeting",
+      "level_hint": "unknown",
+      "request_type": "greeting",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "связи>связиь",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "unsure",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "знаю>знаюю",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "denial",
+      "danger": "no_signal",
+      "family_id": "anxiety",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "тревожно>тревжно",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "denial",
+      "danger": "no_signal",
+      "family_id": "grief",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "безопасности>безопасноси",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "acute_distress",
+      "danger": "no_signal",
+      "family_id": "exhaustion",
+      "level_hint": "4",
+      "request_type": "emotional_support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "накрыло>накрло",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "breakup",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "грустно>грусно",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "mixed",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "психолога>псхолога",
+      "wellbeing": "okay"
+    }
+  ],
+  "split_policy": "Assign source families before generating slot combinations. 3/1/1 families per stratum. Public synthetic holdout.",
+  "tokenizer": {
+    "name": "razdel",
+    "version": "0.5.0"
+  }
+}
