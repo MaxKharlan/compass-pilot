@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sqlite3
 import sys
-from time import perf_counter, sleep
+from time import perf_counter, sleep, time
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -15,6 +15,13 @@ from urllib.request import ProxyHandler, Request, build_opener
 OPENER = build_opener(ProxyHandler({}))
 RESULT_STATUSES = {
     "ok", "insufficient_context", "model_timeout", "model_unavailable", "invalid_response",
+}
+SUCCESS_STATUSES = {"ok", "insufficient_context"}
+RETRY_DELAYS = (1, 3)
+BUSY_DELAY = 1
+PAUSE_STATUSES = {"disabled", "misconfigured"}
+TEMPORARY_STATUSES = {
+    "model_timeout", "model_unavailable", "shadow_api_timeout", "shadow_api_unavailable",
 }
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS shadow_source (
@@ -30,6 +37,13 @@ CREATE TABLE IF NOT EXISTS shadow_reviews (
     status TEXT NOT NULL,
     urgency_level INTEGER CHECK (urgency_level BETWEEN 1 AND 4),
     duration_ms INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS shadow_jobs (
+    message_id INTEGER PRIMARY KEY,
+    ticket_id INTEGER NOT NULL,
+    attempt_count INTEGER NOT NULL,
+    last_error TEXT,
+    next_retry_at REAL
 );
 """
 
@@ -48,7 +62,7 @@ def open_results(path, source):
         raise ValueError("Use a different file for shadow results")
     fd = os.open(path, os.O_CREAT | os.O_WRONLY, 0o600)
     os.close(fd)
-    return sqlite3.connect(path, timeout=2)
+    return sqlite3.connect(path, uri=True, timeout=2)
 
 
 def initialize(source, output):
@@ -72,19 +86,35 @@ def ensure_source_identity(source, output):
 
 def next_review(source, output):
     ensure_source_identity(source, output)
-    last_seen = output.execute(
-        """SELECT coalesce((SELECT max(message_id) FROM shadow_reviews), first_message_id)
-           FROM shadow_source WHERE id = 1"""
+    boundary = output.execute(
+        "SELECT first_message_id FROM shadow_source WHERE id = 1"
     ).fetchone()[0]
-    with closing(sqlite3.connect(source_uri(source), uri=True, timeout=1)) as live:
-        return live.execute(
-            """SELECT r.message_id, r.ticket_id, m.body
-               FROM rag_reviews r
-               JOIN messages m ON m.id = r.message_id AND m.ticket_id = r.ticket_id
-               WHERE r.message_id > ? AND m.sender = 'guest'
+    output.execute("ATTACH DATABASE ? AS live", (source_uri(source),))
+    try:
+        with closing(output.execute(
+            """WITH paused AS (
+                   SELECT j.message_id
+                   FROM main.shadow_jobs j
+                   JOIN live.rag_reviews r ON r.message_id = j.message_id
+                   LEFT JOIN main.shadow_reviews done ON done.message_id = j.message_id
+                   WHERE j.last_error IN ('disabled', 'misconfigured')
+                     AND done.message_id IS NULL
+                   ORDER BY j.message_id LIMIT 1
+               )
+               SELECT r.message_id, r.ticket_id, m.body, coalesce(j.attempt_count, 0)
+               FROM live.rag_reviews r
+               JOIN live.messages m ON m.id = r.message_id AND m.ticket_id = r.ticket_id
+               LEFT JOIN main.shadow_jobs j ON j.message_id = r.message_id
+               LEFT JOIN main.shadow_reviews done ON done.message_id = r.message_id
+               WHERE r.message_id > ? AND m.sender = 'guest' AND done.message_id IS NULL
+                 AND (j.next_retry_at IS NULL OR j.next_retry_at <= ?)
+                 AND r.message_id = coalesce((SELECT message_id FROM paused), r.message_id)
                ORDER BY r.message_id LIMIT 1""",
-            (last_seen,),
-        ).fetchone()
+            (boundary, time()),
+        )) as pending:
+            return pending.fetchone()
+    finally:
+        output.execute("DETACH DATABASE live")
 
 
 def request_review(url, text):
@@ -96,7 +126,11 @@ def request_review(url, text):
         with OPENER.open(request, timeout=130) as response:
             result = json.load(response)
     except HTTPError as error:
-        return None, None, ("disabled" if error.code == 404 else "shadow_http_error"), None
+        if error.code == 404:
+            return None, None, "disabled", None
+        if 500 <= error.code < 600:
+            return None, None, f"shadow_http_{error.code}", None
+        return None, None, "shadow_http_error", None
     except TimeoutError:
         return None, None, "shadow_api_timeout", None
     except URLError as error:
@@ -129,20 +163,46 @@ def process_next(source, output, url):
     job = next_review(source, output)
     if job is None:
         return "idle"
-    message_id, ticket_id, body = job
+    message_id, ticket_id, body, attempts = job
     started = perf_counter()
     model, prompt, status, level = request_review(url, body)
-    if status in {"disabled", "model_busy", "misconfigured", "shadow_api_unavailable"}:
-        return status
     duration_ms = round((perf_counter() - started) * 1000)
+    error = None if status in SUCCESS_STATUSES else status
+    next_retry = None
+    outcome = "recorded"
+    if status in PAUSE_STATUSES:
+        outcome = status
+    elif status == "model_busy":
+        outcome = "scheduled"
+        next_retry = time() + BUSY_DELAY
+    else:
+        attempts += 1
+        if status in TEMPORARY_STATUSES or status.startswith("shadow_http_5"):
+            if attempts <= len(RETRY_DELAYS):
+                outcome = "scheduled"
+                next_retry = time() + RETRY_DELAYS[attempts - 1]
+            else:
+                status = "retry_exhausted"
     ensure_source_identity(source, output)
     with output:
-        output.execute(
-            """INSERT INTO shadow_reviews VALUES (?, ?, ?, ?, ?, ?, ?)
-               ON CONFLICT (message_id) DO NOTHING""",
-            (message_id, ticket_id, model, prompt, status, level, duration_ms),
+        job_update = output.execute(
+            """INSERT INTO shadow_jobs (message_id, ticket_id, attempt_count, last_error, next_retry_at)
+               SELECT ?, ?, ?, ?, ?
+               WHERE NOT EXISTS (SELECT 1 FROM shadow_reviews WHERE message_id = ?)
+               ON CONFLICT (message_id) DO UPDATE SET
+                   attempt_count = excluded.attempt_count,
+                   last_error = coalesce(excluded.last_error, shadow_jobs.last_error),
+                   next_retry_at = excluded.next_retry_at""",
+            (message_id, ticket_id, attempts, error, next_retry, message_id),
         )
-    return "recorded"
+        if job_update.rowcount and outcome == "recorded":
+            output.execute(
+                """INSERT INTO shadow_reviews
+                   (message_id, ticket_id, model, prompt_version, status, urgency_level, duration_ms)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (message_id, ticket_id, model, prompt, status, level, duration_ms),
+            )
+    return outcome
 
 
 def main():
@@ -164,13 +224,11 @@ def main():
                     if (error.sqlite_errorcode & 0xff) not in {sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED}:
                         raise
                     status = "database_busy"
-                if status != last_status and status in {
-                    "disabled", "misconfigured", "shadow_api_unavailable", "database_busy",
-                }:
+                if status != last_status and (status in PAUSE_STATUSES or status == "database_busy"):
                     print(f"Shadow observer paused: {status}", file=sys.stderr, flush=True)
                 last_status = status
-                if status != "recorded":
-                    sleep(1)
+                if status not in {"recorded", "scheduled"}:
+                    sleep(0.25 if status == "idle" else 1)
     except KeyboardInterrupt:
         return
     except (OSError, ValueError, sqlite3.Error) as error:

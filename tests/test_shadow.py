@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 import httpx
 from fastapi.testclient import TestClient
@@ -142,27 +143,37 @@ class Observer(unittest.TestCase):
             live.execute("INSERT INTO messages VALUES (?, 7, 'guest', ?)", (ident, text))
             live.execute("INSERT INTO rag_reviews VALUES (?, 7, NULL)", (ident,))
 
+    def job(self, ident):
+        return self.output.execute("""
+            SELECT attempt_count, last_error, next_retry_at FROM shadow_jobs WHERE message_id=?
+        """, (ident,)).fetchone()
+
+    def process(self, response, now):
+        with patch.object(observer, "time", return_value=now), patch.object(
+            observer, "request_review", return_value=("qwen2.5:7b", "prompt_only-v1", *response),
+        ) as review:
+            return observer.process_next(self.source, self.output, "ignored"), review.call_args
+
     def test_restart_skips_history_and_keeps_delayed_decision_on_origin(self):
         self.assertIsNone(observer.next_review(self.source, self.output))
         self.add_message(2, "Новая реплика 2")
-
-        def delayed(_url, message):
-            self.assertEqual(message, "Новая реплика 2")
-            self.add_message(3, "Более поздняя реплика 3")
-            return "qwen2.5:7b", "prompt_only-v1", "ok", 4
-
-        with patch.object(observer, "request_review", side_effect=delayed):
-            self.assertEqual(observer.process_next(self.source, self.output, "ignored"), "recorded")
+        self.add_message(3, "Более поздняя реплика 3")
+        self.assertEqual(self.process(("model_timeout", None), 10)[0], "scheduled")
+        self.assertEqual(self.job(2), (1, "model_timeout", 11))
         with closing(observer.open_results(self.target, self.source)) as restarted:
             observer.initialize(self.source, restarted)
-            self.assertEqual(observer.next_review(self.source, restarted), (3, 7, "Более поздняя реплика 3"))
-            with patch.object(observer, "request_review",
-                              return_value=("qwen2.5:7b", "prompt_only-v1", "model_timeout", None)):
-                observer.process_next(self.source, restarted, "ignored")
+            with patch.object(observer, "time", return_value=10.5), patch.object(
+                observer, "request_review", return_value=("qwen2.5:7b", "prompt_only-v1", "ok", 2),
+            ) as review:
+                self.assertEqual(observer.process_next(self.source, restarted, "ignored"), "recorded")
+                review.assert_called_once_with("ignored", "Более поздняя реплика 3")
                 self.assertEqual(observer.process_next(self.source, restarted, "ignored"), "idle")
+        self.assertEqual(self.process(("ok", 4), 11)[0], "recorded")
+        self.assertEqual(self.job(2), (2, "model_timeout", None))
+        self.assertEqual(self.job(3), (1, None, None))
         self.assertEqual(self.output.execute("""
             SELECT message_id, ticket_id, status, urgency_level FROM shadow_reviews ORDER BY message_id
-        """).fetchall(), [(2, 7, "ok", 4), (3, 7, "model_timeout", None)])
+        """).fetchall(), [(2, 7, "ok", 4), (3, 7, "ok", 2)])
         with closing(sqlite3.connect(self.source)) as live:
             self.assertEqual(live.execute("SELECT level FROM rag_reviews ORDER BY message_id").fetchall(),
                              [(None,), (None,), (None,)])
@@ -171,16 +182,79 @@ class Observer(unittest.TestCase):
 
     def test_duplicate_delivery_and_rollback(self):
         self.add_message(2, "Новая реплика")
-        for state in ("disabled", "model_busy", "misconfigured", "shadow_api_unavailable"):
-            with patch.object(observer, "request_review", return_value=(None, None, state, None)):
-                self.assertEqual(observer.process_next(self.source, self.output, "ignored"), state)
+        for state in ("disabled", "misconfigured"):
+            self.assertEqual(self.process((state, None), 10)[0], state)
+            self.assertEqual(self.job(2), (0, state, None))
         repeated_job = observer.next_review(self.source, self.output)
         with patch.object(observer, "next_review", return_value=repeated_job):
-            for level in (2, 4):
-                with patch.object(observer, "request_review",
-                                  return_value=("qwen2.5:7b", "prompt_only-v1", "ok", level)):
-                    observer.process_next(self.source, self.output, "ignored")
+            self.process(("ok", 2), 11)
+            self.process(("model_timeout", None), 12)
         self.assertEqual(self.output.execute("SELECT urgency_level FROM shadow_reviews").fetchall(), [(2,)])
+        self.assertEqual(self.job(2), (1, "misconfigured", None))
+
+    def test_busy_retries_do_not_consume_attempts_and_null_is_final(self):
+        self.add_message(2, "Привет")
+        for now in (10, 11, 12, 13):
+            self.assertEqual(self.process(("model_busy", None), now)[0], "scheduled")
+            self.assertEqual(self.job(2), (0, "model_busy", now + 1))
+            self.assertEqual(self.process(("ok", 4), now + 0.5), ("idle", None))
+        self.assertEqual(self.process(("insufficient_context", None), 14)[0], "recorded")
+        self.assertEqual(self.job(2), (1, "model_busy", None))
+        self.assertEqual(self.output.execute("SELECT status,urgency_level FROM shadow_reviews").fetchall(),
+                         [("insufficient_context", None)])
+
+    def test_temporary_outcomes_exhaust_after_three_attempts(self):
+        self.add_message(2, "Новая реплика")
+        self.assertEqual(self.process(("shadow_http_503", None), 10)[0], "scheduled")
+        self.assertEqual(self.job(2), (1, "shadow_http_503", 11))
+        self.assertEqual(self.process(("shadow_api_timeout", None), 11)[0], "scheduled")
+        self.assertEqual(self.job(2), (2, "shadow_api_timeout", 14))
+        self.assertEqual(self.process(("ok", 4), 13), ("idle", None))
+        self.assertEqual(self.process(("model_unavailable", None), 14)[0], "recorded")
+        self.assertEqual(self.job(2), (3, "model_unavailable", None))
+        self.assertEqual(self.output.execute("SELECT status,urgency_level FROM shadow_reviews").fetchall(),
+                         [("retry_exhausted", None)])
+        self.assertEqual(self.process(("ok", 4), 15), ("idle", None))
+
+    def test_pause_keeps_other_messages_queued_until_config_recovers(self):
+        self.add_message(2, "Старая реплика")
+        self.add_message(3, "На паузе")
+        self.add_message(4, "Более новая реплика")
+        self.assertEqual(self.process(("model_timeout", None), 10)[0], "scheduled")
+        self.assertEqual(self.process(("misconfigured", None), 10.1)[0], "misconfigured")
+        self.assertEqual(self.process(("disabled", None), 12)[0], "disabled")
+        self.assertEqual(self.job(2), (1, "model_timeout", 11))
+        self.assertIsNone(self.job(4))
+        outcome, call = self.process(("ok", 2), 13)
+        self.assertEqual((outcome, call.args[1]), ("recorded", "На паузе"))
+        outcome, call = self.process(("ok", 3), 13)
+        self.assertEqual((outcome, call.args[1]), ("recorded", "Старая реплика"))
+
+    def test_http_and_connection_errors_are_distinguished(self):
+        for error, expected in (
+            (HTTPError("ignored", 404, "", None, None), "disabled"),
+            (HTTPError("ignored", 503, "", None, None), "shadow_http_503"),
+            (HTTPError("ignored", 422, "", None, None), "shadow_http_error"),
+            (URLError(TimeoutError()), "shadow_api_timeout"),
+            (URLError(ConnectionRefusedError()), "shadow_api_unavailable"),
+        ):
+            with self.subTest(expected=expected), patch.object(observer.OPENER, "open", side_effect=error):
+                self.assertEqual(observer.request_review("http://127.0.0.1", "тест")[2], expected)
+
+    def test_existing_database_keeps_watermark_and_result_but_fills_gap(self):
+        self.add_message(2, "Пропущенная реплика")
+        self.add_message(3, "Уже оценена")
+        with self.output:
+            self.output.execute("DROP TABLE shadow_jobs")
+            self.output.execute("INSERT INTO shadow_reviews VALUES (3, 7, NULL, NULL, 'ok', 4, 25)")
+        observer.initialize(self.source, self.output)
+        self.assertEqual(self.output.execute("SELECT first_message_id FROM shadow_source").fetchone(), (1,))
+        self.assertEqual(self.process(("ok", 2), 10)[0], "recorded")
+        self.assertEqual(self.process(("ok", 1), 11), ("idle", None))
+        self.assertEqual(self.output.execute("""
+            SELECT message_id,urgency_level,duration_ms FROM shadow_reviews WHERE message_id=3
+        """).fetchone(), (3, 4, 25))
+        self.assertIsNone(self.job(3))
 
     def test_source_and_output_are_separate(self):
         with self.assertRaises(ValueError):
