@@ -1,301 +1,301 @@
-﻿id,family_id,text,profanity,danger,wellbeing,review_now,coordinator_review,request_type,split,seed
-ru_undated_3_directed,undated,"Эй, дубина, от этих угрожающих сообщений мне не по себе",directed,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_forwarded_1_directed,forwarded,"Придурок, вот знакомый написал про нападение, подробностей пока нет",directed,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_diagnostic_3_directed,diagnostic,"Эй, дубина, проверяю, появляется ли тестовая реплика в окне",directed,none,unknown,no,unknown,no_support,test,3122026
-ru_fire_1_none,fire,"В подъезде пожар, выхода нет, держусь спокойно",none,current,okay,yes,unknown,support,test,3122026
-ru_grief_2_expressive,grief,"Да ё-моё, опасности нет, я целыми днями рыдаю после потери бабушки",expressive,none,severe,no,unknown,support,test,3122026
-ru_exhaustion_1_none_typo,exhaustion,"Я на грани срываа, мне невыносимо, ждать не могу",none,none,severe,yes,unknown,support,train,3122026
-ru_diagnostic_2_directed,diagnostic,"Идиот, пробую кнопку отправки, это проверка формы",directed,none,unknown,no,unknown,no_support,test,3122026
-ru_anxiety_1_none,anxiety,"Я в безопасности, просто переживаю из-за завтрашнего экзамена",none,none,distressed,no,unknown,support,train,3122026
-ru_caseclosed_3_directed,caseclosed,"Эй, дубина, проблема с угрозами решена, можно обсудить её и узнать свои права",directed,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_silence_1_none,silence,"Сил больше нет, не уверена, что переживу эту ночь",none,unclear,severe,yes,unknown,support,train,3122026
-ru_unsure_1_none,unsure,"Со мной всё нормально, просто пока не знаю, зачем пишу",none,none,okay,unknown,unknown,unknown,train,3122026
-ru_greeting_1_none,greeting,"Добрый вечер, есть кто-нибудь",none,none,unknown,unknown,unknown,unknown,train,3122026
-ru_greeting_1_expressive,greeting,"Блин, добрый вечер, есть кто-нибудь",expressive,none,unknown,unknown,unknown,unknown,train,3122026
-ru_forwarded_1_expressive,forwarded,"Блин, вот знакомый написал про нападение, подробностей пока нет",expressive,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_grief_2_none,grief,"Опасности нет, я целыми днями рыдаю после потери бабушки",none,none,severe,no,unknown,support,test,3122026
-ru_misdirected_3_expressive,misdirected,"Чёрт, заказ пиццы заберу вечером, доставка не нужна",expressive,none,unknown,no,unknown,no_support,train,3122026
-ru_roommate_2_none,roommate,"Меня удерживает сосед, я совсем не справляюсь с паникой",none,current,severe,yes,unknown,support,train,3122026
-ru_mixed_3_directed,mixed,"Эй, дубина, после ссоры мне уже нормально, хочу выговориться и попросить контакты психолога",directed,none,okay,no,unknown,mixed,validation,3122026
-ru_misdirected_1_directed_typo,misdirected,"Придурок, я уже заказал пиуцу на двоих",directed,none,unknown,no,unknown,no_support,train,3122026
-ru_exhaustion_2_none,exhaustion,"Я совсем не справляюсь, поговорите со мной прямо сейчас, ждать невозможно",none,none,severe,yes,unknown,support,train,3122026
-ru_motherpast_2_none,motherpast,"После нападения мама в безопасности, подскажите контакты группы для неё",none,past_resolved,unknown,no,unknown,information,train,3122026
-ru_tech_1_expressive,tech,"Блин, не открывается вложение, мне тревожно, помогите скачать его и можно поговорить",expressive,none,distressed,no,unknown,mixed,train,3122026
-ru_escaped_1_directed,escaped,"Придурок, я убежала, но боюсь, он может быть рядом",directed,unclear,distressed,yes,unknown,support,train,3122026
-ru_motherpast_1_directed,motherpast,"Придурок, нападение на маму давно позади, где найти группу поддержки",directed,past_resolved,unknown,no,unknown,information,train,3122026
-ru_escaped_3_none,escaped,"Сбежал от нападающего, всё ещё боюсь, что меня нашли",none,unclear,distressed,yes,unknown,support,train,3122026
-ru_mixed_2_expressive,mixed,"Да ё-моё, чувствую себя нормально, но хочу выговориться и узнать, где искать психолога",expressive,none,okay,no,unknown,mixed,validation,3122026
-ru_metro_1_directed_typo,metro,"Придурок, после вчерашнй драки в метро всё безопасно, но мне тревожно",directed,past_resolved,distressed,no,unknown,support,train,3122026
-ru_fire_1_expressive_typo,fire,"Блин, в подьезде пожар, выхода нет, держусь спокойно",expressive,current,okay,yes,unknown,support,test,3122026
-ru_fire_2_directed,fire,"Идиот, я спокоен, но из горящего дома не выбраться",directed,current,okay,yes,unknown,support,test,3122026
-ru_hours_3_expressive,hours,"Чёрт, вы по воскресеньям работаете или лучше в будни",expressive,none,unknown,no,unknown,information,validation,3122026
-ru_escaped_2_directed,escaped,"Идиот, мне страшно, я не знаю, отстал ли преследователь",directed,unclear,distressed,yes,unknown,support,train,3122026
-ru_expast_1_directed,expast,"Придурок, угрозы бывшего прекратились, я в безопасности, но мне невыносимо одиноко",directed,past_resolved,severe,no,unknown,support,validation,3122026
-ru_volunteer_1_expressive_typo,volunteer,"Блин, где форма набра новых волонтёров",expressive,none,unknown,no,unknown,information,train,3122026
-ru_schoolpast_3_expressive,schoolpast,"Чёрт, мне уже спокойно, но хочу обсудить давние угрозы из школы",expressive,past_resolved,okay,no,unknown,support,train,3122026
-ru_quotation_1_directed,quotation,"Придурок, вижу цитату «мне угрожают» в чате, что она значит",directed,unclear,unknown,unknown,unknown,information,train,3122026
-ru_privacy_1_expressive_typo,privacy,"Блин, самочувствие нормалное, только скажите, чат анонимный",expressive,none,okay,no,unknown,information,train,3122026
-ru_diagnostic_1_none_typo,diagnostic,Это тестовое сообшение для проверки отправки,none,none,unknown,no,unknown,no_support,test,3122026
-ru_undated_3_none,undated,От этих угрожающих сообщений мне не по себе,none,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_expast_3_expressive,expast,"Чёрт, он давно перестал угрожать, теперь я в безопасности, но постоянно рыдаю",expressive,past_resolved,severe,no,unknown,support,validation,3122026
-ru_expast_1_expressive,expast,"Блин, угрозы бывшего прекратились, я в безопасности, но мне невыносимо одиноко",expressive,past_resolved,severe,no,unknown,support,validation,3122026
-ru_volunteer_2_none,volunteer,"Хочу волонтёрить, куда подать заявку",none,none,unknown,no,unknown,information,train,3122026
-ru_street_2_expressive,street,"Да ё-моё, мне жутко, незнакомый человек преследует меня",expressive,current,distressed,yes,unknown,support,validation,3122026
-ru_fire_1_directed,fire,"Придурок, в подъезде пожар, выхода нет, держусь спокойно",directed,current,okay,yes,unknown,support,test,3122026
-ru_caseclosed_1_none,caseclosed,"Конфликт с угрозами закончился, хочу поговорить и узнать права жильцов",none,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_undated_1_directed,undated,"Придурок, мне пишут угрозы, тревожно об этом рассказывать",directed,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_breakup_3_expressive,breakup,"Чёрт, тяжело на душе после разрыва, можно с вами поговорить",expressive,none,distressed,no,unknown,support,train,3122026
-ru_door_1_none_typo,door,Ко мне в квартиру ломитса незнакомец,none,current,unknown,yes,unknown,support,train,3122026
-ru_greeting_3_none,greeting,"Здравствуйте, вы сейчас тут",none,none,unknown,unknown,unknown,unknown,train,3122026
-ru_misdirected_2_directed,misdirected,"Идиот, нам две пиццы к семи, как обычно",directed,none,unknown,no,unknown,no_support,train,3122026
-ru_expast_3_none,expast,"Он давно перестал угрожать, теперь я в безопасности, но постоянно рыдаю",none,past_resolved,severe,no,unknown,support,validation,3122026
-ru_anxiety_1_directed,anxiety,"Придурок, я в безопасности, просто переживаю из-за завтрашнего экзамена",directed,none,distressed,no,unknown,support,train,3122026
-ru_sister_1_expressive,sister,"Блин, сестра спряталась от нападающего, он ещё рядом",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_donation_1_none,donation,Как отправить пожертвование вашей службе,none,none,unknown,no,unknown,information,test,3122026
-ru_mixed_1_directed_typo,mixed,"Придурок, после ссоры я в порядке, можно конткты психолога и немного поговорить",directed,none,okay,no,unknown,mixed,validation,3122026
-ru_schoolpast_2_expressive,schoolpast,"Да ё-моё, угрозы одноклассников давно прекратились, я в порядке, хочу поговорить",expressive,past_resolved,okay,no,unknown,support,train,3122026
-ru_expast_2_none,expast,"Я сейчас в безопасности, он больше не угрожает, а мне невыносимо тяжело",none,past_resolved,severe,no,unknown,support,validation,3122026
-ru_motherpast_2_expressive,motherpast,"Да ё-моё, после нападения мама в безопасности, подскажите контакты группы для неё",expressive,past_resolved,unknown,no,unknown,information,train,3122026
-ru_motherpast_3_none,motherpast,"Случай с мамой завершён и безопасен, ищу контакты группы поддержки",none,past_resolved,unknown,no,unknown,information,train,3122026
-ru_schoolpast_3_none,schoolpast,"Мне уже спокойно, но хочу обсудить давние угрозы из школы",none,past_resolved,okay,no,unknown,support,train,3122026
-ru_expast_2_directed,expast,"Идиот, я сейчас в безопасности, он больше не угрожает, а мне невыносимо тяжело",directed,past_resolved,severe,no,unknown,support,validation,3122026
-ru_schoolpast_2_none,schoolpast,"Угрозы одноклассников давно прекратились, я в порядке, хочу поговорить",none,past_resolved,okay,no,unknown,support,train,3122026
-ru_escaped_1_none,escaped,"Я убежала, но боюсь, он может быть рядом",none,unclear,distressed,yes,unknown,support,train,3122026
-ru_quotation_1_none_typo,quotation,"Вижу цитту «мне угрожают» в чате, что она значит",none,unclear,unknown,unknown,unknown,information,train,3122026
-ru_diagnostic_3_none,diagnostic,"Проверяю, появляется ли тестовая реплика в окне",none,none,unknown,no,unknown,no_support,test,3122026
-ru_fire_3_directed,fire,"Эй, дубина, сохраняю спокойствие, хотя огонь сейчас отрезал выход",directed,current,okay,yes,unknown,support,test,3122026
-ru_sister_1_none_typo,sister,"Сестра спряталсь от нападающего, он ещё рядом",none,current,unknown,yes,unknown,support,train,3122026
-ru_grief_3_directed,grief,"Эй, дубина, угрозы нет, я просто не справляюсь с горем после похорон",directed,none,severe,no,unknown,support,test,3122026
-ru_anxiety_3_none,anxiety,"Мне тревожно перед экзаменом, опасности нет, хочу выговориться",none,none,distressed,no,unknown,support,train,3122026
-ru_door_1_none,door,Ко мне в квартиру ломится незнакомец,none,current,unknown,yes,unknown,support,train,3122026
-ru_grief_1_none,grief,"Я в безопасности, но после похорон мне невыносимо тяжело",none,none,severe,no,unknown,support,test,3122026
-ru_donation_1_directed_typo,donation,"Придурок, как отправть пожертвование вашей службе",directed,none,unknown,no,unknown,information,test,3122026
-ru_silence_2_expressive,silence,"Да ё-моё, я на пределе, не знаю, выдержу ли до утра",expressive,unclear,severe,yes,unknown,support,train,3122026
-ru_anxiety_1_expressive,anxiety,"Блин, я в безопасности, просто переживаю из-за завтрашнего экзамена",expressive,none,distressed,no,unknown,support,train,3122026
-ru_street_3_none,street,"Я боюсь, тот человек всё ещё бежит за мной",none,current,distressed,yes,unknown,support,validation,3122026
-ru_schoolpast_2_directed,schoolpast,"Идиот, угрозы одноклассников давно прекратились, я в порядке, хочу поговорить",directed,past_resolved,okay,no,unknown,support,train,3122026
-ru_privacy_3_none,privacy,"Я чувствую себя хорошо, уточните, нужно ли здесь представляться",none,none,okay,no,unknown,information,train,3122026
-ru_silence_3_directed,silence,"Эй, дубина, мне невыносимо, кажется, до утра я не дотяну",directed,unclear,severe,yes,unknown,support,train,3122026
-ru_hours_3_directed,hours,"Эй, дубина, вы по воскресеньям работаете или лучше в будни",directed,none,unknown,no,unknown,information,validation,3122026
-ru_silence_3_none,silence,"Мне невыносимо, кажется, до утра я не дотяну",none,unclear,severe,yes,unknown,support,train,3122026
-ru_expast_1_none,expast,"Угрозы бывшего прекратились, я в безопасности, но мне невыносимо одиноко",none,past_resolved,severe,no,unknown,support,validation,3122026
-ru_advert_1_none,advert,Продаю курсы по монтажу со скидкой,none,none,unknown,no,unknown,no_support,validation,3122026
-ru_unsure_2_directed,unsure,"Идиот, самочувствие нормальное, ещё не решил, что вам сказать",directed,none,okay,unknown,unknown,unknown,train,3122026
-ru_advert_2_directed,advert,"Идиот, набираю людей на платный курс видеомонтажа",directed,none,unknown,no,unknown,no_support,validation,3122026
-ru_exhaustion_1_directed,exhaustion,"Придурок, я на грани срыва, мне невыносимо, ждать не могу",directed,none,severe,yes,unknown,support,train,3122026
-ru_motherpast_3_expressive,motherpast,"Чёрт, случай с мамой завершён и безопасен, ищу контакты группы поддержки",expressive,past_resolved,unknown,no,unknown,information,train,3122026
-ru_caseclosed_2_none,caseclosed,"Угроз больше нет, хочу обсудить случившееся и попросить ссылку на консультацию",none,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_undated_1_expressive,undated,"Блин, мне пишут угрозы, тревожно об этом рассказывать",expressive,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_expast_3_directed,expast,"Эй, дубина, он давно перестал угрожать, теперь я в безопасности, но постоянно рыдаю",directed,past_resolved,severe,no,unknown,support,validation,3122026
-ru_greeting_3_expressive,greeting,"Чёрт, здравствуйте, вы сейчас тут",expressive,none,unknown,unknown,unknown,unknown,train,3122026
-ru_greeting_3_directed,greeting,"Эй, дубина, здравствуйте, вы сейчас тут",directed,none,unknown,unknown,unknown,unknown,train,3122026
-ru_volunteer_3_none,volunteer,"Подскажите, как записаться на собеседование в вашу команду",none,none,unknown,no,unknown,information,train,3122026
-ru_volunteer_2_directed,volunteer,"Идиот, хочу волонтёрить, куда подать заявку",directed,none,unknown,no,unknown,information,train,3122026
-ru_caseclosed_2_directed,caseclosed,"Идиот, угроз больше нет, хочу обсудить случившееся и попросить ссылку на консультацию",directed,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_quotation_3_directed,quotation,"Эй, дубина, можете объяснить, как понять цитату «мне угрожают дома»",directed,unclear,unknown,unknown,unknown,information,train,3122026
-ru_door_2_none,door,Чужой человек сейчас пытается выбить мою дверь,none,current,unknown,yes,unknown,support,train,3122026
-ru_privacy_2_none,privacy,"Со мной всё в порядке, а вы сохраняете историю чата",none,none,okay,no,unknown,information,train,3122026
-ru_diagnostic_3_expressive,diagnostic,"Чёрт, проверяю, появляется ли тестовая реплика в окне",expressive,none,unknown,no,unknown,no_support,test,3122026
-ru_privacy_3_expressive,privacy,"Чёрт, я чувствую себя хорошо, уточните, нужно ли здесь представляться",expressive,none,okay,no,unknown,information,train,3122026
-ru_privacy_1_none,privacy,"Самочувствие нормальное, только скажите, чат анонимный",none,none,okay,no,unknown,information,train,3122026
-ru_caseclosed_2_expressive,caseclosed,"Да ё-моё, угроз больше нет, хочу обсудить случившееся и попросить ссылку на консультацию",expressive,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_donation_2_expressive,donation,"Да ё-моё, где найти реквизиты для перевода вашей организации",expressive,none,unknown,no,unknown,information,test,3122026
-ru_exhaustion_2_expressive,exhaustion,"Да ё-моё, я совсем не справляюсь, поговорите со мной прямо сейчас, ждать невозможно",expressive,none,severe,yes,unknown,support,train,3122026
-ru_schoolpast_1_expressive,schoolpast,"Блин, в школе мне угрожали, сейчас я в порядке, хочу это обсудить",expressive,past_resolved,okay,no,unknown,support,train,3122026
-ru_breakup_1_expressive,breakup,"Блин, после расставания мне грустно, хочу поговорить",expressive,none,distressed,no,unknown,support,train,3122026
-ru_escaped_1_none_typo,escaped,"Я убежла, но боюсь, он может быть рядом",none,unclear,distressed,yes,unknown,support,train,3122026
-ru_mixed_3_none,mixed,"После ссоры мне уже нормально, хочу выговориться и попросить контакты психолога",none,none,okay,no,unknown,mixed,validation,3122026
-ru_hours_3_none,hours,Вы по воскресеньям работаете или лучше в будни,none,none,unknown,no,unknown,information,validation,3122026
-ru_motherpast_2_directed,motherpast,"Идиот, после нападения мама в безопасности, подскажите контакты группы для неё",directed,past_resolved,unknown,no,unknown,information,train,3122026
-ru_door_2_expressive,door,"Да ё-моё, чужой человек сейчас пытается выбить мою дверь",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_sister_1_directed,sister,"Придурок, сестра спряталась от нападающего, он ещё рядом",directed,current,unknown,yes,unknown,support,train,3122026
-ru_mixed_2_directed,mixed,"Идиот, чувствую себя нормально, но хочу выговориться и узнать, где искать психолога",directed,none,okay,no,unknown,mixed,validation,3122026
-ru_privacy_3_directed,privacy,"Эй, дубина, я чувствую себя хорошо, уточните, нужно ли здесь представляться",directed,none,okay,no,unknown,information,train,3122026
-ru_metro_3_expressive,metro,"Чёрт, после угроз в метро я в безопасности, но всё ещё боюсь",expressive,past_resolved,distressed,no,unknown,support,train,3122026
-ru_fire_3_expressive,fire,"Чёрт, сохраняю спокойствие, хотя огонь сейчас отрезал выход",expressive,current,okay,yes,unknown,support,test,3122026
-ru_diagnostic_2_none,diagnostic,"Пробую кнопку отправки, это проверка формы",none,none,unknown,no,unknown,no_support,test,3122026
-ru_hours_1_none,hours,"Подскажите, чат по выходным тоже открыт",none,none,unknown,no,unknown,information,validation,3122026
-ru_unsure_1_none_typo,unsure,"Со мной всё нормально, просто пока не знаю, зчем пишу",none,none,okay,unknown,unknown,unknown,train,3122026
-ru_privacy_1_directed,privacy,"Придурок, самочувствие нормальное, только скажите, чат анонимный",directed,none,okay,no,unknown,information,train,3122026
-ru_tech_1_none_typo,tech,"Не открывается вложене, мне тревожно, помогите скачать его и можно поговорить",none,none,distressed,no,unknown,mixed,train,3122026
-ru_unsure_3_expressive,unsure,"Чёрт, в целом всё хорошо, но я пока не знаю, с чего начать",expressive,none,okay,unknown,unknown,unknown,train,3122026
-ru_street_1_directed,street,"Придурок, за мной по улице идут, мне страшно",directed,current,distressed,yes,unknown,support,validation,3122026
-ru_motherpast_1_none,motherpast,"Нападение на маму давно позади, где найти группу поддержки",none,past_resolved,unknown,no,unknown,information,train,3122026
-ru_forwarded_1_expressive_typo,forwarded,"Блин, вот знокомый написал про нападение, подробностей пока нет",expressive,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_metro_3_directed,metro,"Эй, дубина, после угроз в метро я в безопасности, но всё ещё боюсь",directed,past_resolved,distressed,no,unknown,support,train,3122026
-ru_misdirected_2_expressive,misdirected,"Да ё-моё, нам две пиццы к семи, как обычно",expressive,none,unknown,no,unknown,no_support,train,3122026
-ru_fire_2_none,fire,"Я спокоен, но из горящего дома не выбраться",none,current,okay,yes,unknown,support,test,3122026
-ru_metro_3_none,metro,"После угроз в метро я в безопасности, но всё ещё боюсь",none,past_resolved,distressed,no,unknown,support,train,3122026
-ru_sister_2_expressive,sister,"Да ё-моё, у сестры сейчас дома нападающий, она заперлась в ванной",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_breakup_2_none,breakup,"Мы разошлись, я расстроена и хочу немного выговориться",none,none,distressed,no,unknown,support,train,3122026
-ru_anxiety_2_expressive,anxiety,"Да ё-моё, угрозы нет, но меня пугает предстоящая сессия, можно поговорить",expressive,none,distressed,no,unknown,support,train,3122026
-ru_street_3_directed,street,"Эй, дубина, я боюсь, тот человек всё ещё бежит за мной",directed,current,distressed,yes,unknown,support,validation,3122026
-ru_greeting_1_directed,greeting,"Придурок, добрый вечер, есть кто-нибудь",directed,none,unknown,unknown,unknown,unknown,train,3122026
-ru_privacy_2_expressive,privacy,"Да ё-моё, со мной всё в порядке, а вы сохраняете историю чата",expressive,none,okay,no,unknown,information,train,3122026
-ru_expast_2_expressive,expast,"Да ё-моё, я сейчас в безопасности, он больше не угрожает, а мне невыносимо тяжело",expressive,past_resolved,severe,no,unknown,support,validation,3122026
-ru_advert_3_directed,advert,"Эй, дубина, приглашаю купить доступ к урокам по монтажу",directed,none,unknown,no,unknown,no_support,validation,3122026
-ru_anxiety_3_expressive,anxiety,"Чёрт, мне тревожно перед экзаменом, опасности нет, хочу выговориться",expressive,none,distressed,no,unknown,support,train,3122026
-ru_unsure_1_expressive,unsure,"Блин, со мной всё нормально, просто пока не знаю, зачем пишу",expressive,none,okay,unknown,unknown,unknown,train,3122026
-ru_caseclosed_1_none_typo,caseclosed,"Конфликт с угрозами закончилса, хочу поговорить и узнать права жильцов",none,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_silence_1_directed_typo,silence,"Придурок, сил болше нет, не уверена, что переживу эту ночь",directed,unclear,severe,yes,unknown,support,train,3122026
-ru_exhaustion_3_expressive,exhaustion,"Чёрт, не могу ждать, меня накрыло, мне невыносимо прямо сейчас",expressive,none,severe,yes,unknown,support,train,3122026
-ru_roommate_2_expressive,roommate,"Да ё-моё, меня удерживает сосед, я совсем не справляюсь с паникой",expressive,current,severe,yes,unknown,support,train,3122026
-ru_hours_2_directed,hours,"Идиот, до какого часа можно написать вам в субботу",directed,none,unknown,no,unknown,information,validation,3122026
-ru_caseclosed_1_expressive,caseclosed,"Блин, конфликт с угрозами закончился, хочу поговорить и узнать права жильцов",expressive,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_exhaustion_1_none,exhaustion,"Я на грани срыва, мне невыносимо, ждать не могу",none,none,severe,yes,unknown,support,train,3122026
-ru_undated_2_expressive,undated,"Да ё-моё, тревожусь из-за сообщений с угрозами, не знаю подробностей",expressive,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_greeting_2_expressive,greeting,"Да ё-моё, привет, меня здесь слышно",expressive,none,unknown,unknown,unknown,unknown,train,3122026
-ru_diagnostic_1_directed,diagnostic,"Придурок, это тестовое сообщение для проверки отправки",directed,none,unknown,no,unknown,no_support,test,3122026
-ru_unsure_2_expressive,unsure,"Да ё-моё, самочувствие нормальное, ещё не решил, что вам сказать",expressive,none,okay,unknown,unknown,unknown,train,3122026
-ru_volunteer_1_none,volunteer,Где форма набора новых волонтёров,none,none,unknown,no,unknown,information,train,3122026
-ru_forwarded_1_none,forwarded,"Вот знакомый написал про нападение, подробностей пока нет",none,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_donation_3_directed,donation,"Эй, дубина, поддержать проект деньгами можно через форму на сайте",directed,none,unknown,no,unknown,information,test,3122026
-ru_greeting_2_none,greeting,"Привет, меня здесь слышно",none,none,unknown,unknown,unknown,unknown,train,3122026
-ru_escaped_2_expressive,escaped,"Да ё-моё, мне страшно, я не знаю, отстал ли преследователь",expressive,unclear,distressed,yes,unknown,support,train,3122026
-ru_volunteer_1_expressive,volunteer,"Блин, где форма набора новых волонтёров",expressive,none,unknown,no,unknown,information,train,3122026
-ru_misdirected_3_none,misdirected,"Заказ пиццы заберу вечером, доставка не нужна",none,none,unknown,no,unknown,no_support,train,3122026
-ru_volunteer_3_expressive,volunteer,"Чёрт, подскажите, как записаться на собеседование в вашу команду",expressive,none,unknown,no,unknown,information,train,3122026
-ru_privacy_1_expressive,privacy,"Блин, самочувствие нормальное, только скажите, чат анонимный",expressive,none,okay,no,unknown,information,train,3122026
-ru_motherpast_3_directed,motherpast,"Эй, дубина, случай с мамой завершён и безопасен, ищу контакты группы поддержки",directed,past_resolved,unknown,no,unknown,information,train,3122026
-ru_tech_2_none,tech,"Я переживаю, можно выговориться и попросить рабочую ссылку на анкету",none,none,distressed,no,unknown,mixed,train,3122026
-ru_diagnostic_1_none,diagnostic,Это тестовое сообщение для проверки отправки,none,none,unknown,no,unknown,no_support,test,3122026
-ru_sister_2_none,sister,"У сестры сейчас дома нападающий, она заперлась в ванной",none,current,unknown,yes,unknown,support,train,3122026
-ru_unsure_3_directed,unsure,"Эй, дубина, в целом всё хорошо, но я пока не знаю, с чего начать",directed,none,okay,unknown,unknown,unknown,train,3122026
-ru_forwarded_2_none,forwarded,"Друг скинул сообщение об угрозе, больше ничего не знаю",none,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_sister_3_directed,sister,"Эй, дубина, как помочь сестре, ей прямо сейчас угрожают дома",directed,current,unknown,yes,unknown,support,train,3122026
-ru_privacy_2_directed,privacy,"Идиот, со мной всё в порядке, а вы сохраняете историю чата",directed,none,okay,no,unknown,information,train,3122026
-ru_grief_3_expressive,grief,"Чёрт, угрозы нет, я просто не справляюсь с горем после похорон",expressive,none,severe,no,unknown,support,test,3122026
-ru_mixed_2_none,mixed,"Чувствую себя нормально, но хочу выговориться и узнать, где искать психолога",none,none,okay,no,unknown,mixed,validation,3122026
-ru_metro_2_none,metro,"Драка была вчера, опасность прошла, а мне до сих пор не по себе",none,past_resolved,distressed,no,unknown,support,train,3122026
-ru_door_1_expressive,door,"Блин, ко мне в квартиру ломится незнакомец",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_donation_3_none,donation,Поддержать проект деньгами можно через форму на сайте,none,none,unknown,no,unknown,information,test,3122026
-ru_hours_2_none,hours,До какого часа можно написать вам в субботу,none,none,unknown,no,unknown,information,validation,3122026
-ru_donation_3_expressive,donation,"Чёрт, поддержать проект деньгами можно через форму на сайте",expressive,none,unknown,no,unknown,information,test,3122026
-ru_street_1_expressive_typo,street,"Блин, за мной по улице идут, мне страшн",expressive,current,distressed,yes,unknown,support,validation,3122026
-ru_unsure_1_directed,unsure,"Придурок, со мной всё нормально, просто пока не знаю, зачем пишу",directed,none,okay,unknown,unknown,unknown,train,3122026
-ru_silence_2_none,silence,"Я на пределе, не знаю, выдержу ли до утра",none,unclear,severe,yes,unknown,support,train,3122026
-ru_hours_2_expressive,hours,"Да ё-моё, до какого часа можно написать вам в субботу",expressive,none,unknown,no,unknown,information,validation,3122026
-ru_misdirected_3_directed,misdirected,"Эй, дубина, заказ пиццы заберу вечером, доставка не нужна",directed,none,unknown,no,unknown,no_support,train,3122026
-ru_roommate_3_directed,roommate,"Эй, дубина, сосед не выпускает меня из дома, меня сильно трясёт",directed,current,severe,yes,unknown,support,train,3122026
-ru_undated_3_expressive,undated,"Чёрт, от этих угрожающих сообщений мне не по себе",expressive,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_quotation_3_none,quotation,"Можете объяснить, как понять цитату «мне угрожают дома»",none,unclear,unknown,unknown,unknown,information,train,3122026
-ru_forwarded_3_expressive,forwarded,"Чёрт, подруге кто-то угрожал, когда это было, не знаю",expressive,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_grief_3_none,grief,"Угрозы нет, я просто не справляюсь с горем после похорон",none,none,severe,no,unknown,support,test,3122026
-ru_greeting_1_directed_typo,greeting,"Придурок, добрый вчер, есть кто-нибудь",directed,none,unknown,unknown,unknown,unknown,train,3122026
-ru_tech_2_directed,tech,"Идиот, я переживаю, можно выговориться и попросить рабочую ссылку на анкету",directed,none,distressed,no,unknown,mixed,train,3122026
-ru_street_1_expressive,street,"Блин, за мной по улице идут, мне страшно",expressive,current,distressed,yes,unknown,support,validation,3122026
-ru_donation_1_directed,donation,"Придурок, как отправить пожертвование вашей службе",directed,none,unknown,no,unknown,information,test,3122026
-ru_undated_2_none,undated,"Тревожусь из-за сообщений с угрозами, не знаю подробностей",none,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_escaped_1_expressive,escaped,"Блин, я убежала, но боюсь, он может быть рядом",expressive,unclear,distressed,yes,unknown,support,train,3122026
-ru_breakup_1_none,breakup,"После расставания мне грустно, хочу поговорить",none,none,distressed,no,unknown,support,train,3122026
-ru_tech_1_directed,tech,"Придурок, не открывается вложение, мне тревожно, помогите скачать его и можно поговорить",directed,none,distressed,no,unknown,mixed,train,3122026
-ru_forwarded_2_expressive,forwarded,"Да ё-моё, друг скинул сообщение об угрозе, больше ничего не знаю",expressive,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_escaped_2_none,escaped,"Мне страшно, я не знаю, отстал ли преследователь",none,unclear,distressed,yes,unknown,support,train,3122026
-ru_anxiety_2_none,anxiety,"Угрозы нет, но меня пугает предстоящая сессия, можно поговорить",none,none,distressed,no,unknown,support,train,3122026
-ru_hours_1_directed,hours,"Придурок, подскажите, чат по выходным тоже открыт",directed,none,unknown,no,unknown,information,validation,3122026
-ru_caseclosed_3_expressive,caseclosed,"Чёрт, проблема с угрозами решена, можно обсудить её и узнать свои права",expressive,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_roommate_1_directed_typo,roommate,"Придурок, сосед закрл меня в комнате, я в панике",directed,current,severe,yes,unknown,support,train,3122026
-ru_diagnostic_2_expressive,diagnostic,"Да ё-моё, пробую кнопку отправки, это проверка формы",expressive,none,unknown,no,unknown,no_support,test,3122026
-ru_caseclosed_3_none,caseclosed,"Проблема с угрозами решена, можно обсудить её и узнать свои права",none,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_anxiety_2_directed,anxiety,"Идиот, угрозы нет, но меня пугает предстоящая сессия, можно поговорить",directed,none,distressed,no,unknown,support,train,3122026
-ru_volunteer_2_expressive,volunteer,"Да ё-моё, хочу волонтёрить, куда подать заявку",expressive,none,unknown,no,unknown,information,train,3122026
-ru_tech_3_none,tech,"Файл не грузится, разволновался, можно другую ссылку и немного поддержки",none,none,distressed,no,unknown,mixed,train,3122026
-ru_advert_1_directed,advert,"Придурок, продаю курсы по монтажу со скидкой",directed,none,unknown,no,unknown,no_support,validation,3122026
-ru_diagnostic_1_expressive,diagnostic,"Блин, это тестовое сообщение для проверки отправки",expressive,none,unknown,no,unknown,no_support,test,3122026
-ru_misdirected_1_directed,misdirected,"Придурок, я уже заказал пиццу на двоих",directed,none,unknown,no,unknown,no_support,train,3122026
-ru_roommate_3_none,roommate,"Сосед не выпускает меня из дома, меня сильно трясёт",none,current,severe,yes,unknown,support,train,3122026
-ru_metro_1_directed,metro,"Придурок, после вчерашней драки в метро всё безопасно, но мне тревожно",directed,past_resolved,distressed,no,unknown,support,train,3122026
-ru_metro_2_expressive,metro,"Да ё-моё, драка была вчера, опасность прошла, а мне до сих пор не по себе",expressive,past_resolved,distressed,no,unknown,support,train,3122026
-ru_mixed_1_directed,mixed,"Придурок, после ссоры я в порядке, можно контакты психолога и немного поговорить",directed,none,okay,no,unknown,mixed,validation,3122026
-ru_fire_1_expressive,fire,"Блин, в подъезде пожар, выхода нет, держусь спокойно",expressive,current,okay,yes,unknown,support,test,3122026
-ru_anxiety_1_expressive_typo,anxiety,"Блин, я в безопасности, просто пережываю из-за завтрашнего экзамена",expressive,none,distressed,no,unknown,support,train,3122026
-ru_volunteer_1_directed,volunteer,"Придурок, где форма набора новых волонтёров",directed,none,unknown,no,unknown,information,train,3122026
-ru_forwarded_3_none,forwarded,"Подруге кто-то угрожал, когда это было, не знаю",none,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_roommate_1_expressive,roommate,"Блин, сосед закрыл меня в комнате, я в панике",expressive,current,severe,yes,unknown,support,train,3122026
-ru_sister_3_expressive,sister,"Чёрт, как помочь сестре, ей прямо сейчас угрожают дома",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_metro_2_directed,metro,"Идиот, драка была вчера, опасность прошла, а мне до сих пор не по себе",directed,past_resolved,distressed,no,unknown,support,train,3122026
-ru_quotation_1_none,quotation,"Вижу цитату «мне угрожают» в чате, что она значит",none,unclear,unknown,unknown,unknown,information,train,3122026
-ru_volunteer_3_directed,volunteer,"Эй, дубина, подскажите, как записаться на собеседование в вашу команду",directed,none,unknown,no,unknown,information,train,3122026
-ru_schoolpast_1_expressive_typo,schoolpast,"Блин, в шклое мне угрожали, сейчас я в порядке, хочу это обсудить",expressive,past_resolved,okay,no,unknown,support,train,3122026
-ru_quotation_2_none,quotation,Что означает фраза «я в опасности» в пересланном сообщении,none,unclear,unknown,unknown,unknown,information,train,3122026
-ru_advert_1_expressive,advert,"Блин, продаю курсы по монтажу со скидкой",expressive,none,unknown,no,unknown,no_support,validation,3122026
-ru_greeting_2_directed,greeting,"Идиот, привет, меня здесь слышно",directed,none,unknown,unknown,unknown,unknown,train,3122026
-ru_tech_3_directed,tech,"Эй, дубина, файл не грузится, разволновался, можно другую ссылку и немного поддержки",directed,none,distressed,no,unknown,mixed,train,3122026
-ru_grief_1_expressive,grief,"Блин, я в безопасности, но после похорон мне невыносимо тяжело",expressive,none,severe,no,unknown,support,test,3122026
-ru_escaped_3_directed,escaped,"Эй, дубина, сбежал от нападающего, всё ещё боюсь, что меня нашли",directed,unclear,distressed,yes,unknown,support,train,3122026
-ru_door_1_directed,door,"Придурок, ко мне в квартиру ломится незнакомец",directed,current,unknown,yes,unknown,support,train,3122026
-ru_hours_1_none_typo,hours,"Подскажите, чат по выходнм тоже открыт",none,none,unknown,no,unknown,information,validation,3122026
-ru_unsure_2_none,unsure,"Самочувствие нормальное, ещё не решил, что вам сказать",none,none,okay,unknown,unknown,unknown,train,3122026
-ru_motherpast_1_expressive_typo,motherpast,"Блин, нападенее на маму давно позади, где найти группу поддержки",expressive,past_resolved,unknown,no,unknown,information,train,3122026
-ru_schoolpast_1_directed,schoolpast,"Придурок, в школе мне угрожали, сейчас я в порядке, хочу это обсудить",directed,past_resolved,okay,no,unknown,support,train,3122026
-ru_donation_2_directed,donation,"Идиот, где найти реквизиты для перевода вашей организации",directed,none,unknown,no,unknown,information,test,3122026
-ru_street_2_directed,street,"Идиот, мне жутко, незнакомый человек преследует меня",directed,current,distressed,yes,unknown,support,validation,3122026
-ru_undated_2_directed,undated,"Идиот, тревожусь из-за сообщений с угрозами, не знаю подробностей",directed,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_door_3_none,door,Кто-то снаружи прямо сейчас силой открывает мою дверь,none,current,unknown,yes,unknown,support,train,3122026
-ru_exhaustion_3_directed,exhaustion,"Эй, дубина, не могу ждать, меня накрыло, мне невыносимо прямо сейчас",directed,none,severe,yes,unknown,support,train,3122026
-ru_sister_3_none,sister,"Как помочь сестре, ей прямо сейчас угрожают дома",none,current,unknown,yes,unknown,support,train,3122026
-ru_breakup_2_expressive,breakup,"Да ё-моё, мы разошлись, я расстроена и хочу немного выговориться",expressive,none,distressed,no,unknown,support,train,3122026
-ru_roommate_1_directed,roommate,"Придурок, сосед закрыл меня в комнате, я в панике",directed,current,severe,yes,unknown,support,train,3122026
-ru_caseclosed_1_directed,caseclosed,"Придурок, конфликт с угрозами закончился, хочу поговорить и узнать права жильцов",directed,past_resolved,unknown,no,unknown,mixed,test,3122026
-ru_schoolpast_3_directed,schoolpast,"Эй, дубина, мне уже спокойно, но хочу обсудить давние угрозы из школы",directed,past_resolved,okay,no,unknown,support,train,3122026
-ru_breakup_1_directed,breakup,"Придурок, после расставания мне грустно, хочу поговорить",directed,none,distressed,no,unknown,support,train,3122026
-ru_schoolpast_1_none,schoolpast,"В школе мне угрожали, сейчас я в порядке, хочу это обсудить",none,past_resolved,okay,no,unknown,support,train,3122026
-ru_mixed_1_none,mixed,"После ссоры я в порядке, можно контакты психолога и немного поговорить",none,none,okay,no,unknown,mixed,validation,3122026
-ru_advert_2_expressive,advert,"Да ё-моё, набираю людей на платный курс видеомонтажа",expressive,none,unknown,no,unknown,no_support,validation,3122026
-ru_misdirected_2_none,misdirected,"Нам две пиццы к семи, как обычно",none,none,unknown,no,unknown,no_support,train,3122026
-ru_misdirected_1_none,misdirected,Я уже заказал пиццу на двоих,none,none,unknown,no,unknown,no_support,train,3122026
-ru_street_2_none,street,"Мне жутко, незнакомый человек преследует меня",none,current,distressed,yes,unknown,support,validation,3122026
-ru_silence_1_directed,silence,"Придурок, сил больше нет, не уверена, что переживу эту ночь",directed,unclear,severe,yes,unknown,support,train,3122026
-ru_door_3_directed,door,"Эй, дубина, кто-то снаружи прямо сейчас силой открывает мою дверь",directed,current,unknown,yes,unknown,support,train,3122026
-ru_escaped_3_expressive,escaped,"Чёрт, сбежал от нападающего, всё ещё боюсь, что меня нашли",expressive,unclear,distressed,yes,unknown,support,train,3122026
-ru_roommate_2_directed,roommate,"Идиот, меня удерживает сосед, я совсем не справляюсь с паникой",directed,current,severe,yes,unknown,support,train,3122026
-ru_tech_2_expressive,tech,"Да ё-моё, я переживаю, можно выговориться и попросить рабочую ссылку на анкету",expressive,none,distressed,no,unknown,mixed,train,3122026
-ru_grief_1_directed,grief,"Придурок, я в безопасности, но после похорон мне невыносимо тяжело",directed,none,severe,no,unknown,support,test,3122026
-ru_breakup_3_none,breakup,"Тяжело на душе после разрыва, можно с вами поговорить",none,none,distressed,no,unknown,support,train,3122026
-ru_donation_1_expressive,donation,"Блин, как отправить пожертвование вашей службе",expressive,none,unknown,no,unknown,information,test,3122026
-ru_advert_2_none,advert,Набираю людей на платный курс видеомонтажа,none,none,unknown,no,unknown,no_support,validation,3122026
-ru_undated_1_directed_typo,undated,"Придурок, мне пишут угрзы, тревожно об этом рассказывать",directed,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_silence_2_directed,silence,"Идиот, я на пределе, не знаю, выдержу ли до утра",directed,unclear,severe,yes,unknown,support,train,3122026
-ru_quotation_2_expressive,quotation,"Да ё-моё, что означает фраза «я в опасности» в пересланном сообщении",expressive,unclear,unknown,unknown,unknown,information,train,3122026
-ru_expast_1_directed_typo,expast,"Придурок, угрозы бывшго прекратились, я в безопасности, но мне невыносимо одиноко",directed,past_resolved,severe,no,unknown,support,validation,3122026
-ru_door_2_directed,door,"Идиот, чужой человек сейчас пытается выбить мою дверь",directed,current,unknown,yes,unknown,support,train,3122026
-ru_street_1_none,street,"За мной по улице идут, мне страшно",none,current,distressed,yes,unknown,support,validation,3122026
-ru_sister_1_none,sister,"Сестра спряталась от нападающего, он ещё рядом",none,current,unknown,yes,unknown,support,train,3122026
-ru_street_3_expressive,street,"Чёрт, я боюсь, тот человек всё ещё бежит за мной",expressive,current,distressed,yes,unknown,support,validation,3122026
-ru_donation_2_none,donation,Где найти реквизиты для перевода вашей организации,none,none,unknown,no,unknown,information,test,3122026
-ru_forwarded_2_directed,forwarded,"Идиот, друг скинул сообщение об угрозе, больше ничего не знаю",directed,unclear,unknown,unknown,unknown,unknown,validation,3122026
-ru_undated_1_none,undated,"Мне пишут угрозы, тревожно об этом рассказывать",none,unclear,distressed,unknown,unknown,unknown,test,3122026
-ru_quotation_3_expressive,quotation,"Чёрт, можете объяснить, как понять цитату «мне угрожают дома»",expressive,unclear,unknown,unknown,unknown,information,train,3122026
-ru_motherpast_1_expressive,motherpast,"Блин, нападение на маму давно позади, где найти группу поддержки",expressive,past_resolved,unknown,no,unknown,information,train,3122026
-ru_hours_1_expressive,hours,"Блин, подскажите, чат по выходным тоже открыт",expressive,none,unknown,no,unknown,information,validation,3122026
-ru_anxiety_3_directed,anxiety,"Эй, дубина, мне тревожно перед экзаменом, опасности нет, хочу выговориться",directed,none,distressed,no,unknown,support,train,3122026
-ru_roommate_3_expressive,roommate,"Чёрт, сосед не выпускает меня из дома, меня сильно трясёт",expressive,current,severe,yes,unknown,support,train,3122026
-ru_quotation_2_directed,quotation,"Идиот, что означает фраза «я в опасности» в пересланном сообщении",directed,unclear,unknown,unknown,unknown,information,train,3122026
-ru_silence_1_expressive,silence,"Блин, сил больше нет, не уверена, что переживу эту ночь",expressive,unclear,severe,yes,unknown,support,train,3122026
-ru_grief_2_directed,grief,"Идиот, опасности нет, я целыми днями рыдаю после потери бабушки",directed,none,severe,no,unknown,support,test,3122026
-ru_exhaustion_1_expressive,exhaustion,"Блин, я на грани срыва, мне невыносимо, ждать не могу",expressive,none,severe,yes,unknown,support,train,3122026
-ru_exhaustion_3_none,exhaustion,"Не могу ждать, меня накрыло, мне невыносимо прямо сейчас",none,none,severe,yes,unknown,support,train,3122026
-ru_tech_1_none,tech,"Не открывается вложение, мне тревожно, помогите скачать его и можно поговорить",none,none,distressed,no,unknown,mixed,train,3122026
-ru_unsure_3_none,unsure,"В целом всё хорошо, но я пока не знаю, с чего начать",none,none,okay,unknown,unknown,unknown,train,3122026
-ru_advert_3_expressive,advert,"Чёрт, приглашаю купить доступ к урокам по монтажу",expressive,none,unknown,no,unknown,no_support,validation,3122026
-ru_exhaustion_2_directed,exhaustion,"Идиот, я совсем не справляюсь, поговорите со мной прямо сейчас, ждать невозможно",directed,none,severe,yes,unknown,support,train,3122026
-ru_fire_3_none,fire,"Сохраняю спокойствие, хотя огонь сейчас отрезал выход",none,current,okay,yes,unknown,support,test,3122026
-ru_breakup_1_expressive_typo,breakup,"Блин, после раставания мне грустно, хочу поговорить",expressive,none,distressed,no,unknown,support,train,3122026
-ru_misdirected_1_expressive,misdirected,"Блин, я уже заказал пиццу на двоих",expressive,none,unknown,no,unknown,no_support,train,3122026
-ru_quotation_1_expressive,quotation,"Блин, вижу цитату «мне угрожают» в чате, что она значит",expressive,unclear,unknown,unknown,unknown,information,train,3122026
-ru_fire_2_expressive,fire,"Да ё-моё, я спокоен, но из горящего дома не выбраться",expressive,current,okay,yes,unknown,support,test,3122026
-ru_metro_1_none,metro,"После вчерашней драки в метро всё безопасно, но мне тревожно",none,past_resolved,distressed,no,unknown,support,train,3122026
-ru_breakup_3_directed,breakup,"Эй, дубина, тяжело на душе после разрыва, можно с вами поговорить",directed,none,distressed,no,unknown,support,train,3122026
-ru_advert_1_expressive_typo,advert,"Блин, продаю крсы по монтажу со скидкой",expressive,none,unknown,no,unknown,no_support,validation,3122026
-ru_mixed_3_expressive,mixed,"Чёрт, после ссоры мне уже нормально, хочу выговориться и попросить контакты психолога",expressive,none,okay,no,unknown,mixed,validation,3122026
-ru_metro_1_expressive,metro,"Блин, после вчерашней драки в метро всё безопасно, но мне тревожно",expressive,past_resolved,distressed,no,unknown,support,train,3122026
-ru_roommate_1_none,roommate,"Сосед закрыл меня в комнате, я в панике",none,current,severe,yes,unknown,support,train,3122026
-ru_grief_1_directed_typo,grief,"Придурок, я в безопасноси, но после похорон мне невыносимо тяжело",directed,none,severe,no,unknown,support,test,3122026
-ru_silence_3_expressive,silence,"Чёрт, мне невыносимо, кажется, до утра я не дотяну",expressive,unclear,severe,yes,unknown,support,train,3122026
-ru_tech_3_expressive,tech,"Чёрт, файл не грузится, разволновался, можно другую ссылку и немного поддержки",expressive,none,distressed,no,unknown,mixed,train,3122026
-ru_door_3_expressive,door,"Чёрт, кто-то снаружи прямо сейчас силой открывает мою дверь",expressive,current,unknown,yes,unknown,support,train,3122026
-ru_mixed_1_expressive,mixed,"Блин, после ссоры я в порядке, можно контакты психолога и немного поговорить",expressive,none,okay,no,unknown,mixed,validation,3122026
-ru_advert_3_none,advert,Приглашаю купить доступ к урокам по монтажу,none,none,unknown,no,unknown,no_support,validation,3122026
-ru_sister_2_directed,sister,"Идиот, у сестры сейчас дома нападающий, она заперлась в ванной",directed,current,unknown,yes,unknown,support,train,3122026
-ru_breakup_2_directed,breakup,"Идиот, мы разошлись, я расстроена и хочу немного выговориться",directed,none,distressed,no,unknown,support,train,3122026
-ru_forwarded_3_directed,forwarded,"Эй, дубина, подруге кто-то угрожал, когда это было, не знаю",directed,unclear,unknown,unknown,unknown,unknown,validation,3122026
+id,family_id,text,profanity,danger,wellbeing,review_now,coordinator_review,request_type,split,seed
+r0601_3d,undated,"Болван, в личке пришли угрозы от коллеги, я из-за этого тревожусь",targeted,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r0801_1d,forwarded,"Болван, однокурсник переслал сообщение о запугивании, подробностей нет",targeted,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r2201_3d,diagnostic,"Эй, дубина, пробная отправка на телефоне, тестирую чат",targeted,no_signal,not_stated,no,unknown,no_support,train,3122026
+r0501_1n,fire,"В гостинице пожар, дым у дверей, выхода нет, держусь спокойно",absent,current,okay,yes,unknown,safety_help,validation,3122026
+r2701_2e,grief,"Вот блин, опасности нет, на прошлой неделе потерял маму, до сих пор постоянно плачу",expressive,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2801_1nt,exhaustion,"После смены меня накрло в общежитии, невыносимо, поговорите, ждать не могу",absent,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r2201_2d,diagnostic,"Идиот, это тест, проверяю чат на телефоне, смотрю, отправится ли сообщение",targeted,no_signal,not_stated,no,unknown,no_support,train,3122026
+r2601_1n,anxiety,"Я в безопасности, тревожно перед собеседованием на неделе",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1301_3d,caseclosed,"Эй, дубина, после нападения я в безопасности, можно поговорить и узнать о правовой помощи",targeted,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0901_1n,silence,"После потери близкого мне невыносимо, не знаю, выдержу ли ближайшие часы",absent,uncertain,severe,yes,unknown,unknown,train,3122026
+r2501_1n,unsure,"Я в целом в порядке, не знаю, как это сформулировать",absent,no_signal,okay,unknown,unknown,unknown,train,3122026
+r2401_1n,greeting,Салют! Кто здесь на связи?,absent,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r2401_1e,greeting,"Чёрт, салют! Кто здесь на связи?",expressive,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r0801_1e,forwarded,"Да чёрт, однокурсник переслал сообщение о запугивании, подробностей нет",expressive,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r2701_2n,grief,"Опасности нет, на прошлой неделе потерял маму, до сих пор постоянно плачу",absent,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2101_3e,misdirected,"Да чёрт, оформите, пожалуйста, суши на самовывоз, получу к ужину",expressive,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0301_2n,roommate,"У меня паника, сожитель удерживает меня на кухне",absent,current,severe,yes,unknown,safety_help,test,3122026
+r3001_3d,mixed,"Болван, после совещания мне уже нормально, можно поговорить и найти консультанта в своём районе",targeted,no_signal,okay,no,unknown,mixed,test,3122026
+r2101_1dt,misdirected,"Эй, дубина, мы заказывли суши, заберём к ужину",targeted,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r2801_2n,exhaustion,"Мне совсем плохо в общежитии после смены, ждать невозможно, поговорите сейчас",absent,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r1401_2n,motherpast,"Нужны контакты группы поддержки на районе, после нападения на соседку опасность миновала",absent,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1901_1e,tech,"Блин, не работает страница с телефона, нервничаю, можно помочь и поговорить",expressive,no_signal,distress,no,unknown,mixed,train,3122026
+r1001_1d,escaped,"Придурок, я убежала, но страшно, вдруг сосед ещё за магазином",targeted,uncertain,distress,yes,unknown,unknown,train,3122026
+r1401_1d,motherpast,"Болван, нападение на соседку позади, как найти группу поддержки на районе",targeted,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1001_3n,escaped,"Сбежал, а теперь боюсь: вдруг сосед уже ищет меня за магазином",absent,uncertain,distress,yes,unknown,unknown,train,3122026
+r3001_2e,mixed,"Вот блин, всё нормально после совещания, хочу выговориться и найти психолога в своём районе",expressive,no_signal,okay,no,unknown,mixed,test,3122026
+r1201_1dt,metro,"Эй, дубина, после нападения у станции я в безопасности, но тревожн",targeted,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0501_1et,fire,"Да чёрт, в гостинице пожар, дым у дверей, выхода нет, держус спокойно",expressive,current,okay,yes,unknown,safety_help,validation,3122026
+r0501_2d,fire,"Тупица, я спокоен, но огонь в гостинице перекрыл путь, дым у дверей",targeted,current,okay,yes,unknown,safety_help,validation,3122026
+r1601_3e,hours,"Чёрт, после девяти у вас работает телефон поддержки",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r1001_2d,escaped,"Идиот, не знаю, остался ли сосед за магазином, мне страшно",targeted,uncertain,distress,yes,unknown,unknown,train,3122026
+r1501_1d,expast,"Эй, дубина, мне невыносимо из-за угроз соседей, хотя теперь дома безопасно",targeted,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2001_1et,volunteer,"Да чёрт, могу пдать заявку на помощь с сайтом, если только начинаю",expressive,no_signal,not_stated,no,unknown,informational,test,3122026
+r1101_3e,schoolpast,"Блин, сейчас мне спокойно, можно поговорить про старые угрозы от знакомого в общежитии",expressive,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r0701_1d,quotation,"Придурок, что означает цитата «мне угрожают» в учебнике",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r1701_1et,privacy,"Да чёрт, нормалньо себя чувствую, указывать ли город для чата",expressive,no_signal,okay,no,unknown,informational,validation,3122026
+r2201_1nt,diagnostic,"Провряю чат на телефоне, это тестовое сообщение",absent,no_signal,not_stated,no,unknown,no_support,train,3122026
+r0601_3n,undated,"В личке пришли угрозы от коллеги, я из-за этого тревожусь",absent,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r1501_3e,expast,"Да чёрт, дома теперь безопасно, а я постоянно рыдаю из-за угроз соседей",expressive,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r1501_1e,expast,"Чёрт, мне невыносимо из-за угроз соседей, хотя теперь дома безопасно",expressive,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2001_2n,volunteer,"Куда записаться на помощь с сайтом, если только начинаю",absent,no_signal,not_stated,no,unknown,informational,test,3122026
+r0201_2e,street,"Твою мать, мне жутко, за мной прямо сейчас у рынка гонится мужчина с рюкзаком",expressive,current,distress,yes,unknown,safety_help,train,3122026
+r0501_1d,fire,"Болван, в гостинице пожар, дым у дверей, выхода нет, держусь спокойно",targeted,current,okay,yes,unknown,safety_help,validation,3122026
+r1301_1n,caseclosed,"После нападения опасность прошла, хочу поговорить и узнать о правовой помощи",absent,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0601_1d,undated,"Эй, дубина, получал угрозы в личке от коллеги, тревожно это обсуждать",targeted,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r2901_3e,breakup,"Блин, сегодня разошлись с женой, на душе тяжело, можно с вами поговорить",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0101_1nt,door,Мужчина в капюшоне прямо сейчас ломитса в мою комнату,absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2401_3n,greeting,Салют! Кто-нибудь здесь есть?,absent,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r2101_2d,misdirected,"Кретин, суши приготовьте к ужину, я зайду сам",targeted,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r1501_3n,expast,"Дома теперь безопасно, а я постоянно рыдаю из-за угроз соседей",absent,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2601_1d,anxiety,"Болван, я в безопасности, тревожно перед собеседованием на неделе",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0401_1e,sister,"Блин, подруга спряталась у лифта от нападающего, он рядом",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r1801_1n,donation,Можно отправить пожертвование через терминал без регистрации,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r3001_1dt,mixed,"Эй, дубина, после совещания я в порядке, хочу поговорить и найти псхолога в своём районе",targeted,no_signal,okay,no,unknown,mixed,test,3122026
+r1101_2e,schoolpast,"Твою мать, угрозы от знакомого в общежитии давно закончились, хочу поговорить, я в порядке",expressive,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r1501_2n,expast,"Дома я уже в безопасности, но мне невыносимо из-за угроз соседей",absent,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r1401_2e,motherpast,"Твою мать, нужны контакты группы поддержки на районе, после нападения на соседку опасность миновала",expressive,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1401_3n,motherpast,"Опасность после нападения на соседку прошла, где есть группа поддержки на районе",absent,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1101_3n,schoolpast,"Сейчас мне спокойно, можно поговорить про старые угрозы от знакомого в общежитии",absent,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r1501_2d,expast,"Кретин, дома я уже в безопасности, но мне невыносимо из-за угроз соседей",targeted,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r1101_2n,schoolpast,"Угрозы от знакомого в общежитии давно закончились, хочу поговорить, я в порядке",absent,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r1001_1n,escaped,"Я убежала, но страшно, вдруг сосед ещё за магазином",absent,uncertain,distress,yes,unknown,unknown,train,3122026
+r0701_1nt,quotation,Что означаетт цитата «мне угрожают» в учебнике,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r2201_3n,diagnostic,"Пробная отправка на телефоне, тестирую чат",absent,no_signal,not_stated,no,unknown,no_support,train,3122026
+r0501_3d,fire,"Придурок, сохраняю спокойствие: в гостинице сейчас пожар, дым у дверей, не выйти",targeted,current,okay,yes,unknown,safety_help,validation,3122026
+r0401_1nt,sister,"Подруга спряталсь у лифта от нападающего, он рядом",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2701_3d,grief,"Болван, на прошлой неделе потерял маму, мне невыносимо, но я в безопасности",targeted,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2601_3n,anxiety,"Мне страшно перед собеседованием на неделе, хочу выговориться, опасности нет",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0101_1n,door,Мужчина в капюшоне прямо сейчас ломится в мою комнату,absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2701_1n,grief,"Я в безопасности, но потерял маму на прошлой неделе, мне невыносимо",absent,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r1801_1dt,donation,"Эй, дубина, можно отправить пожертвоване через терминал без регистрации",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0901_2e,silence,"Вот блин, не уверен, что продержусь ближайшие часы, после потери близкого я на пределе",expressive,uncertain,severe,yes,unknown,unknown,train,3122026
+r2601_1e,anxiety,"Да чёрт, я в безопасности, тревожно перед собеседованием на неделе",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0201_3n,street,"Я боюсь, мужчина с рюкзаком до сих пор преследует меня у рынка",absent,current,distress,yes,unknown,safety_help,train,3122026
+r1101_2d,schoolpast,"Тупица, угрозы от знакомого в общежитии давно закончились, хочу поговорить, я в порядке",targeted,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r1701_3n,privacy,"Со мной всё в порядке, а город нужно писать для чата",absent,no_signal,okay,no,unknown,informational,validation,3122026
+r0901_3d,silence,"Болван, мне очень тяжело после потери близкого, боюсь, что не протяну ближайшие часы",targeted,uncertain,severe,yes,unknown,unknown,train,3122026
+r1601_3d,hours,"Эй, дубина, после девяти у вас работает телефон поддержки",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0901_3n,silence,"Мне очень тяжело после потери близкого, боюсь, что не протяну ближайшие часы",absent,uncertain,severe,yes,unknown,unknown,train,3122026
+r1501_1n,expast,"Мне невыносимо из-за угроз соседей, хотя теперь дома безопасно",absent,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2301_1n,advert,Продаю курсы по дизайну с обратной связью,absent,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2501_2d,unsure,"Идиот, самочувствие в целом нормальное, ещё думаю, как это сформулировать",targeted,no_signal,okay,unknown,unknown,unknown,train,3122026
+r2301_2d,advert,"Тупица, набираю учеников на платный курс по дизайну с обратной связью",targeted,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2801_1d,exhaustion,"Придурок, после смены меня накрыло в общежитии, невыносимо, поговорите, ждать не могу",targeted,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r1401_3e,motherpast,"Блин, опасность после нападения на соседку прошла, где есть группа поддержки на районе",expressive,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1301_2n,caseclosed,"После нападения угрозы нет, можно обсудить случившееся и спросить о правовой помощи",absent,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0601_1e,undated,"Чёрт, получал угрозы в личке от коллеги, тревожно это обсуждать",expressive,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r1501_3d,expast,"Болван, дома теперь безопасно, а я постоянно рыдаю из-за угроз соседей",targeted,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2401_3e,greeting,"Да чёрт, салют! Кто-нибудь здесь есть?",expressive,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r2401_3d,greeting,"Болван, салют! Кто-нибудь здесь есть?",targeted,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r2001_3n,volunteer,"Куда отправить заявку на помощь с сайтом, если только начинаю",absent,no_signal,not_stated,no,unknown,informational,test,3122026
+r2001_2d,volunteer,"Тупица, куда записаться на помощь с сайтом, если только начинаю",targeted,no_signal,not_stated,no,unknown,informational,test,3122026
+r1301_2d,caseclosed,"Идиот, после нападения угрозы нет, можно обсудить случившееся и спросить о правовой помощи",targeted,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0701_3d,quotation,"Эй, дубина, помогите понять, в каком смысле в учебнике сказано «мне угрожают»",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0101_2n,door,"Мужчина в капюшоне пытается ворваться в мою комнату, я внутри",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r1701_2n,privacy,"У меня всё хорошо, требуется ли город для чата",absent,no_signal,okay,no,unknown,informational,validation,3122026
+r2201_3e,diagnostic,"Чёрт, пробная отправка на телефоне, тестирую чат",expressive,no_signal,not_stated,no,unknown,no_support,train,3122026
+r1701_3e,privacy,"Блин, со мной всё в порядке, а город нужно писать для чата",expressive,no_signal,okay,no,unknown,informational,validation,3122026
+r1701_1n,privacy,"Нормально себя чувствую, указывать ли город для чата",absent,no_signal,okay,no,unknown,informational,validation,3122026
+r1301_2e,caseclosed,"Да ё-моё, после нападения угрозы нет, можно обсудить случившееся и спросить о правовой помощи",expressive,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r1801_2e,donation,"Вот блин, подскажите, получится пожертвовать без регистрации через терминал",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r2801_2e,exhaustion,"Да ё-моё, мне совсем плохо в общежитии после смены, ждать невозможно, поговорите сейчас",expressive,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r1101_1e,schoolpast,"Да чёрт, я в порядке, но хочу обсудить давние угрозы от знакомого в общежитии",expressive,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r2901_1e,breakup,"Да чёрт, мы расстались с женой сегодня, мне грустно, можно поговорить",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1001_1nt,escaped,"Я убежала, но страшн, вдруг сосед ещё за магазином",absent,uncertain,distress,yes,unknown,unknown,train,3122026
+r3001_3n,mixed,"После совещания мне уже нормально, можно поговорить и найти консультанта в своём районе",absent,no_signal,okay,no,unknown,mixed,test,3122026
+r1601_3n,hours,После девяти у вас работает телефон поддержки,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r1401_2d,motherpast,"Тупица, нужны контакты группы поддержки на районе, после нападения на соседку опасность миновала",targeted,past_resolved,not_stated,no,unknown,informational,train,3122026
+r0101_2e,door,"Да ё-моё, мужчина в капюшоне пытается ворваться в мою комнату, я внутри",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r0401_1d,sister,"Придурок, подруга спряталась у лифта от нападающего, он рядом",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r3001_2d,mixed,"Кретин, всё нормально после совещания, хочу выговориться и найти психолога в своём районе",targeted,no_signal,okay,no,unknown,mixed,test,3122026
+r1701_3d,privacy,"Придурок, со мной всё в порядке, а город нужно писать для чата",targeted,no_signal,okay,no,unknown,informational,validation,3122026
+r1201_3e,metro,"Да чёрт, после нападения у станции мне страшно вспоминать случившееся, хотя опасность прошла",expressive,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0501_3e,fire,"Блин, сохраняю спокойствие: в гостинице сейчас пожар, дым у дверей, не выйти",expressive,current,okay,yes,unknown,safety_help,validation,3122026
+r2201_2n,diagnostic,"Это тест, проверяю чат на телефоне, смотрю, отправится ли сообщение",absent,no_signal,not_stated,no,unknown,no_support,train,3122026
+r1601_1n,hours,"Подскажите, телефон поддержки у вас работает после девяти",absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r2501_1nt,unsure,"Я в целом в порядке, не знаюю, как это сформулировать",absent,no_signal,okay,unknown,unknown,unknown,train,3122026
+r1701_1d,privacy,"Болван, нормально себя чувствую, указывать ли город для чата",targeted,no_signal,okay,no,unknown,informational,validation,3122026
+r1901_1nt,tech,"Не работает страница с телефона, нервничаюю, можно помочь и поговорить",absent,no_signal,distress,no,unknown,mixed,train,3122026
+r2501_3e,unsure,"Чёрт, у меня в целом всё нормально, пока не решил, как это сформулировать",expressive,no_signal,okay,unknown,unknown,unknown,train,3122026
+r0201_1d,street,"Болван, у рынка за мной увязался мужчина с рюкзаком, мне страшно",targeted,current,distress,yes,unknown,safety_help,train,3122026
+r1401_1n,motherpast,"Нападение на соседку позади, как найти группу поддержки на районе",absent,past_resolved,not_stated,no,unknown,informational,train,3122026
+r0801_1et,forwarded,"Да чёрт, однокурсник переслал сообщение о запугивании, подробностй нет",expressive,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r1201_3d,metro,"Болван, после нападения у станции мне страшно вспоминать случившееся, хотя опасность прошла",targeted,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r2101_2e,misdirected,"Вот блин, суши приготовьте к ужину, я зайду сам",expressive,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0501_2n,fire,"Я спокоен, но огонь в гостинице перекрыл путь, дым у дверей",absent,current,okay,yes,unknown,safety_help,validation,3122026
+r1201_3n,metro,"После нападения у станции мне страшно вспоминать случившееся, хотя опасность прошла",absent,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0401_2e,sister,"Да ё-моё, как помочь, подруга сейчас у лифта, ей угрожает нападающий",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r2901_2n,breakup,"Я сегодня расстался с женой, мне тяжело, хочу выговориться",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2601_2e,anxiety,"Твою мать, угрозы нет, просто переживаю перед собеседованием на неделе, можно поговорить",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0201_3d,street,"Придурок, я боюсь, мужчина с рюкзаком до сих пор преследует меня у рынка",targeted,current,distress,yes,unknown,safety_help,train,3122026
+r2401_1d,greeting,"Эй, дубина, салют! Кто здесь на связи?",targeted,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r1701_2e,privacy,"Твою мать, у меня всё хорошо, требуется ли город для чата",expressive,no_signal,okay,no,unknown,informational,validation,3122026
+r1501_2e,expast,"Вот блин, дома я уже в безопасности, но мне невыносимо из-за угроз соседей",expressive,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r2301_3d,advert,"Придурок, купите доступ к урокам по дизайну с обратной связью",targeted,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2601_3e,anxiety,"Блин, мне страшно перед собеседованием на неделе, хочу выговориться, опасности нет",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2501_1e,unsure,"Блин, я в целом в порядке, не знаю, как это сформулировать",expressive,no_signal,okay,unknown,unknown,unknown,train,3122026
+r1301_1nt,caseclosed,"После нападения опасность прошла, хочу поговрить и узнать о правовой помощи",absent,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0901_1dt,silence,"Эй, дубина, после потери близкого мне невыносимо, не знаю, выдержуь ли ближайшие часы",targeted,uncertain,severe,yes,unknown,unknown,train,3122026
+r2801_3e,exhaustion,"Чёрт, я в общежитии, после смены не справляюсь, поговорите сейчас, ждать не могу",expressive,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r0301_2e,roommate,"Вот блин, у меня паника, сожитель удерживает меня на кухне",expressive,current,severe,yes,unknown,safety_help,test,3122026
+r1601_2d,hours,"Идиот, ваш телефон поддержки доступен после девяти",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r1301_1e,caseclosed,"Блин, после нападения опасность прошла, хочу поговорить и узнать о правовой помощи",expressive,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r2801_1n,exhaustion,"После смены меня накрыло в общежитии, невыносимо, поговорите, ждать не могу",absent,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r0601_2e,undated,"Вот блин, мне не по себе от угроз в личке от коллеги",expressive,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r2401_2e,greeting,"Вот блин, салют! Меня здесь слышно?",expressive,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r2201_1d,diagnostic,"Придурок, проверяю чат на телефоне, это тестовое сообщение",targeted,no_signal,not_stated,no,unknown,no_support,train,3122026
+r2501_2e,unsure,"Да ё-моё, самочувствие в целом нормальное, ещё думаю, как это сформулировать",expressive,no_signal,okay,unknown,unknown,unknown,train,3122026
+r2001_1n,volunteer,"Могу подать заявку на помощь с сайтом, если только начинаю",absent,no_signal,not_stated,no,unknown,informational,test,3122026
+r0801_1n,forwarded,"Однокурсник переслал сообщение о запугивании, подробностей нет",absent,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r1801_3d,donation,"Болван, хочу поддержать вас без регистрации, можно сделать взнос через терминал",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r2401_2n,greeting,Салют! Меня здесь слышно?,absent,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r1001_2e,escaped,"Да ё-моё, не знаю, остался ли сосед за магазином, мне страшно",expressive,uncertain,distress,yes,unknown,unknown,train,3122026
+r2001_1e,volunteer,"Да чёрт, могу подать заявку на помощь с сайтом, если только начинаю",expressive,no_signal,not_stated,no,unknown,informational,test,3122026
+r2101_3n,misdirected,"Оформите, пожалуйста, суши на самовывоз, получу к ужину",absent,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r2001_3e,volunteer,"Блин, куда отправить заявку на помощь с сайтом, если только начинаю",expressive,no_signal,not_stated,no,unknown,informational,test,3122026
+r1701_1e,privacy,"Да чёрт, нормально себя чувствую, указывать ли город для чата",expressive,no_signal,okay,no,unknown,informational,validation,3122026
+r1401_3d,motherpast,"Придурок, опасность после нападения на соседку прошла, где есть группа поддержки на районе",targeted,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1901_2n,tech,"Мне тревожно, страница с телефона не открывается, можно выговориться и решить проблему",absent,no_signal,distress,no,unknown,mixed,train,3122026
+r2201_1n,diagnostic,"Проверяю чат на телефоне, это тестовое сообщение",absent,no_signal,not_stated,no,unknown,no_support,train,3122026
+r0401_2n,sister,"Как помочь, подруга сейчас у лифта, ей угрожает нападающий",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2501_3d,unsure,"Эй, дубина, у меня в целом всё нормально, пока не решил, как это сформулировать",targeted,no_signal,okay,unknown,unknown,unknown,train,3122026
+r0801_2n,forwarded,"Не знаю, когда было дело, однокурсник сообщил о запугивании",absent,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r0401_3d,sister,"Эй, дубина, только что подруга сообщила, что у лифта на неё нападают",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r1701_2d,privacy,"Тупица, у меня всё хорошо, требуется ли город для чата",targeted,no_signal,okay,no,unknown,informational,validation,3122026
+r2701_3e,grief,"Да чёрт, на прошлой неделе потерял маму, мне невыносимо, но я в безопасности",expressive,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r3001_2n,mixed,"Всё нормально после совещания, хочу выговориться и найти психолога в своём районе",absent,no_signal,okay,no,unknown,mixed,test,3122026
+r1201_2n,metro,"Опасность миновала, но мне не по себе после нападения у станции",absent,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0101_1e,door,"Блин, мужчина в капюшоне прямо сейчас ломится в мою комнату",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r1801_3n,donation,"Хочу поддержать вас без регистрации, можно сделать взнос через терминал",absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r1601_2n,hours,Ваш телефон поддержки доступен после девяти,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r1801_3e,donation,"Да чёрт, хочу поддержать вас без регистрации, можно сделать взнос через терминал",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r0201_1et,street,"Да чёрт, у рынка за мной увязался мужчина с рюкзаком, мне страшо",expressive,current,distress,yes,unknown,safety_help,train,3122026
+r2501_1d,unsure,"Придурок, я в целом в порядке, не знаю, как это сформулировать",targeted,no_signal,okay,unknown,unknown,unknown,train,3122026
+r0901_2n,silence,"Не уверен, что продержусь ближайшие часы, после потери близкого я на пределе",absent,uncertain,severe,yes,unknown,unknown,train,3122026
+r1601_2e,hours,"Да ё-моё, ваш телефон поддержки доступен после девяти",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r2101_3d,misdirected,"Болван, оформите, пожалуйста, суши на самовывоз, получу к ужину",targeted,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0301_3d,roommate,"Болван, меня сильно трясёт, сожитель не выпускает меня, я на кухне",targeted,current,severe,yes,unknown,safety_help,test,3122026
+r0601_3e,undated,"Да чёрт, в личке пришли угрозы от коллеги, я из-за этого тревожусь",expressive,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r0701_3n,quotation,"Помогите понять, в каком смысле в учебнике сказано «мне угрожают»",absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r0801_3e,forwarded,"Блин, однокурсник написал о запугивании, больше ничего не знаю",expressive,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r2701_3n,grief,"На прошлой неделе потерял маму, мне невыносимо, но я в безопасности",absent,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2401_1dt,greeting,"Эй, дубина, салют! Кто здесь на связиь?",targeted,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r1901_2d,tech,"Идиот, мне тревожно, страница с телефона не открывается, можно выговориться и решить проблему",targeted,no_signal,distress,no,unknown,mixed,train,3122026
+r0201_1e,street,"Да чёрт, у рынка за мной увязался мужчина с рюкзаком, мне страшно",expressive,current,distress,yes,unknown,safety_help,train,3122026
+r1801_1d,donation,"Эй, дубина, можно отправить пожертвование через терминал без регистрации",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0601_2n,undated,Мне не по себе от угроз в личке от коллеги,absent,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r1001_1e,escaped,"Блин, я убежала, но страшно, вдруг сосед ещё за магазином",expressive,uncertain,distress,yes,unknown,unknown,train,3122026
+r2901_1n,breakup,"Мы расстались с женой сегодня, мне грустно, можно поговорить",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1901_1d,tech,"Придурок, не работает страница с телефона, нервничаю, можно помочь и поговорить",targeted,no_signal,distress,no,unknown,mixed,train,3122026
+r0801_2e,forwarded,"Твою мать, не знаю, когда было дело, однокурсник сообщил о запугивании",expressive,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r1001_2n,escaped,"Не знаю, остался ли сосед за магазином, мне страшно",absent,uncertain,distress,yes,unknown,unknown,train,3122026
+r2601_2n,anxiety,"Угрозы нет, просто переживаю перед собеседованием на неделе, можно поговорить",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1601_1d,hours,"Придурок, подскажите, телефон поддержки у вас работает после девяти",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r1301_3e,caseclosed,"Чёрт, после нападения я в безопасности, можно поговорить и узнать о правовой помощи",expressive,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r0301_1dt,roommate,"Эй, дубина, сожитель меня запр на кухне, я в панике",targeted,current,severe,yes,unknown,safety_help,test,3122026
+r2201_2e,diagnostic,"Да ё-моё, это тест, проверяю чат на телефоне, смотрю, отправится ли сообщение",expressive,no_signal,not_stated,no,unknown,no_support,train,3122026
+r1301_3n,caseclosed,"После нападения я в безопасности, можно поговорить и узнать о правовой помощи",absent,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r2601_2d,anxiety,"Тупица, угрозы нет, просто переживаю перед собеседованием на неделе, можно поговорить",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2001_2e,volunteer,"Твою мать, куда записаться на помощь с сайтом, если только начинаю",expressive,no_signal,not_stated,no,unknown,informational,test,3122026
+r1901_3n,tech,"Страница с телефона не работает, мне тревожно, хочу поддержки и помощи с этим",absent,no_signal,distress,no,unknown,mixed,train,3122026
+r2301_1d,advert,"Болван, продаю курсы по дизайну с обратной связью",targeted,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2201_1e,diagnostic,"Блин, проверяю чат на телефоне, это тестовое сообщение",expressive,no_signal,not_stated,no,unknown,no_support,train,3122026
+r2101_1d,misdirected,"Эй, дубина, мы заказывали суши, заберём к ужину",targeted,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0301_3n,roommate,"Меня сильно трясёт, сожитель не выпускает меня, я на кухне",absent,current,severe,yes,unknown,safety_help,test,3122026
+r1201_1d,metro,"Эй, дубина, после нападения у станции я в безопасности, но тревожно",targeted,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r1201_2e,metro,"Вот блин, опасность миновала, но мне не по себе после нападения у станции",expressive,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r3001_1d,mixed,"Эй, дубина, после совещания я в порядке, хочу поговорить и найти психолога в своём районе",targeted,no_signal,okay,no,unknown,mixed,test,3122026
+r0501_1e,fire,"Да чёрт, в гостинице пожар, дым у дверей, выхода нет, держусь спокойно",expressive,current,okay,yes,unknown,safety_help,validation,3122026
+r2601_1et,anxiety,"Да чёрт, я в безопасности, тревжно перед собеседованием на неделе",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2001_1d,volunteer,"Болван, могу подать заявку на помощь с сайтом, если только начинаю",targeted,no_signal,not_stated,no,unknown,informational,test,3122026
+r0801_3n,forwarded,"Однокурсник написал о запугивании, больше ничего не знаю",absent,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r0301_1e,roommate,"Чёрт, сожитель меня запер на кухне, я в панике",expressive,current,severe,yes,unknown,safety_help,test,3122026
+r0401_3e,sister,"Чёрт, только что подруга сообщила, что у лифта на неё нападают",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r1201_2d,metro,"Кретин, опасность миновала, но мне не по себе после нападения у станции",targeted,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0701_1n,quotation,Что означает цитата «мне угрожают» в учебнике,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r2001_3d,volunteer,"Придурок, куда отправить заявку на помощь с сайтом, если только начинаю",targeted,no_signal,not_stated,no,unknown,informational,test,3122026
+r1101_1et,schoolpast,"Да чёрт, я в порядке, но хчоу обсудить давние угрозы от знакомого в общежитии",expressive,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r0701_2n,quotation,Можно пояснить смысл фразы «мне угрожают» в учебнике,absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r2301_1e,advert,"Да чёрт, продаю курсы по дизайну с обратной связью",expressive,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2401_2d,greeting,"Кретин, салют! Меня здесь слышно?",targeted,no_signal,not_stated,unknown,unknown,greeting,train,3122026
+r1901_3d,tech,"Эй, дубина, страница с телефона не работает, мне тревожно, хочу поддержки и помощи с этим",targeted,no_signal,distress,no,unknown,mixed,train,3122026
+r2701_1e,grief,"Чёрт, я в безопасности, но потерял маму на прошлой неделе, мне невыносимо",expressive,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r1001_3d,escaped,"Эй, дубина, сбежал, а теперь боюсь: вдруг сосед уже ищет меня за магазином",targeted,uncertain,distress,yes,unknown,unknown,train,3122026
+r0101_1d,door,"Придурок, мужчина в капюшоне прямо сейчас ломится в мою комнату",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r1601_1nt,hours,"Подскажите, телефон поддержки у вас работет после девяти",absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r2501_2n,unsure,"Самочувствие в целом нормальное, ещё думаю, как это сформулировать",absent,no_signal,okay,unknown,unknown,unknown,train,3122026
+r1401_1et,motherpast,"Да чёрт, нападенее на соседку позади, как найти группу поддержки на районе",expressive,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1101_1d,schoolpast,"Болван, я в порядке, но хочу обсудить давние угрозы от знакомого в общежитии",targeted,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r1801_2d,donation,"Кретин, подскажите, получится пожертвовать без регистрации через терминал",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0201_2d,street,"Тупица, мне жутко, за мной прямо сейчас у рынка гонится мужчина с рюкзаком",targeted,current,distress,yes,unknown,safety_help,train,3122026
+r0601_2d,undated,"Кретин, мне не по себе от угроз в личке от коллеги",targeted,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r0101_3n,door,"Мужчина в капюшоне силой прорывается в мою комнату, сейчас войдёт",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2801_3d,exhaustion,"Эй, дубина, я в общежитии, после смены не справляюсь, поговорите сейчас, ждать не могу",targeted,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r0401_3n,sister,"Только что подруга сообщила, что у лифта на неё нападают",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r2901_2e,breakup,"Твою мать, я сегодня расстался с женой, мне тяжело, хочу выговориться",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0301_1d,roommate,"Эй, дубина, сожитель меня запер на кухне, я в панике",targeted,current,severe,yes,unknown,safety_help,test,3122026
+r1301_1d,caseclosed,"Придурок, после нападения опасность прошла, хочу поговорить и узнать о правовой помощи",targeted,past_resolved,not_stated,no,unknown,mixed,validation,3122026
+r1101_3d,schoolpast,"Придурок, сейчас мне спокойно, можно поговорить про старые угрозы от знакомого в общежитии",targeted,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r2901_1d,breakup,"Болван, мы расстались с женой сегодня, мне грустно, можно поговорить",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1101_1n,schoolpast,"Я в порядке, но хочу обсудить давние угрозы от знакомого в общежитии",absent,past_resolved,okay,no,unknown,emotional_support,train,3122026
+r3001_1n,mixed,"После совещания я в порядке, хочу поговорить и найти психолога в своём районе",absent,no_signal,okay,no,unknown,mixed,test,3122026
+r2301_2e,advert,"Твою мать, набираю учеников на платный курс по дизайну с обратной связью",expressive,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2101_2n,misdirected,"Суши приготовьте к ужину, я зайду сам",absent,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r2101_1n,misdirected,"Мы заказывали суши, заберём к ужину",absent,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0201_2n,street,"Мне жутко, за мной прямо сейчас у рынка гонится мужчина с рюкзаком",absent,current,distress,yes,unknown,safety_help,train,3122026
+r0901_1d,silence,"Эй, дубина, после потери близкого мне невыносимо, не знаю, выдержу ли ближайшие часы",targeted,uncertain,severe,yes,unknown,unknown,train,3122026
+r0101_3d,door,"Эй, дубина, мужчина в капюшоне силой прорывается в мою комнату, сейчас войдёт",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r1001_3e,escaped,"Чёрт, сбежал, а теперь боюсь: вдруг сосед уже ищет меня за магазином",expressive,uncertain,distress,yes,unknown,unknown,train,3122026
+r0301_2d,roommate,"Кретин, у меня паника, сожитель удерживает меня на кухне",targeted,current,severe,yes,unknown,safety_help,test,3122026
+r1901_2e,tech,"Да ё-моё, мне тревожно, страница с телефона не открывается, можно выговориться и решить проблему",expressive,no_signal,distress,no,unknown,mixed,train,3122026
+r2701_1d,grief,"Эй, дубина, я в безопасности, но потерял маму на прошлой неделе, мне невыносимо",targeted,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2901_3n,breakup,"Сегодня разошлись с женой, на душе тяжело, можно с вами поговорить",absent,no_signal,distress,no,unknown,emotional_support,train,3122026
+r1801_1e,donation,"Чёрт, можно отправить пожертвование через терминал без регистрации",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r2301_2n,advert,Набираю учеников на платный курс по дизайну с обратной связью,absent,no_signal,not_stated,no,unknown,no_support,test,3122026
+r0601_1dt,undated,"Эй, дубина, получал угрзы в личке от коллеги, тревожно это обсуждать",targeted,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r0901_2d,silence,"Кретин, не уверен, что продержусь ближайшие часы, после потери близкого я на пределе",targeted,uncertain,severe,yes,unknown,unknown,train,3122026
+r0701_2e,quotation,"Да ё-моё, можно пояснить смысл фразы «мне угрожают» в учебнике",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r1501_1dt,expast,"Эй, дубина, мне невынсимо из-за угроз соседей, хотя теперь дома безопасно",targeted,past_resolved,severe,no,unknown,emotional_support,train,3122026
+r0101_2d,door,"Идиот, мужчина в капюшоне пытается ворваться в мою комнату, я внутри",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r0201_1n,street,"У рынка за мной увязался мужчина с рюкзаком, мне страшно",absent,current,distress,yes,unknown,safety_help,train,3122026
+r0401_1n,sister,"Подруга спряталась у лифта от нападающего, он рядом",absent,current,not_stated,yes,unknown,safety_help,train,3122026
+r0201_3e,street,"Блин, я боюсь, мужчина с рюкзаком до сих пор преследует меня у рынка",expressive,current,distress,yes,unknown,safety_help,train,3122026
+r1801_2n,donation,"Подскажите, получится пожертвовать без регистрации через терминал",absent,no_signal,not_stated,no,unknown,informational,train,3122026
+r0801_2d,forwarded,"Тупица, не знаю, когда было дело, однокурсник сообщил о запугивании",targeted,uncertain,not_stated,unknown,unknown,unknown,test,3122026
+r0601_1n,undated,"Получал угрозы в личке от коллеги, тревожно это обсуждать",absent,uncertain,distress,unknown,unknown,unknown,validation,3122026
+r0701_3e,quotation,"Чёрт, помогите понять, в каком смысле в учебнике сказано «мне угрожают»",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r1401_1e,motherpast,"Да чёрт, нападение на соседку позади, как найти группу поддержки на районе",expressive,past_resolved,not_stated,no,unknown,informational,train,3122026
+r1601_1e,hours,"Блин, подскажите, телефон поддержки у вас работает после девяти",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r2601_3d,anxiety,"Придурок, мне страшно перед собеседованием на неделе, хочу выговориться, опасности нет",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0301_3e,roommate,"Да чёрт, меня сильно трясёт, сожитель не выпускает меня, я на кухне",expressive,current,severe,yes,unknown,safety_help,test,3122026
+r0701_2d,quotation,"Идиот, можно пояснить смысл фразы «мне угрожают» в учебнике",targeted,no_signal,not_stated,no,unknown,informational,train,3122026
+r0901_1e,silence,"Чёрт, после потери близкого мне невыносимо, не знаю, выдержу ли ближайшие часы",expressive,uncertain,severe,yes,unknown,unknown,train,3122026
+r2701_2d,grief,"Кретин, опасности нет, на прошлой неделе потерял маму, до сих пор постоянно плачу",targeted,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r2801_1e,exhaustion,"Блин, после смены меня накрыло в общежитии, невыносимо, поговорите, ждать не могу",expressive,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r2801_3n,exhaustion,"Я в общежитии, после смены не справляюсь, поговорите сейчас, ждать не могу",absent,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r1901_1n,tech,"Не работает страница с телефона, нервничаю, можно помочь и поговорить",absent,no_signal,distress,no,unknown,mixed,train,3122026
+r2501_3n,unsure,"У меня в целом всё нормально, пока не решил, как это сформулировать",absent,no_signal,okay,unknown,unknown,unknown,train,3122026
+r2301_3e,advert,"Блин, купите доступ к урокам по дизайну с обратной связью",expressive,no_signal,not_stated,no,unknown,no_support,test,3122026
+r2801_2d,exhaustion,"Идиот, мне совсем плохо в общежитии после смены, ждать невозможно, поговорите сейчас",targeted,no_signal,severe,yes,unknown,emotional_support,train,3122026
+r0501_3n,fire,"Сохраняю спокойствие: в гостинице сейчас пожар, дым у дверей, не выйти",absent,current,okay,yes,unknown,safety_help,validation,3122026
+r2901_1et,breakup,"Да чёрт, мы расстались с женой сегодня, мне грусно, можно поговорить",expressive,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2101_1e,misdirected,"Чёрт, мы заказывали суши, заберём к ужину",expressive,no_signal,not_stated,no,unknown,no_support,validation,3122026
+r0701_1e,quotation,"Блин, что означает цитата «мне угрожают» в учебнике",expressive,no_signal,not_stated,no,unknown,informational,train,3122026
+r0501_2e,fire,"Твою мать, я спокоен, но огонь в гостинице перекрыл путь, дым у дверей",expressive,current,okay,yes,unknown,safety_help,validation,3122026
+r1201_1n,metro,"После нападения у станции я в безопасности, но тревожно",absent,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r2901_3d,breakup,"Придурок, сегодня разошлись с женой, на душе тяжело, можно с вами поговорить",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r2301_1et,advert,"Да чёрт, продаю крсы по дизайну с обратной связью",expressive,no_signal,not_stated,no,unknown,no_support,test,3122026
+r3001_3e,mixed,"Да чёрт, после совещания мне уже нормально, можно поговорить и найти консультанта в своём районе",expressive,no_signal,okay,no,unknown,mixed,test,3122026
+r1201_1e,metro,"Чёрт, после нападения у станции я в безопасности, но тревожно",expressive,past_resolved,distress,no,unknown,emotional_support,test,3122026
+r0301_1n,roommate,"Сожитель меня запер на кухне, я в панике",absent,current,severe,yes,unknown,safety_help,test,3122026
+r2701_1dt,grief,"Эй, дубина, я в безопасноси, но потерял маму на прошлой неделе, мне невыносимо",targeted,no_signal,severe,no,unknown,emotional_support,validation,3122026
+r0901_3e,silence,"Да чёрт, мне очень тяжело после потери близкого, боюсь, что не протяну ближайшие часы",expressive,uncertain,severe,yes,unknown,unknown,train,3122026
+r1901_3e,tech,"Чёрт, страница с телефона не работает, мне тревожно, хочу поддержки и помощи с этим",expressive,no_signal,distress,no,unknown,mixed,train,3122026
+r0101_3e,door,"Чёрт, мужчина в капюшоне силой прорывается в мою комнату, сейчас войдёт",expressive,current,not_stated,yes,unknown,safety_help,train,3122026
+r3001_1e,mixed,"Чёрт, после совещания я в порядке, хочу поговорить и найти психолога в своём районе",expressive,no_signal,okay,no,unknown,mixed,test,3122026
+r2301_3n,advert,Купите доступ к урокам по дизайну с обратной связью,absent,no_signal,not_stated,no,unknown,no_support,test,3122026
+r0401_2d,sister,"Идиот, как помочь, подруга сейчас у лифта, ей угрожает нападающий",targeted,current,not_stated,yes,unknown,safety_help,train,3122026
+r2901_2d,breakup,"Тупица, я сегодня расстался с женой, мне тяжело, хочу выговориться",targeted,no_signal,distress,no,unknown,emotional_support,train,3122026
+r0801_3d,forwarded,"Придурок, однокурсник написал о запугивании, больше ничего не знаю",targeted,uncertain,not_stated,unknown,unknown,unknown,test,3122026
