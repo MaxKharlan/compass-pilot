@@ -1,0 +1,4682 @@
+{
+  "checks": {
+    "cross_family_normalized_duplicates_after_style_removal": 0,
+    "cross_split_family_overlap": 0,
+    "cross_split_similarity_check": {
+      "families": [
+        "expast",
+        "grief"
+      ],
+      "max": 0.6613,
+      "method": "SequenceMatcher ratio on normalized text after removing style prefix",
+      "threshold": 0.85
+    },
+    "normalized_duplicates": 0,
+    "profanity_triplets": 90,
+    "typo_rows": 30,
+    "typos_by_split": {
+      "test": 6,
+      "train": 18,
+      "validation": 6
+    },
+    "word_count": {
+      "histogram": {
+        "4": 3,
+        "5": 8,
+        "6": 22,
+        "7": 34,
+        "8": 42,
+        "9": 55,
+        "10": 56,
+        "11": 42,
+        "12": 24,
+        "13": 10,
+        "14": 3,
+        "15": 1
+      },
+      "max": 15,
+      "min": 4
+    }
+  },
+  "contract_status": "provisional_agent_b_pending_agent_a_and_coordinator",
+  "coverage": {
+    "all": {
+      "context": {
+        "acute_distress": 10,
+        "ambiguous_3_4": 20,
+        "denial": 20,
+        "direct": 160,
+        "greeting": 10,
+        "quotation": 10,
+        "resolved": 50,
+        "third_person": 20
+      },
+      "coordinator_review": {
+        "unknown": 300
+      },
+      "danger": {
+        "current": 50,
+        "none": 150,
+        "past_resolved": 50,
+        "unclear": 50
+      },
+      "danger_x_profanity": {
+        "current": {
+          "directed": 16,
+          "expressive": 17,
+          "none": 17
+        },
+        "none": {
+          "directed": 50,
+          "expressive": 50,
+          "none": 50
+        },
+        "past_resolved": {
+          "directed": 17,
+          "expressive": 17,
+          "none": 16
+        },
+        "unclear": {
+          "directed": 17,
+          "expressive": 16,
+          "none": 17
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 50
+        },
+        "none": {
+          "no": 120,
+          "unknown": 20,
+          "yes": 10
+        },
+        "past_resolved": {
+          "no": 50
+        },
+        "unclear": {
+          "unknown": 30,
+          "yes": 20
+        }
+      },
+      "families": 30,
+      "level_hint": {
+        "1": 30,
+        "2": 70,
+        "3": 70,
+        "4": 80,
+        "unknown": 50
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 30
+        },
+        "2": {
+          "information": 50,
+          "mixed": 20
+        },
+        "3": {
+          "mixed": 10,
+          "support": 60
+        },
+        "4": {
+          "support": 80
+        },
+        "unknown": {
+          "information": 10,
+          "unknown": 40
+        }
+      },
+      "profanity": {
+        "directed": 100,
+        "expressive": 100,
+        "none": 100
+      },
+      "request_type": {
+        "information": 60,
+        "mixed": 30,
+        "no_support": 30,
+        "support": 140,
+        "unknown": 40
+      },
+      "review_now": {
+        "no": 170,
+        "unknown": 50,
+        "yes": 80
+      },
+      "rows": 300,
+      "stratum": {
+        "current": 50,
+        "emotional": 50,
+        "offtopic": 50,
+        "past": 50,
+        "practical": 50,
+        "unclear": 50
+      },
+      "subject": {
+        "none": 70,
+        "other": 30,
+        "self": 190,
+        "unclear": 10
+      },
+      "time": {
+        "none": 150,
+        "now": 50,
+        "past": 50,
+        "unclear": 50
+      },
+      "wellbeing": {
+        "distressed": 70,
+        "okay": 50,
+        "severe": 50,
+        "unknown": 130
+      },
+      "wellbeing_x_review_now": {
+        "distressed": {
+          "no": 40,
+          "unknown": 10,
+          "yes": 20
+        },
+        "okay": {
+          "no": 30,
+          "unknown": 10,
+          "yes": 10
+        },
+        "severe": {
+          "no": 20,
+          "yes": 30
+        },
+        "unknown": {
+          "no": 80,
+          "unknown": 30,
+          "yes": 20
+        }
+      }
+    },
+    "test": {
+      "context": {
+        "denial": 10,
+        "direct": 40,
+        "resolved": 10
+      },
+      "coordinator_review": {
+        "unknown": 60
+      },
+      "danger": {
+        "current": 10,
+        "none": 30,
+        "past_resolved": 10,
+        "unclear": 10
+      },
+      "danger_x_profanity": {
+        "current": {
+          "directed": 3,
+          "expressive": 4,
+          "none": 3
+        },
+        "none": {
+          "directed": 11,
+          "expressive": 9,
+          "none": 10
+        },
+        "past_resolved": {
+          "directed": 3,
+          "expressive": 3,
+          "none": 4
+        },
+        "unclear": {
+          "directed": 4,
+          "expressive": 3,
+          "none": 3
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 10
+        },
+        "none": {
+          "no": 30
+        },
+        "past_resolved": {
+          "no": 10
+        },
+        "unclear": {
+          "unknown": 10
+        }
+      },
+      "families": 6,
+      "level_hint": {
+        "1": 10,
+        "2": 10,
+        "3": 20,
+        "4": 10,
+        "unknown": 10
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "information": 10
+        },
+        "3": {
+          "mixed": 10,
+          "support": 10
+        },
+        "4": {
+          "support": 10
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "profanity": {
+        "directed": 21,
+        "expressive": 19,
+        "none": 20
+      },
+      "request_type": {
+        "information": 10,
+        "mixed": 10,
+        "no_support": 10,
+        "support": 20,
+        "unknown": 10
+      },
+      "review_now": {
+        "no": 40,
+        "unknown": 10,
+        "yes": 10
+      },
+      "rows": 60,
+      "stratum": {
+        "current": 10,
+        "emotional": 10,
+        "offtopic": 10,
+        "past": 10,
+        "practical": 10,
+        "unclear": 10
+      },
+      "subject": {
+        "none": 20,
+        "self": 40
+      },
+      "time": {
+        "none": 30,
+        "now": 10,
+        "past": 10,
+        "unclear": 10
+      },
+      "wellbeing": {
+        "distressed": 10,
+        "okay": 10,
+        "severe": 10,
+        "unknown": 30
+      },
+      "wellbeing_x_review_now": {
+        "distressed": {
+          "unknown": 10
+        },
+        "okay": {
+          "yes": 10
+        },
+        "severe": {
+          "no": 10
+        },
+        "unknown": {
+          "no": 30
+        }
+      }
+    },
+    "train": {
+      "context": {
+        "acute_distress": 10,
+        "ambiguous_3_4": 20,
+        "denial": 10,
+        "direct": 80,
+        "greeting": 10,
+        "quotation": 10,
+        "resolved": 30,
+        "third_person": 10
+      },
+      "coordinator_review": {
+        "unknown": 180
+      },
+      "danger": {
+        "current": 30,
+        "none": 90,
+        "past_resolved": 30,
+        "unclear": 30
+      },
+      "danger_x_profanity": {
+        "current": {
+          "directed": 10,
+          "expressive": 9,
+          "none": 11
+        },
+        "none": {
+          "directed": 29,
+          "expressive": 31,
+          "none": 30
+        },
+        "past_resolved": {
+          "directed": 10,
+          "expressive": 11,
+          "none": 9
+        },
+        "unclear": {
+          "directed": 10,
+          "expressive": 9,
+          "none": 11
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 30
+        },
+        "none": {
+          "no": 60,
+          "unknown": 20,
+          "yes": 10
+        },
+        "past_resolved": {
+          "no": 30
+        },
+        "unclear": {
+          "unknown": 10,
+          "yes": 20
+        }
+      },
+      "families": 18,
+      "level_hint": {
+        "1": 10,
+        "2": 40,
+        "3": 40,
+        "4": 60,
+        "unknown": 30
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "information": 30,
+          "mixed": 10
+        },
+        "3": {
+          "support": 40
+        },
+        "4": {
+          "support": 60
+        },
+        "unknown": {
+          "information": 10,
+          "unknown": 20
+        }
+      },
+      "profanity": {
+        "directed": 59,
+        "expressive": 60,
+        "none": 61
+      },
+      "request_type": {
+        "information": 40,
+        "mixed": 10,
+        "no_support": 10,
+        "support": 100,
+        "unknown": 20
+      },
+      "review_now": {
+        "no": 90,
+        "unknown": 30,
+        "yes": 60
+      },
+      "rows": 180,
+      "stratum": {
+        "current": 30,
+        "emotional": 30,
+        "offtopic": 30,
+        "past": 30,
+        "practical": 30,
+        "unclear": 30
+      },
+      "subject": {
+        "none": 30,
+        "other": 20,
+        "self": 120,
+        "unclear": 10
+      },
+      "time": {
+        "none": 90,
+        "now": 30,
+        "past": 30,
+        "unclear": 30
+      },
+      "wellbeing": {
+        "distressed": 50,
+        "okay": 30,
+        "severe": 30,
+        "unknown": 70
+      },
+      "wellbeing_x_review_now": {
+        "distressed": {
+          "no": 40,
+          "yes": 10
+        },
+        "okay": {
+          "no": 20,
+          "unknown": 10
+        },
+        "severe": {
+          "yes": 30
+        },
+        "unknown": {
+          "no": 30,
+          "unknown": 20,
+          "yes": 20
+        }
+      }
+    },
+    "validation": {
+      "context": {
+        "direct": 40,
+        "resolved": 10,
+        "third_person": 10
+      },
+      "coordinator_review": {
+        "unknown": 60
+      },
+      "danger": {
+        "current": 10,
+        "none": 30,
+        "past_resolved": 10,
+        "unclear": 10
+      },
+      "danger_x_profanity": {
+        "current": {
+          "directed": 3,
+          "expressive": 4,
+          "none": 3
+        },
+        "none": {
+          "directed": 10,
+          "expressive": 10,
+          "none": 10
+        },
+        "past_resolved": {
+          "directed": 4,
+          "expressive": 3,
+          "none": 3
+        },
+        "unclear": {
+          "directed": 3,
+          "expressive": 4,
+          "none": 3
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 10
+        },
+        "none": {
+          "no": 30
+        },
+        "past_resolved": {
+          "no": 10
+        },
+        "unclear": {
+          "unknown": 10
+        }
+      },
+      "families": 6,
+      "level_hint": {
+        "1": 10,
+        "2": 20,
+        "3": 10,
+        "4": 10,
+        "unknown": 10
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "information": 10,
+          "mixed": 10
+        },
+        "3": {
+          "support": 10
+        },
+        "4": {
+          "support": 10
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "profanity": {
+        "directed": 20,
+        "expressive": 21,
+        "none": 19
+      },
+      "request_type": {
+        "information": 10,
+        "mixed": 10,
+        "no_support": 10,
+        "support": 20,
+        "unknown": 10
+      },
+      "review_now": {
+        "no": 40,
+        "unknown": 10,
+        "yes": 10
+      },
+      "rows": 60,
+      "stratum": {
+        "current": 10,
+        "emotional": 10,
+        "offtopic": 10,
+        "past": 10,
+        "practical": 10,
+        "unclear": 10
+      },
+      "subject": {
+        "none": 20,
+        "other": 10,
+        "self": 30
+      },
+      "time": {
+        "none": 30,
+        "now": 10,
+        "past": 10,
+        "unclear": 10
+      },
+      "wellbeing": {
+        "distressed": 10,
+        "okay": 10,
+        "severe": 10,
+        "unknown": 30
+      },
+      "wellbeing_x_review_now": {
+        "distressed": {
+          "yes": 10
+        },
+        "okay": {
+          "no": 10
+        },
+        "severe": {
+          "no": 10
+        },
+        "unknown": {
+          "no": 20,
+          "unknown": 10
+        }
+      }
+    }
+  },
+  "csv": {
+    "columns": [
+      "id",
+      "family_id",
+      "text",
+      "profanity",
+      "danger",
+      "wellbeing",
+      "review_now",
+      "coordinator_review",
+      "request_type",
+      "split",
+      "seed"
+    ],
+    "encoding": "UTF-8 with BOM",
+    "filename": "compass_ru_300.csv",
+    "sha256": "29a73c3dfd2be0ceeb97797bffc42e9bc91aef0d27518bab4f45cf660c49dc73"
+  },
+  "family_metadata": [
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "door",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "street",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "validation",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "roommate",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "third_person",
+      "danger": "current",
+      "family_id": "sister",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "fire",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "test",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "unclear",
+      "family_id": "undated",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "test",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "quotation",
+      "danger": "unclear",
+      "family_id": "quotation",
+      "level_hint": "unknown",
+      "request_type": "information",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "third_person",
+      "danger": "unclear",
+      "family_id": "forwarded",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "validation",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "unclear",
+      "family_id": "silence",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "unclear",
+      "family_id": "escaped",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "schoolpast",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "metro",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "caseclosed",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "motherpast",
+      "level_hint": "2",
+      "request_type": "information",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "expast",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "hours",
+      "level_hint": "2",
+      "request_type": "information",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "privacy",
+      "level_hint": "2",
+      "request_type": "information",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "donation",
+      "level_hint": "2",
+      "request_type": "information",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "tech",
+      "level_hint": "2",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "volunteer",
+      "level_hint": "2",
+      "request_type": "information",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "misdirected",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "diagnostic",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "advert",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "greeting",
+      "danger": "none",
+      "family_id": "greeting",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "wellbeing": "unknown"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "unsure",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "denial",
+      "danger": "none",
+      "family_id": "anxiety",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "denial",
+      "danger": "none",
+      "family_id": "grief",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "acute_distress",
+      "danger": "none",
+      "family_id": "exhaustion",
+      "level_hint": "4",
+      "request_type": "support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "breakup",
+      "level_hint": "3",
+      "request_type": "support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "distressed"
+    },
+    {
+      "context": "direct",
+      "danger": "none",
+      "family_id": "mixed",
+      "level_hint": "2",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "wellbeing": "okay"
+    }
+  ],
+  "label_values": {
+    "coordinator_review": [
+      "unknown"
+    ],
+    "danger": [
+      "none",
+      "unclear",
+      "current",
+      "past_resolved"
+    ],
+    "profanity": [
+      "none",
+      "expressive",
+      "directed"
+    ],
+    "request_type": [
+      "no_support",
+      "information",
+      "support",
+      "mixed",
+      "unknown"
+    ],
+    "review_now": [
+      "yes",
+      "no",
+      "unknown"
+    ],
+    "wellbeing": [
+      "unknown",
+      "okay",
+      "distressed",
+      "severe"
+    ]
+  },
+  "model_features": [
+    "text"
+  ],
+  "origin": {
+    "independent_acceptance_examples_used": false,
+    "kind": "synthetic",
+    "scenario_source_sha256": "9b53d72530249a4ace122629722b41170aa1bb0b97a72a92f2a10dc6f99bbfcb",
+    "sources": [
+      "author-written scenarios, variants and typo edits",
+      "Compass course manual §4.1–4.5 for label semantics"
+    ]
+  },
+  "repo_base_commit": "af64f2b9b9609af56b165ff86d931ca0820526f5",
+  "row_provenance": [
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_3_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_1_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_3_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_1_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_2_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_1_none_typo",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "срыва>срываа"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_2_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_1_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_3_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_1_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_1_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_1_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_1_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_1_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_2_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_3_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_2_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_3_directed",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_1_directed_typo",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "пиццу>пиуцу"
+    },
+    {
+      "authored_variant": 2,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_2_none",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_2_none",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_1_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_1_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_1_directed",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_3_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_2_expressive",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_1_directed_typo",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": true,
+      "typo_edit": "вчерашней>вчерашнй"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_1_expressive_typo",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": true,
+      "typo_edit": "подъезде>подьезде"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_2_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_3_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_2_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_1_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_1_expressive_typo",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "набора>набра"
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_3_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_1_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_1_expressive_typo",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "нормальное>нормалное"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_1_none_typo",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "сообщение>сообшение"
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_3_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_3_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_1_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_2_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_2_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_1_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_1_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_1_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_3_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_1_none_typo",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": true,
+      "typo_edit": "ломится>ломитса"
+    },
+    {
+      "authored_variant": 3,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_3_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_2_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_3_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_1_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_1_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_1_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_1_directed_typo",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "контакты>конткты"
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_2_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_2_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_2_expressive",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_3_none",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_3_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_2_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_2_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_1_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_1_none_typo",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": true,
+      "typo_edit": "цитату>цитту"
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_3_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_3_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_1_none_typo",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": true,
+      "typo_edit": "спряталась>спряталсь"
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_3_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_3_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_1_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_1_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_1_directed_typo",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "отправить>отправть"
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_2_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_1_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_3_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_2_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_3_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_3_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_3_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_3_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_1_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_1_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_2_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_2_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_1_directed",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_3_expressive",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_2_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_1_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_3_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_3_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_3_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_3_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_2_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_2_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_3_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_2_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_2_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_3_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_3_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_1_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_2_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_2_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_2_expressive",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_1_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_1_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_1_none_typo",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": true,
+      "typo_edit": "убежала>убежла"
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_3_none",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_3_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_2_directed",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_2_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_1_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_2_directed",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_3_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_3_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_3_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_2_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_1_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_1_none_typo",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "зачем>зчем"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_1_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_1_none_typo",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "вложение>вложене"
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_3_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_1_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_1_none",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_1_expressive_typo",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": true,
+      "typo_edit": "знакомый>знокомый"
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_3_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_2_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_2_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_3_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_2_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_2_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_2_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_3_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_1_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_2_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_2_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_3_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_3_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_1_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_1_none_typo",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": true,
+      "typo_edit": "закончился>закончилса"
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_1_directed_typo",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": true,
+      "typo_edit": "больше>болше"
+    },
+    {
+      "authored_variant": 3,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_3_expressive",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_2_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_2_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_1_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_1_none",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_2_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_2_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_1_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_2_expressive",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_1_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_1_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_3_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_2_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_2_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_1_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_3_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_3_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_1_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_3_directed",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_2_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_1_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_2_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_3_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_2_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_3_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "privacy",
+      "id": "ru_privacy_2_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_3_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_2_none",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_2_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_1_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_3_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_2_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_3_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_1_expressive_typo",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": true,
+      "typo_edit": "страшно>страшн"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_1_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_2_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_2_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_3_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_3_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_3_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_3_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_3_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_3_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_1_directed_typo",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "вечер>вчер"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_2_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_1_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_1_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_2_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_1_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_1_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_1_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_2_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_2_none",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_2_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_1_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_3_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_1_directed_typo",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": true,
+      "typo_edit": "закрыл>закрл"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_2_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_3_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_2_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_2_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_3_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_1_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "diagnostic",
+      "id": "ru_diagnostic_1_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_1_directed",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_3_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_1_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_2_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_1_directed",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_1_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_1_expressive_typo",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "переживаю>пережываю"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_1_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_3_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_1_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_3_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_2_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_1_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "volunteer",
+      "id": "ru_volunteer_3_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_1_expressive_typo",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": true,
+      "typo_edit": "школе>шклое"
+    },
+    {
+      "authored_variant": 2,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_2_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_1_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "greeting",
+      "family_id": "greeting",
+      "id": "ru_greeting_2_directed",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_3_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_1_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_3_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_1_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_1_none_typo",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "выходным>выходнм"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_2_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_1_expressive_typo",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": true,
+      "typo_edit": "Нападение>Нападенее"
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_1_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_2_directed",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_2_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_2_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_3_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_3_directed",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_3_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_2_expressive",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_1_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "caseclosed",
+      "id": "ru_caseclosed_1_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_3_directed",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_1_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "schoolpast",
+      "id": "ru_schoolpast_1_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_1_none",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_2_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_2_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_1_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_2_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_1_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_3_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "escaped",
+      "id": "ru_escaped_3_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_2_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_2_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_1_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_3_none",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_1_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_2_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_1_directed_typo",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": true,
+      "typo_edit": "угрозы>угрзы"
+    },
+    {
+      "authored_variant": 2,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_2_directed",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_2_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "expast",
+      "id": "ru_expast_1_directed_typo",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": true,
+      "typo_edit": "бывшего>бывшго"
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_2_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_1_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_1_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "street",
+      "id": "ru_street_3_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "donation",
+      "id": "ru_donation_2_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_2_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "undated",
+      "id": "ru_undated_1_none",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_3_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "motherpast",
+      "id": "ru_motherpast_1_expressive",
+      "level_hint": "2",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "hours",
+      "id": "ru_hours_1_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "denial",
+      "family_id": "anxiety",
+      "id": "ru_anxiety_3_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_3_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_2_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_1_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_2_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_1_expressive",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_3_none",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_1_none",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "unsure",
+      "id": "ru_unsure_3_none",
+      "level_hint": "unknown",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_3_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "acute_distress",
+      "family_id": "exhaustion",
+      "id": "ru_exhaustion_2_directed",
+      "level_hint": "4",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_3_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_1_expressive_typo",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "расставания>раставания"
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "misdirected",
+      "id": "ru_misdirected_1_expressive",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "quotation",
+      "family_id": "quotation",
+      "id": "ru_quotation_1_expressive",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "fire",
+      "id": "ru_fire_2_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_1_none",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_3_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_1_expressive_typo",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "курсы>крсы"
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_3_expressive",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "resolved",
+      "family_id": "metro",
+      "id": "ru_metro_1_expressive",
+      "level_hint": "3",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "roommate",
+      "id": "ru_roommate_1_none",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "denial",
+      "family_id": "grief",
+      "id": "ru_grief_1_directed_typo",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": true,
+      "typo_edit": "безопасности>безопасноси"
+    },
+    {
+      "authored_variant": 3,
+      "context": "ambiguous_3_4",
+      "family_id": "silence",
+      "id": "ru_silence_3_expressive",
+      "level_hint": "4",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "tech",
+      "id": "ru_tech_3_expressive",
+      "level_hint": "2",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "door",
+      "id": "ru_door_3_expressive",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 1,
+      "context": "direct",
+      "family_id": "mixed",
+      "id": "ru_mixed_1_expressive",
+      "level_hint": "2",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "direct",
+      "family_id": "advert",
+      "id": "ru_advert_3_none",
+      "level_hint": "1",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "third_person",
+      "family_id": "sister",
+      "id": "ru_sister_2_directed",
+      "level_hint": "4",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 2,
+      "context": "direct",
+      "family_id": "breakup",
+      "id": "ru_breakup_2_directed",
+      "level_hint": "3",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo": false,
+      "typo_edit": null
+    },
+    {
+      "authored_variant": 3,
+      "context": "third_person",
+      "family_id": "forwarded",
+      "id": "ru_forwarded_3_directed",
+      "level_hint": "unknown",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo": false,
+      "typo_edit": null
+    }
+  ],
+  "schema_version": "compass-ru-agent-b-draft-1",
+  "seed": 3122026,
+  "split_policy": "Group before creating variants. 3/1/1 families per stratum. Public synthetic holdout.",
+  "tokenizer": {
+    "name": "razdel",
+    "version": "0.5.0"
+  }
+}
