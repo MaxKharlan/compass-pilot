@@ -1,0 +1,1535 @@
+{
+  "annotation_spec_commit": "47b2988bb6410e6939b1a6f23aa0cf1d18baae63",
+  "checks": {
+    "cross_split_similarity_check": {
+      "candidate_pairs_checked": 4,
+      "candidate_rule": "character five-gram Jaccard >= 0.25 across splits",
+      "families": [
+        "caseclosed",
+        "metro"
+      ],
+      "max_on_candidates": 0.6047,
+      "method": "SequenceMatcher on style-free normalized candidate pairs",
+      "threshold": 0.85
+    },
+    "cross_split_source_family_overlap": 0,
+    "normalized_duplicates": 0,
+    "normalized_duplicates_between_scenario_forms_after_style_removal": 0,
+    "profanity_triplets": 90,
+    "typo_rows": 30,
+    "typos_by_split": {
+      "test": 6,
+      "train": 18,
+      "validation": 6
+    },
+    "word_count": {
+      "histogram": {
+        "4": 2,
+        "5": 3,
+        "6": 6,
+        "7": 15,
+        "8": 25,
+        "9": 37,
+        "10": 48,
+        "11": 55,
+        "12": 55,
+        "13": 33,
+        "14": 17,
+        "15": 4
+      },
+      "max": 15,
+      "min": 4
+    }
+  },
+  "coordinator_policy": "pending",
+  "coverage": {
+    "all": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 300
+        },
+        "danger": {
+          "current": 50,
+          "no_signal": 160,
+          "past_resolved": 50,
+          "uncertain": 40,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 100,
+          "expressive": 100,
+          "targeted": 100,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 70,
+          "greeting": 10,
+          "informational": 60,
+          "mixed": 30,
+          "no_support": 30,
+          "safety_help": 50,
+          "unknown": 50
+        },
+        "review_now": {
+          "no": 180,
+          "unknown": 40,
+          "yes": 80
+        },
+        "wellbeing": {
+          "distress": 70,
+          "not_stated": 130,
+          "okay": 50,
+          "severe": 50,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 30
+        },
+        "danger": {
+          "current": 5,
+          "no_signal": 16,
+          "past_resolved": 5,
+          "uncertain": 4,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 7,
+          "greeting": 1,
+          "informational": 6,
+          "mixed": 3,
+          "no_support": 3,
+          "safety_help": 5,
+          "unknown": 5
+        },
+        "review_now": {
+          "no": 18,
+          "unknown": 4,
+          "yes": 8
+        },
+        "wellbeing": {
+          "distress": 7,
+          "not_stated": 13,
+          "okay": 5,
+          "severe": 5,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "acute_distress": 10,
+        "ambiguous_3_4": 20,
+        "denial": 20,
+        "direct": 160,
+        "greeting": 10,
+        "quotation": 10,
+        "resolved": 50,
+        "third_person": 20
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 17,
+          "expressive": 17,
+          "targeted": 16
+        },
+        "no_signal": {
+          "absent": 54,
+          "expressive": 53,
+          "targeted": 53
+        },
+        "past_resolved": {
+          "absent": 16,
+          "expressive": 17,
+          "targeted": 17
+        },
+        "uncertain": {
+          "absent": 13,
+          "expressive": 13,
+          "targeted": 14
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 50
+        },
+        "no_signal": {
+          "no": 130,
+          "unknown": 20,
+          "yes": 10
+        },
+        "past_resolved": {
+          "no": 50
+        },
+        "uncertain": {
+          "unknown": 20,
+          "yes": 20
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "distress": 10,
+          "not_stated": 20,
+          "okay": 10,
+          "severe": 10
+        },
+        "no_signal": {
+          "distress": 30,
+          "not_stated": 80,
+          "okay": 30,
+          "severe": 20
+        },
+        "past_resolved": {
+          "distress": 10,
+          "not_stated": 20,
+          "okay": 10,
+          "severe": 10
+        },
+        "uncertain": {
+          "distress": 20,
+          "not_stated": 10,
+          "severe": 10
+        }
+      },
+      "level_hint": {
+        "1": 30,
+        "2": 60,
+        "3": 90,
+        "4": 80,
+        "unknown": 40
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 30
+        },
+        "2": {
+          "informational": 60
+        },
+        "3": {
+          "emotional_support": 60,
+          "mixed": 30
+        },
+        "4": {
+          "emotional_support": 10,
+          "safety_help": 50,
+          "unknown": 20
+        },
+        "unknown": {
+          "greeting": 10,
+          "unknown": 30
+        }
+      },
+      "rows": 300,
+      "scenario_groups": 30,
+      "source_families": 30,
+      "stratum": {
+        "current": 50,
+        "emotional": 50,
+        "offtopic": 50,
+        "past": 50,
+        "practical": 50,
+        "unclear": 50
+      },
+      "subject": {
+        "none": 70,
+        "other": 30,
+        "self": 190,
+        "unclear": 10
+      },
+      "time": {
+        "none": 150,
+        "now": 50,
+        "past": 50,
+        "unclear": 50
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 40,
+          "unknown": 10,
+          "yes": 20
+        },
+        "not_stated": {
+          "no": 90,
+          "unknown": 20,
+          "yes": 20
+        },
+        "okay": {
+          "no": 30,
+          "unknown": 10,
+          "yes": 10
+        },
+        "severe": {
+          "no": 20,
+          "yes": 30
+        }
+      }
+    },
+    "test": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 60
+        },
+        "danger": {
+          "current": 10,
+          "no_signal": 30,
+          "past_resolved": 10,
+          "uncertain": 10,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 18,
+          "expressive": 21,
+          "targeted": 21,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 10,
+          "greeting": 0,
+          "informational": 10,
+          "mixed": 10,
+          "no_support": 10,
+          "safety_help": 10,
+          "unknown": 10
+        },
+        "review_now": {
+          "no": 40,
+          "unknown": 10,
+          "yes": 10
+        },
+        "wellbeing": {
+          "distress": 10,
+          "not_stated": 30,
+          "okay": 10,
+          "severe": 10,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 6
+        },
+        "danger": {
+          "current": 1,
+          "no_signal": 3,
+          "past_resolved": 1,
+          "uncertain": 1,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 1,
+          "greeting": 0,
+          "informational": 1,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 1,
+          "unknown": 1
+        },
+        "review_now": {
+          "no": 4,
+          "unknown": 1,
+          "yes": 1
+        },
+        "wellbeing": {
+          "distress": 1,
+          "not_stated": 3,
+          "okay": 1,
+          "severe": 1,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "direct": 40,
+        "resolved": 10,
+        "third_person": 10
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 3,
+          "expressive": 3,
+          "targeted": 4
+        },
+        "no_signal": {
+          "absent": 9,
+          "expressive": 11,
+          "targeted": 10
+        },
+        "past_resolved": {
+          "absent": 3,
+          "expressive": 3,
+          "targeted": 4
+        },
+        "uncertain": {
+          "absent": 3,
+          "expressive": 4,
+          "targeted": 3
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 10
+        },
+        "no_signal": {
+          "no": 30
+        },
+        "past_resolved": {
+          "no": 10
+        },
+        "uncertain": {
+          "unknown": 10
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "severe": 10
+        },
+        "no_signal": {
+          "not_stated": 20,
+          "okay": 10
+        },
+        "past_resolved": {
+          "distress": 10
+        },
+        "uncertain": {
+          "not_stated": 10
+        }
+      },
+      "level_hint": {
+        "1": 10,
+        "2": 10,
+        "3": 20,
+        "4": 10,
+        "unknown": 10
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "informational": 10
+        },
+        "3": {
+          "emotional_support": 10,
+          "mixed": 10
+        },
+        "4": {
+          "safety_help": 10
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "rows": 60,
+      "scenario_groups": 6,
+      "source_families": 6,
+      "stratum": {
+        "current": 10,
+        "emotional": 10,
+        "offtopic": 10,
+        "past": 10,
+        "practical": 10,
+        "unclear": 10
+      },
+      "subject": {
+        "none": 20,
+        "other": 10,
+        "self": 30
+      },
+      "time": {
+        "none": 30,
+        "now": 10,
+        "past": 10,
+        "unclear": 10
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 10
+        },
+        "not_stated": {
+          "no": 20,
+          "unknown": 10
+        },
+        "okay": {
+          "no": 10
+        },
+        "severe": {
+          "yes": 10
+        }
+      }
+    },
+    "train": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 180
+        },
+        "danger": {
+          "current": 30,
+          "no_signal": 100,
+          "past_resolved": 30,
+          "uncertain": 20,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 63,
+          "expressive": 59,
+          "targeted": 58,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 50,
+          "greeting": 10,
+          "informational": 40,
+          "mixed": 10,
+          "no_support": 10,
+          "safety_help": 30,
+          "unknown": 30
+        },
+        "review_now": {
+          "no": 100,
+          "unknown": 20,
+          "yes": 60
+        },
+        "wellbeing": {
+          "distress": 50,
+          "not_stated": 80,
+          "okay": 20,
+          "severe": 30,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 18
+        },
+        "danger": {
+          "current": 3,
+          "no_signal": 10,
+          "past_resolved": 3,
+          "uncertain": 2,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 5,
+          "greeting": 1,
+          "informational": 4,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 3,
+          "unknown": 3
+        },
+        "review_now": {
+          "no": 10,
+          "unknown": 2,
+          "yes": 6
+        },
+        "wellbeing": {
+          "distress": 5,
+          "not_stated": 8,
+          "okay": 2,
+          "severe": 3,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "acute_distress": 10,
+        "ambiguous_3_4": 20,
+        "denial": 10,
+        "direct": 80,
+        "greeting": 10,
+        "quotation": 10,
+        "resolved": 30,
+        "third_person": 10
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 11,
+          "expressive": 10,
+          "targeted": 9
+        },
+        "no_signal": {
+          "absent": 36,
+          "expressive": 32,
+          "targeted": 32
+        },
+        "past_resolved": {
+          "absent": 9,
+          "expressive": 11,
+          "targeted": 10
+        },
+        "uncertain": {
+          "absent": 7,
+          "expressive": 6,
+          "targeted": 7
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 30
+        },
+        "no_signal": {
+          "no": 70,
+          "unknown": 20,
+          "yes": 10
+        },
+        "past_resolved": {
+          "no": 30
+        },
+        "uncertain": {
+          "yes": 20
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "distress": 10,
+          "not_stated": 20
+        },
+        "no_signal": {
+          "distress": 30,
+          "not_stated": 50,
+          "okay": 10,
+          "severe": 10
+        },
+        "past_resolved": {
+          "not_stated": 10,
+          "okay": 10,
+          "severe": 10
+        },
+        "uncertain": {
+          "distress": 10,
+          "severe": 10
+        }
+      },
+      "level_hint": {
+        "1": 10,
+        "2": 40,
+        "3": 50,
+        "4": 60,
+        "unknown": 20
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "informational": 40
+        },
+        "3": {
+          "emotional_support": 40,
+          "mixed": 10
+        },
+        "4": {
+          "emotional_support": 10,
+          "safety_help": 30,
+          "unknown": 20
+        },
+        "unknown": {
+          "greeting": 10,
+          "unknown": 10
+        }
+      },
+      "rows": 180,
+      "scenario_groups": 18,
+      "source_families": 18,
+      "stratum": {
+        "current": 30,
+        "emotional": 30,
+        "offtopic": 30,
+        "past": 30,
+        "practical": 30,
+        "unclear": 30
+      },
+      "subject": {
+        "none": 40,
+        "other": 20,
+        "self": 110,
+        "unclear": 10
+      },
+      "time": {
+        "none": 90,
+        "now": 30,
+        "past": 30,
+        "unclear": 30
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "no": 30,
+          "yes": 20
+        },
+        "not_stated": {
+          "no": 50,
+          "unknown": 10,
+          "yes": 20
+        },
+        "okay": {
+          "no": 10,
+          "unknown": 10
+        },
+        "severe": {
+          "no": 10,
+          "yes": 20
+        }
+      }
+    },
+    "validation": {
+      "class_rows": {
+        "coordinator_review": {
+          "unknown": 60
+        },
+        "danger": {
+          "current": 10,
+          "no_signal": 30,
+          "past_resolved": 10,
+          "uncertain": 10,
+          "unknown": 0
+        },
+        "profanity": {
+          "absent": 19,
+          "expressive": 20,
+          "targeted": 21,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 10,
+          "greeting": 0,
+          "informational": 10,
+          "mixed": 10,
+          "no_support": 10,
+          "safety_help": 10,
+          "unknown": 10
+        },
+        "review_now": {
+          "no": 40,
+          "unknown": 10,
+          "yes": 10
+        },
+        "wellbeing": {
+          "distress": 10,
+          "not_stated": 20,
+          "okay": 20,
+          "severe": 10,
+          "unknown": 0
+        }
+      },
+      "class_source_families": {
+        "coordinator_review": {
+          "unknown": 6
+        },
+        "danger": {
+          "current": 1,
+          "no_signal": 3,
+          "past_resolved": 1,
+          "uncertain": 1,
+          "unknown": 0
+        },
+        "request_type": {
+          "emotional_support": 1,
+          "greeting": 0,
+          "informational": 1,
+          "mixed": 1,
+          "no_support": 1,
+          "safety_help": 1,
+          "unknown": 1
+        },
+        "review_now": {
+          "no": 4,
+          "unknown": 1,
+          "yes": 1
+        },
+        "wellbeing": {
+          "distress": 1,
+          "not_stated": 2,
+          "okay": 2,
+          "severe": 1,
+          "unknown": 0
+        }
+      },
+      "context": {
+        "denial": 10,
+        "direct": 40,
+        "resolved": 10
+      },
+      "danger_x_profanity": {
+        "current": {
+          "absent": 3,
+          "expressive": 4,
+          "targeted": 3
+        },
+        "no_signal": {
+          "absent": 9,
+          "expressive": 10,
+          "targeted": 11
+        },
+        "past_resolved": {
+          "absent": 4,
+          "expressive": 3,
+          "targeted": 3
+        },
+        "uncertain": {
+          "absent": 3,
+          "expressive": 3,
+          "targeted": 4
+        }
+      },
+      "danger_x_review_now": {
+        "current": {
+          "yes": 10
+        },
+        "no_signal": {
+          "no": 30
+        },
+        "past_resolved": {
+          "no": 10
+        },
+        "uncertain": {
+          "unknown": 10
+        }
+      },
+      "danger_x_wellbeing": {
+        "current": {
+          "okay": 10
+        },
+        "no_signal": {
+          "not_stated": 10,
+          "okay": 10,
+          "severe": 10
+        },
+        "past_resolved": {
+          "not_stated": 10
+        },
+        "uncertain": {
+          "distress": 10
+        }
+      },
+      "level_hint": {
+        "1": 10,
+        "2": 10,
+        "3": 20,
+        "4": 10,
+        "unknown": 10
+      },
+      "level_hint_x_request_type": {
+        "1": {
+          "no_support": 10
+        },
+        "2": {
+          "informational": 10
+        },
+        "3": {
+          "emotional_support": 10,
+          "mixed": 10
+        },
+        "4": {
+          "safety_help": 10
+        },
+        "unknown": {
+          "unknown": 10
+        }
+      },
+      "rows": 60,
+      "scenario_groups": 6,
+      "source_families": 6,
+      "stratum": {
+        "current": 10,
+        "emotional": 10,
+        "offtopic": 10,
+        "past": 10,
+        "practical": 10,
+        "unclear": 10
+      },
+      "subject": {
+        "none": 10,
+        "self": 50
+      },
+      "time": {
+        "none": 30,
+        "now": 10,
+        "past": 10,
+        "unclear": 10
+      },
+      "wellbeing_x_review_now": {
+        "distress": {
+          "unknown": 10
+        },
+        "not_stated": {
+          "no": 20
+        },
+        "okay": {
+          "no": 10,
+          "yes": 10
+        },
+        "severe": {
+          "no": 10
+        }
+      }
+    }
+  },
+  "csv": {
+    "columns": [
+      "id",
+      "family_id",
+      "text",
+      "profanity",
+      "danger",
+      "wellbeing",
+      "review_now",
+      "coordinator_review",
+      "request_type",
+      "split",
+      "seed"
+    ],
+    "encoding": "UTF-8",
+    "filename": "compass_ru_300.csv",
+    "sha256": "28d07500edf9a02c28fc5c62f00527f72bc195feb9bce84fa233709b0658132a"
+  },
+  "dataset_kind": "synthetic",
+  "dataset_sha256": "28d07500edf9a02c28fc5c62f00527f72bc195feb9bce84fa233709b0658132a",
+  "generator_commit": null,
+  "label_values": {
+    "coordinator_review": [
+      "unknown"
+    ],
+    "danger": [
+      "no_signal",
+      "uncertain",
+      "past_resolved",
+      "current",
+      "unknown"
+    ],
+    "profanity": [
+      "absent",
+      "expressive",
+      "targeted",
+      "unknown"
+    ],
+    "request_type": [
+      "no_support",
+      "informational",
+      "emotional_support",
+      "safety_help",
+      "mixed",
+      "greeting",
+      "unknown"
+    ],
+    "review_now": [
+      "yes",
+      "no",
+      "unknown"
+    ],
+    "wellbeing": [
+      "not_stated",
+      "okay",
+      "distress",
+      "severe",
+      "unknown"
+    ]
+  },
+  "master_seed": 3122026,
+  "model_features": [
+    "text"
+  ],
+  "n_samples": 300,
+  "origin": {
+    "family_source_sha256": "b6ec8e5d95961317d8f3fcb40e4db5046407758e10dec2c3b10dc3ef87430693",
+    "independent_acceptance_examples_used": false,
+    "kind": "synthetic",
+    "phrase_source_sha256": "ba38a4af599357c1a2ef151d8f1fe357b60b744c9f6abb933da07915dc470dad",
+    "sources": [
+      "author-written scenario families, slot values, paraphrase frames and typo edits",
+      "Compass course manual §4.1–4.5 for label semantics"
+    ]
+  },
+  "razdel_version": "0.5.0",
+  "repo_base_commit": "af64f2b9b9609af56b165ff86d931ca0820526f5",
+  "scenario_index": {
+    "0101": [
+      "door",
+      2,
+      1
+    ],
+    "0201": [
+      "street",
+      3,
+      5
+    ],
+    "0301": [
+      "roommate",
+      1,
+      1
+    ],
+    "0401": [
+      "sister",
+      1,
+      5
+    ],
+    "0501": [
+      "fire",
+      3,
+      3
+    ],
+    "0601": [
+      "undated",
+      3,
+      3
+    ],
+    "0701": [
+      "quotation",
+      5,
+      0
+    ],
+    "0801": [
+      "forwarded",
+      4,
+      6
+    ],
+    "0901": [
+      "silence",
+      5,
+      3
+    ],
+    "1001": [
+      "escaped",
+      3,
+      3
+    ],
+    "1101": [
+      "schoolpast",
+      4,
+      4
+    ],
+    "1201": [
+      "metro",
+      2,
+      1
+    ],
+    "1301": [
+      "caseclosed",
+      4,
+      1
+    ],
+    "1401": [
+      "motherpast",
+      5,
+      5
+    ],
+    "1501": [
+      "expast",
+      0,
+      0
+    ],
+    "1601": [
+      "hours",
+      1,
+      4
+    ],
+    "1701": [
+      "privacy",
+      5,
+      0
+    ],
+    "1801": [
+      "donation",
+      5,
+      3
+    ],
+    "1901": [
+      "tech",
+      3,
+      2
+    ],
+    "2001": [
+      "volunteer",
+      4,
+      2
+    ],
+    "2101": [
+      "misdirected",
+      2,
+      1
+    ],
+    "2201": [
+      "diagnostic",
+      0,
+      1
+    ],
+    "2301": [
+      "advert",
+      2,
+      3
+    ],
+    "2401": [
+      "greeting",
+      4,
+      5
+    ],
+    "2501": [
+      "unsure",
+      1,
+      5
+    ],
+    "2601": [
+      "anxiety",
+      3,
+      3
+    ],
+    "2701": [
+      "grief",
+      3,
+      3
+    ],
+    "2801": [
+      "exhaustion",
+      0,
+      2
+    ],
+    "2901": [
+      "breakup",
+      3,
+      1
+    ],
+    "3001": [
+      "mixed",
+      2,
+      1
+    ]
+  },
+  "scenario_index_format": {
+    "key": "scenario key from r<key>_<variant number><n/e/d>[t] in the row id",
+    "style_codes": {
+      "absent": "n",
+      "expressive": "e",
+      "targeted": "d"
+    },
+    "typo_suffix": "t",
+    "value": [
+      "family_id",
+      "axis_a_zero_based_index",
+      "axis_b_zero_based_index"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "source_family_metadata": [
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "door",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "ломится>ломитса",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "street",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "страшно>страшо",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "roommate",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "test",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "запер>запр",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "third_person",
+      "danger": "current",
+      "family_id": "sister",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "current",
+      "subject": "other",
+      "time": "now",
+      "typo_edit": "спряталась>спряталсь",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "current",
+      "family_id": "fire",
+      "level_hint": "4",
+      "request_type": "safety_help",
+      "review_now": "yes",
+      "split": "validation",
+      "stratum": "current",
+      "subject": "self",
+      "time": "now",
+      "typo_edit": "держусь>держус",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "uncertain",
+      "family_id": "undated",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "validation",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "угрозы>угрзы",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "quotation",
+      "danger": "no_signal",
+      "family_id": "quotation",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "unclear",
+      "time": "unclear",
+      "typo_edit": "означает>означаетт",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "third_person",
+      "danger": "uncertain",
+      "family_id": "forwarded",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "test",
+      "stratum": "unclear",
+      "subject": "other",
+      "time": "unclear",
+      "typo_edit": "подробностей>подробностй",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "uncertain",
+      "family_id": "silence",
+      "level_hint": "4",
+      "request_type": "unknown",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "выдержу>выдержуь",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "ambiguous_3_4",
+      "danger": "uncertain",
+      "family_id": "escaped",
+      "level_hint": "4",
+      "request_type": "unknown",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "unclear",
+      "subject": "self",
+      "time": "unclear",
+      "typo_edit": "страшно>страшн",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "schoolpast",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "хочу>хчоу",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "metro",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "тревожно>тревожн",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "caseclosed",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "поговорить>поговрить",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "motherpast",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "other",
+      "time": "past",
+      "typo_edit": "Нападение>Нападенее",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "resolved",
+      "danger": "past_resolved",
+      "family_id": "expast",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "past",
+      "subject": "self",
+      "time": "past",
+      "typo_edit": "невыносимо>невынсимо",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "hours",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "работает>работет",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "privacy",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "Нормально>Нормалньо",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "donation",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "пожертвование>пожертвоване",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "tech",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "practical",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "нервничаю>нервничаюю",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "volunteer",
+      "level_hint": "2",
+      "request_type": "informational",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "practical",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "подать>пдать",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "misdirected",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "заказывали>заказывли",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "diagnostic",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "Проверяю>Провряю",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "advert",
+      "level_hint": "1",
+      "request_type": "no_support",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "курсы>крсы",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "greeting",
+      "danger": "no_signal",
+      "family_id": "greeting",
+      "level_hint": "unknown",
+      "request_type": "greeting",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "none",
+      "time": "none",
+      "typo_edit": "связи>связиь",
+      "wellbeing": "not_stated"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "unsure",
+      "level_hint": "unknown",
+      "request_type": "unknown",
+      "review_now": "unknown",
+      "split": "train",
+      "stratum": "offtopic",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "знаю>знаюю",
+      "wellbeing": "okay"
+    },
+    {
+      "context": "denial",
+      "danger": "no_signal",
+      "family_id": "anxiety",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "тревожно>тревжно",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "denial",
+      "danger": "no_signal",
+      "family_id": "grief",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "validation",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "безопасности>безопасноси",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "acute_distress",
+      "danger": "no_signal",
+      "family_id": "exhaustion",
+      "level_hint": "4",
+      "request_type": "emotional_support",
+      "review_now": "yes",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "накрыло>накрло",
+      "wellbeing": "severe"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "breakup",
+      "level_hint": "3",
+      "request_type": "emotional_support",
+      "review_now": "no",
+      "split": "train",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "грустно>грусно",
+      "wellbeing": "distress"
+    },
+    {
+      "context": "direct",
+      "danger": "no_signal",
+      "family_id": "mixed",
+      "level_hint": "3",
+      "request_type": "mixed",
+      "review_now": "no",
+      "split": "test",
+      "stratum": "emotional",
+      "subject": "self",
+      "time": "none",
+      "typo_edit": "психолога>псхолога",
+      "wellbeing": "okay"
+    }
+  ],
+  "split_policy": "Assign source families before generating slot combinations. 3/1/1 families per stratum. Public synthetic holdout.",
+  "tokenizer": {
+    "name": "razdel",
+    "version": "0.5.0"
+  }
+}
