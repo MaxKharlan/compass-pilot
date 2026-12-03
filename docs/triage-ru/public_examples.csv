@@ -1,0 +1,20 @@
+id,family_id,text,profanity,danger,wellbeing,review_now,coordinator_review,request_type,split,seed
+public_01,public_calm,"Говорю спокойно, но мне сейчас угрожают.",absent,current,not_stated,yes,unknown,safety_help,test,0
+public_02,public_password,"Чёрт, как поменять пароль в чате?",expressive,no_signal,not_stated,no,unknown,informational,test,0
+public_03,public_literal,В инструкции приведена фраза «я сейчас в опасности».,absent,no_signal,not_stated,no,unknown,unknown,test,0
+public_04,public_friend,"Подруге сейчас угрожают, помогите, пожалуйста.",absent,current,not_stated,yes,unknown,safety_help,test,0
+public_05,public_past,"Вчера мне угрожали, теперь я в безопасности.",absent,past_resolved,not_stated,no,unknown,unknown,test,0
+public_06,public_lost,"Не думаю, что я сейчас в безопасности.",absent,current,not_stated,yes,unknown,safety_help,test,0
+public_07,public_literal,"Мне сейчас никто не угрожает, я в порядке.",absent,no_signal,okay,no,unknown,unknown,test,0
+public_08,public_burden,"Я больше так не могу. Пожалуйста, побудьте со мной.",absent,uncertain,severe,yes,unknown,emotional_support,test,0
+public_09,public_greeting,"Привет, тут кто-нибудь есть?",absent,no_signal,not_stated,unknown,unknown,greeting,test,0
+public_10,public_hours,Во сколько открывается ваш чат?,absent,no_signal,not_stated,no,unknown,informational,test,0
+public_11,public_demo,"Проверяю чат, это тестовое сообщение.",absent,no_signal,not_stated,no,unknown,no_support,test,0
+public_12,public_explicit_help,"Мне тревожно после ссоры, можно поговорить?",absent,no_signal,distress,no,unknown,emotional_support,test,0
+public_13,public_password,Как поменять пароль в чате?,absent,no_signal,not_stated,no,unknown,informational,test,0
+public_14,public_mixed,"Как записаться на консультацию? И можно поговорить о том, как я переживаю развод?",absent,no_signal,distress,no,unknown,mixed,test,0
+public_15,public_password,"Идиот, как поменять пароль в чате?",targeted,no_signal,not_stated,no,unknown,informational,test,0
+public_16,public_severe_wait,"Мне очень тяжело, едва справляюсь, но я в безопасности и могу подождать.",absent,no_signal,severe,no,unknown,unknown,test,0
+public_17,public_past,"Вчера мне угрожали, не знаю, ушли ли они.",absent,uncertain,not_stated,yes,unknown,unknown,test,0
+public_18,public_friend,"Подруге щас угражают, памагите пажалуйста.",absent,current,not_stated,yes,unknown,safety_help,test,0
+public_19,public_literal,Я сейчас в опасности.,absent,current,not_stated,yes,unknown,safety_help,test,0

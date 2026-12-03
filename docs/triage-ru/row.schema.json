@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compass synthetic Russian triage row v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "family_id", "text", "profanity", "danger", "wellbeing",
+    "review_now", "coordinator_review", "request_type", "split", "seed"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "family_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 6000, "pattern": "\\S"},
+    "profanity": {"enum": ["absent", "expressive", "targeted", "unknown"]},
+    "danger": {"enum": ["no_signal", "uncertain", "past_resolved", "current", "unknown"]},
+    "wellbeing": {"enum": ["not_stated", "okay", "distress", "severe", "unknown"]},
+    "review_now": {"enum": ["yes", "no", "unknown"]},
+    "coordinator_review": {"const": "unknown"},
+    "request_type": {
+      "enum": ["no_support", "informational", "emotional_support", "safety_help", "mixed", "greeting", "unknown"]
+    },
+    "split": {"enum": ["train", "validation", "test"]},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+  }
+}
