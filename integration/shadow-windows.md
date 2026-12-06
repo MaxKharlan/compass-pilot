@@ -40,6 +40,7 @@ $tag.digest -eq '845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:OLLAMA_URL = 'http://127.0.0.1:11434'
+$env:MODEL = 'qwen2.5:3b'
 $env:SHADOW_OLLAMA_URL = 'http://127.0.0.1:11435'
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
