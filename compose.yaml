@@ -39,7 +39,7 @@ services:
       - "127.0.0.1:${RAG_PORT:-8000}:8000"
     environment:
       MODEL: "${MODEL:-qwen2.5:3b}"
-      OLLAMA_URL: http://ollama:11434
+      OLLAMA_URL: "${OLLAMA_URL:-http://ollama:11434}"
       COMPASS_TRIAGE_TIMEOUT_SECONDS: "${COMPASS_TRIAGE_TIMEOUT_SECONDS:-60}"
       SHADOW_OLLAMA_URL: "${SHADOW_OLLAMA_URL:-}"
     healthcheck:

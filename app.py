@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, f
 
 DATA = Path(__file__).parent / "data"
 MODEL = os.getenv("MODEL", "qwen2.5:3b")
-OLLAMA = os.getenv("OLLAMA_URL", "http://ollama:11434")
+OLLAMA = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
+OLLAMA_SOCKET = os.getenv("OLLAMA_SOCKET", "")
 TRIAGE_TIMEOUT_SECONDS = int(os.getenv("COMPASS_TRIAGE_TIMEOUT_SECONDS", "60"))
 if TRIAGE_TIMEOUT_SECONDS < 1:
     raise ValueError("COMPASS_TRIAGE_TIMEOUT_SECONDS must be a positive integer")
@@ -103,8 +104,10 @@ async def triage(request: Request):
                        {"first_message": message, "historical_examples": examples},
                        ensure_ascii=False)}]}
     try:
+        # A reverse SSH tunnel can accept HTTP on a private Unix socket on the server.
+        transport = {"transport": httpx.AsyncHTTPTransport(uds=OLLAMA_SOCKET)} if OLLAMA_SOCKET else {}
         async with capacity, asyncio.timeout(TRIAGE_TIMEOUT_SECONDS), httpx.AsyncClient(
-                timeout=TRIAGE_TIMEOUT_SECONDS, trust_env=False) as client:
+                timeout=TRIAGE_TIMEOUT_SECONDS, trust_env=False, **transport) as client:
             response = await client.post(OLLAMA + "/api/chat", json=payload)
             response.raise_for_status()
             raw = response.json()["message"]["content"]
