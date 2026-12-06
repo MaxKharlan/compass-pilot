@@ -30,11 +30,12 @@ function Transcript({ ticket, messages, own }) {
   </section>;
 }
 
-export default function TicketDetail({ snapshot, user, busy, onAction, instructions, draft, setDraft, feedback, triage }) {
+export default function TicketDetail({ snapshot, user, busy, onAction, instructions, draft, setDraft, feedback, triage, waitNotice }) {
   const pending = useRef(null);
   const { ticket, messages } = snapshot;
   const own = ticket.assigned_to === user.username;
   const open = !ticket.closed_at;
+  const needsUrgentReply = Boolean(ticket.urgent && !ticket.first_reply_at);
   const status = !open ? "Закрыто" : !ticket.assigned_to ? "Ожидает" : own ? "В работе" : `В работе у ${ticket.assigned_to}`;
   const hasDetails = Boolean(ticket.topic || ticket.first_read_at || ticket.first_reply_at || instructions.length);
   function send() {
@@ -60,6 +61,7 @@ export default function TicketDetail({ snapshot, user, busy, onAction, instructi
       </label>
     </header>
     {feedback && <p className="staff-notice" role="alert">{feedback}</p>}
+    {waitNotice && <p className="staff-notice">{waitNotice}</p>}
     {open && (!ticket.assigned_to || (own && !ticket.first_read_at)) && <div className="staff-case-actions">
       {!ticket.assigned_to ? <button type="button" className="staff-button staff-primary" disabled={busy} onClick={() => onAction("take")}>Взять в работу</button> :
         <button type="button" className="staff-button" disabled={busy} onClick={() => onAction("read")}><Icon name="check" size={16} />Отметить прочтение</button>}
@@ -76,7 +78,12 @@ export default function TicketDetail({ snapshot, user, busy, onAction, instructi
         {ticket.first_read_at && <p>Первое прочтение в {timeLabel(ticket.first_read_at)}</p>}
         {ticket.first_reply_at && <p>Первый ответ в {timeLabel(ticket.first_reply_at)}</p>}
         {instructions.length > 0 && <details><summary>Инструкция волонтёра</summary><ol>{instructions.map((line,i) => <li key={i}>{line}</li>)}</ol></details>}
-        {open && own && Boolean(ticket.first_read_at) && <button type="button" className="staff-button" disabled={busy} onClick={() => onAction("close")}>Завершить обращение</button>}
+        {open && own && Boolean(ticket.first_read_at) && <>
+          {needsUrgentReply && <p id="close-reason">Чтобы завершить срочное обращение, сначала ответьте участнику.</p>}
+          <button type="button" className="staff-button" disabled={busy || needsUrgentReply}
+            aria-describedby={needsUrgentReply ? "close-reason" : undefined}
+            onClick={() => onAction("close")}>Завершить обращение</button>
+        </>}
       </div>
     </details>}
   </main>;

@@ -399,7 +399,9 @@ def queue(request: Request):
         ).fetchall()
     rows = [{**serialize_ticket(ticket), "preview": ticket["preview"],
              "rag_level": ticket["rag_level"], "rag_state": ticket["rag_state"]} for ticket in tickets]
-    return {"tickets": rows, "now": now, "alert_seconds": alert_seconds(),
+    alert = alert_seconds()
+    return {"tickets": rows, "now": now, "screen_seconds": max(1, min(300, alert * 5 // 8)),
+            "alert_seconds": alert,
             "target_seconds": target_seconds(), "instructions": lines("volunteer_instructions.txt")}
 
 
@@ -480,6 +482,8 @@ def close_ticket(ticket_id: int, request: Request):
         ticket = owned_ticket(connection, ticket_id, user)
         if ticket["first_read_at"] is None:
             raise HTTPException(409, "Подтвердите прочтение перед завершением.")
+        if ticket["urgent"] and ticket["first_reply_at"] is None:
+            raise HTTPException(409, "Отправьте участнику ответ перед завершением срочного обращения.")
         connection.execute("UPDATE tickets SET closed_at = ? WHERE id = ?", (int(time.time()), ticket_id))
         return conversation(connection, visible_ticket(connection, ticket_id, user))
 

@@ -138,6 +138,13 @@ class PilotFlow(unittest.TestCase):
         self.assertEqual((ticket["rag_state"], ticket["rag_level"], ticket["urgent"]), ("manual", None, 0))
 
     def test_read_and_first_reply_have_separate_deadlines(self):
+        queue = self.volunteer.get("/api/staff/queue").json()
+        self.assertEqual((queue["screen_seconds"], queue["alert_seconds"], queue["target_seconds"]),
+                         (300, 480, 600))
+        with patch.dict(os.environ, {"COMPASS_ALERT_SECONDS": "15", "COMPASS_TARGET_SECONDS": "25"}):
+            fast = self.volunteer.get("/api/staff/queue").json()
+            self.assertEqual((fast["screen_seconds"], fast["alert_seconds"], fast["target_seconds"]),
+                             (9, 15, 25))
         snapshot = self.guest.post("/api/chat/urgent").json()["ticket"]
         self.guest.post("/api/chat/urgent").raise_for_status()
         created = snapshot["created_at"]
@@ -154,9 +161,32 @@ class PilotFlow(unittest.TestCase):
         self.assertEqual(delivered_at(480), ["urgent", "waiting"])
         with patch.object(site.time, "time", return_value=created + 490):
             self.volunteer.post(path + "/read").raise_for_status()
+            self.assertEqual(self.volunteer.post(path + "/close").status_code, 409)
         self.assertEqual(delivered_at(599), ["urgent", "waiting"])
+        db.initialize()
+        with patch.object(site.time, "time", return_value=created + 600):
+            self.assertEqual(self.volunteer.post(path + "/close").status_code, 409)
+        self.assertIsNone(self.guest.get("/api/chat").json()["ticket"]["closed_at"])
         self.assertEqual(delivered_at(600), ["reply_overdue", "urgent", "waiting"])
         self.assertEqual(delivered_at(605), ["reply_overdue", "urgent", "waiting"])
+        with patch.object(site.time, "time", return_value=created + 606):
+            self.volunteer.post(path + "/message", json={
+                "request_id": "human-reply", "body": "Ответ волонтёра",
+            }).raise_for_status()
+            self.volunteer.post(path + "/close").raise_for_status()
+        self.assertEqual(self.guest.get("/api/chat").json()["ticket"]["closed_at"], created + 606)
+
+    def test_ordinary_read_ticket_can_close_without_reply(self):
+        ticket = self.guest.post("/api/chat/message", json={
+            "request_id": "ordinary-message", "body": "Проверка чата",
+        }).json()["ticket"]
+        path = f"/api/staff/tickets/{ticket['id']}"
+        self.volunteer.post(path + "/take").raise_for_status()
+        self.volunteer.post(path + "/read").raise_for_status()
+        closed = self.volunteer.post(path + "/close")
+        closed.raise_for_status()
+        self.assertIsNotNone(closed.json()["ticket"]["closed_at"])
+        self.assertIsNone(closed.json()["ticket"]["first_reply_at"])
 
     def test_deadline_survives_worker_restart_and_excludes_on_time_replies(self):
         for delay in (600, 601):
