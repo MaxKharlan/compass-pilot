@@ -6,6 +6,7 @@ services:
       - "127.0.0.1:${SITE_PORT:-8001}:8001"
     environment:
       COMPASS_RAG_URL: "${COMPASS_RAG_URL:-http://rag:8000/triage}"
+      COMPASS_TRIAGE_TIMEOUT_SECONDS: "${COMPASS_TRIAGE_TIMEOUT_SECONDS:-60}"
       COMPASS_PUBLIC_URL: "${COMPASS_PUBLIC_URL:-}"
       COMPASS_TRUSTED_PROXY: "${COMPASS_TRUSTED_PROXY:-127.0.0.1}"
       COMPASS_ALERT_SECONDS: "${COMPASS_ALERT_SECONDS:-480}"
@@ -39,6 +40,7 @@ services:
     environment:
       MODEL: "${MODEL:-qwen2.5:3b}"
       OLLAMA_URL: http://ollama:11434
+      COMPASS_TRIAGE_TIMEOUT_SECONDS: "${COMPASS_TRIAGE_TIMEOUT_SECONDS:-60}"
       SHADOW_OLLAMA_URL: "${SHADOW_OLLAMA_URL:-}"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]

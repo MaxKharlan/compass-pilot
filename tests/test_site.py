@@ -2,6 +2,7 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from io import BytesIO
 from pathlib import Path
+import asyncio
 import json
 import os
 import secrets
@@ -10,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import httpx
 from fastapi.testclient import TestClient
 
 import app as triage
@@ -104,6 +106,36 @@ class PilotFlow(unittest.TestCase):
         self.assertIsNotNone(restored["ticket"]["closed_at"])
         self.assertEqual(self.volunteer.get("/api/staff/session").status_code, 200)
         self.assertIsNone(self.guest.post("/api/chat/reset").json()["ticket"])
+
+    def test_model_deadline_leaves_ticket_for_manual_review(self):
+        deadline = 1
+        self.guest.post("/api/chat/message", json={
+            "request_id": "timeout-test", "body": "Где узнать часы работы?",
+        }).raise_for_status()
+
+        async def slow_ollama(request):
+            self.assertEqual(request.extensions["timeout"]["read"], deadline)
+            self.assertEqual(json.loads(request.content)["options"]["num_predict"], 48)
+            await asyncio.sleep(deadline + 1)
+            return httpx.Response(200, json={"message": {"content": '{"urgency_level": 2}'}})
+
+        with TestClient(triage.app) as rag:
+            def local_triage(request, timeout):
+                self.assertEqual(timeout, deadline + 10)
+                response = rag.post("/triage", json=json.loads(request.data))
+                self.assertEqual(response.json()["status"], "model_unavailable")
+                return BytesIO(response.content)
+
+            client = httpx.AsyncClient(timeout=deadline, transport=httpx.MockTransport(slow_ollama))
+            with (patch.object(triage, "TRIAGE_TIMEOUT_SECONDS", deadline),
+                  patch.object(rag_review, "TRIAGE_TIMEOUT_SECONDS", deadline),
+                  patch.object(triage.httpx, "AsyncClient", return_value=client) as factory,
+                  patch.object(rag_review, "urlopen", side_effect=local_triage)):
+                self.assertTrue(rag_review.process_next_review())
+                factory.assert_called_once_with(timeout=deadline, trust_env=False)
+        self.assertFalse(triage.capacity.locked())
+        ticket = self.volunteer.get("/api/staff/queue").json()["tickets"][0]
+        self.assertEqual((ticket["rag_state"], ticket["rag_level"], ticket["urgent"]), ("manual", None, 0))
 
     def test_read_and_first_reply_have_separate_deadlines(self):
         snapshot = self.guest.post("/api/chat/urgent").json()["ticket"]

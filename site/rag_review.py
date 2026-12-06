@@ -6,6 +6,10 @@ from urllib.request import Request, urlopen
 
 from db import connect
 
+TRIAGE_TIMEOUT_SECONDS = int(os.getenv("COMPASS_TRIAGE_TIMEOUT_SECONDS", "60"))
+if TRIAGE_TIMEOUT_SECONDS < 1:
+    raise ValueError("COMPASS_TRIAGE_TIMEOUT_SECONDS must be a positive integer")
+
 
 def process_next_review():
     with connect() as conn:
@@ -21,7 +25,7 @@ def process_next_review():
     try:
         req = Request(url, data=json.dumps({"message": job["body"]}).encode(),
                       headers={"Content-Type": "application/json"}, method="POST")
-        with urlopen(req, timeout=70) as response:
+        with urlopen(req, timeout=TRIAGE_TIMEOUT_SECONDS + 10) as response:
             result = json.load(response)
         if isinstance(result, dict) and result.get("status") in ("urgent_rule", "model_suggestion"):
             candidate = result.get("urgency_level")
