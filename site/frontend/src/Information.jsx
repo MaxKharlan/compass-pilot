@@ -3,8 +3,8 @@ export function Information() {
     <div className="site-sections">
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div>
-          <h2 id="about-title">Как работает COMPASS</h2>
-          <p>COMPASS — учебный проект чата поддержки. Здесь можно попробовать путь от первого сообщения до ответа волонтёра.</p>
+          <h2 id="about-title">Как работает Compass</h2>
+          <p>Compass — учебный чат поддержки. Сообщения участника видит дежурный волонтёр.</p>
         </div>
         <ol className="support-steps">
           <li><strong>Напишите в чат.</strong> Выберите быструю тему или расскажите своими словами.</li>
@@ -48,7 +48,7 @@ export function Information() {
           <p>Поводом могут быть тревога, усталость, конфликт, сложные перемены или желание, чтобы кто-то выслушал. В учебном чате используйте вымышленные примеры.</p>
         </details>
         <details><summary>Кто отвечает в чате?</summary>
-          <p>В COMPASS ответы отправляет волонтёр. Если обращение помечено как срочное или долго остаётся непрочитанным, координатор получает уведомление.</p>
+          <p>В Compass отвечает волонтёр. Если обращение помечено как срочное или долго остаётся непрочитанным, координатор получает уведомление.</p>
         </details>
         <details><summary>Нужно ли указывать имя или регистрироваться?</summary>
           <p>Чат открывается без регистрации. Указывать имя и контактные данные не требуется. Чтобы после перезагрузки вернуться к разговору, откройте чат в том же браузере.</p>
@@ -56,7 +56,7 @@ export function Information() {
         <details><summary>Обязательно ли выбирать тему?</summary>
           <p>Выбор темы можно пропустить. Напишите своими словами и нажмите Enter или «Отправить». Ctrl+Enter добавляет новую строку.</p>
         </details>
-        <details><summary>Что значит «Срочная поддержка»?</summary>
+        <details><summary>Как работает кнопка «Срочная помощь»?</summary>
           <p>Эта кнопка повышает приоритет учебного обращения в очереди. При непосредственной опасности обращайтесь в местную экстренную службу.</p>
         </details>
         <p className="muted">По материалам <a href="https://psyhelp.redcross.ru/">Российского Красного Креста</a>.</p>
@@ -69,7 +69,7 @@ export function Footer() {
   return (
   <footer className="site-footer">
     <div className="footer-inner">
-      <a className="footer-brand" href="/">COMPASS</a>
+      <a className="footer-brand" href="/">Compass</a>
       <nav aria-label="Быстрые ссылки">
         <a href="#chat">К чату</a>
         <a href="#faq">Частые вопросы</a>

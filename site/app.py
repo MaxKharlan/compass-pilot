@@ -79,10 +79,10 @@ async def protect_requests(request, call_next):
     path = request.url.path
     if request.method == "POST":
         origin = request.headers.get("origin")
-        service_origin = f"{request.url.scheme}://{request.url.netloc}"
         configured = urlsplit(os.getenv("COMPASS_PUBLIC_URL", ""))
-        allowed = {service_origin, f"{configured.scheme}://{configured.netloc}"}
-        if (origin and origin not in allowed) or request.headers.get("sec-fetch-site") == "cross-site":
+        public_origin = f"{configured.scheme}://{configured.netloc}" if configured.netloc else (
+            f"{request.url.scheme}://{request.url.netloc}")
+        if (origin and origin != public_origin) or request.headers.get("sec-fetch-site") == "cross-site":
             return JSONResponse({"detail": "Запрос с другого сайта отклонён."}, status_code=403)
         length = request.headers.get("content-length", "")
         if length.isdigit() and int(length) > 24000:
@@ -133,8 +133,9 @@ class Priority(BaseModel):
 
 
 def cookie(response, request, name, token, seconds):
+    secure = request.url.scheme == "https" or urlsplit(os.getenv("COMPASS_PUBLIC_URL", "")).scheme == "https"
     response.set_cookie(name, token, max_age=seconds, httponly=True,
-                        secure=request.url.scheme == "https", samesite="lax", path="/")
+                        secure=secure, samesite="lax", path="/")
 
 
 def guest_token(request, response):
