@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, field_validator
 
 DATA = Path(__file__).parent / "data"
-MODEL = os.getenv("MODEL", "qwen2.5:3b")
+MODEL = os.getenv("MODEL", "qwen2.5:1.5b")
 OLLAMA = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
 OLLAMA_SOCKET = os.getenv("OLLAMA_SOCKET", "")
 TRIAGE_TIMEOUT_SECONDS = int(os.getenv("COMPASS_TRIAGE_TIMEOUT_SECONDS", "60"))
