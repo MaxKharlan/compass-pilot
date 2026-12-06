@@ -317,6 +317,10 @@
 .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .footer-inner nav a { font-size: 14px; color: var(--muted); }
 
+@media (min-width: 741px) and (max-width: 930px) {
+  .chat-identity h1 { font-size: 38px; }
+}
+
 @media (max-width: 740px) {
   .participant-chat { --chat-inset: 16px; height: calc(100dvh - 62px); min-height: 380px; }
   .chat-mobile-title { display: block; position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }

@@ -8,9 +8,19 @@ const ticketPreview = (ticket) => ticket.preview || ticket.topic || (ticket.urge
 
 function triageLabel(ticket) {
   if (!ticket?.rag_state) return "";
-  if (ticket.rag_state === "pending") return "RAG оценивает сообщение";
+  if (ticket.rag_state === "pending") return "Можно оценить вручную · ожидается подсказка RAG";
   if (ticket.rag_level) return `Подсказка RAG по срочности · ${ticket.rag_level}/4`;
   return "Нужна оценка волонтёра";
+}
+
+function waitNotice(ticket, queue) {
+  if (!ticket || ticket.closed_at || ticket.first_reply_at) return "";
+  const age = Math.max(0, queue.now - ticket.created_at);
+  if (age >= queue.target_seconds) return `Нет первого ответа · ${duration(age)}`;
+  if (ticket.first_read_at || age < queue.screen_seconds) return "";
+  return age >= queue.alert_seconds
+    ? `Ожидает прочтения · ${duration(age)}`
+    : `Пора прочитать · ${duration(age)}`;
 }
 
 function linkedTicket() {
@@ -34,8 +44,7 @@ function QueueSection({ title, urgent, tickets, queue, onSelect, recent }) {
     <h2>{urgent && <Icon name="flag" size={17} />}{title}</h2>
     {tickets.map((ticket) => {
       const age = Math.max(0, queue.now - ticket.created_at);
-      const waiting = !ticket.closed_at && !ticket.first_read_at && age >= queue.alert_seconds;
-      const overdue = !ticket.closed_at && !ticket.first_reply_at && age >= queue.target_seconds;
+      const notice = waitNotice(ticket, queue);
       const timing = ticket.closed_at ? `Закрыто в ${timeLabel(ticket.closed_at)}` :
         ticket.first_read_at ? `Прочитано в ${timeLabel(ticket.first_read_at)}` : `Ожидает прочтения ${duration(age)}`;
       const status = ticket.closed_at ? "Закрыто" : ticket.assigned_to ? "В работе" : "Ожидает";
@@ -45,7 +54,7 @@ function QueueSection({ title, urgent, tickets, queue, onSelect, recent }) {
           <time dateTime={new Date(ticket.created_at * 1000).toISOString()} title={timing}>{timeLabel(ticket.created_at)}</time></span>
         <span className="staff-ticket-content"><span className="staff-ticket-preview">{ticketPreview(ticket)}</span>
           {ticket.rag_state && <span className="staff-triage">{triageLabel(ticket)}</span>}
-          {(overdue || waiting) && <small>{overdue ? "Нет первого ответа" : "Ожидает прочтения"} · {duration(age)}</small>}
+          {notice && <small>{notice}</small>}
         </span>
         <span className={`staff-row-status${ticket.assigned_to && !ticket.closed_at ? " assigned" : ""}`}>{status}</span>
         <Icon name="right" size={15} />
@@ -194,12 +203,13 @@ export default function Queue({ user, onExpired, layoutProps, sessionFeedback })
   const filters = <QueueFilters filter={filter} onFilter={setFilter} count={queue?.tickets.filter((t) => !t.closed_at).length} />;
   const visible = queue?.tickets.filter((t) => Boolean(t.closed_at) === (filter === "closed")) || [];
   const notice = sessionFeedback || feedback;
+  const selectedTicket = queue?.tickets.find((ticket) => ticket.id === selected);
   return <Layout {...layoutProps} variant={selected ? "detail" : "staff"}
     rail={selected ? <DetailRail visible={visible} selected={selected} onSelect={openTicket} onBack={backToQueue} filter={filter} busy={busy} /> : filters}
     mobileBack={selected ? { label: "Очередь", onClick: backToQueue } : undefined}>
     {selected ? snapshot ? <TicketDetail key={selected} snapshot={snapshot} user={user} busy={busy} onAction={onAction}
       feedback={notice} draft={drafts[selected] || ""} setDraft={setDraft} instructions={queue?.instructions || []}
-      triage={triageLabel(queue?.tickets.find((ticket) => ticket.id === selected))} /> :
+      triage={triageLabel(selectedTicket)} waitNotice={waitNotice(selectedTicket, queue)} /> :
       <main className="staff-main">{notice ? <p className="staff-notice" role="alert">{notice}</p> :
         <p className="staff-empty" role="status">Загружаем обращение…</p>}</main> :
       <QueueHome queue={queue} filter={filter} filters={filters} onSelect={openTicket} recent={recent} feedback={notice} />}
