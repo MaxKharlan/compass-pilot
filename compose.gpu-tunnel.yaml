@@ -1,0 +1,12 @@
+services:
+  rag:
+    environment:
+      OLLAMA_URL: http://localhost
+      OLLAMA_SOCKET: /run/compass-gpu/ollama.sock
+    volumes:
+      - type: bind
+        source: ${GPU_SOCKET_DIR:?Set GPU_SOCKET_DIR to the tunnel directory on the server}
+        target: /run/compass-gpu
+        read_only: true
+        bind:
+          create_host_path: false
