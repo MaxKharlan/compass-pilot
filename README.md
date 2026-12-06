@@ -1,39 +1,48 @@
 # Compass RAG
 
-Локальный HTTP-сервис для бэкенда сайта Compass. Принимает одну реплику участника и предлагает волонтёру уровень по шкале Compass: 4 — срочное обращение, 3 — эмоциональная поддержка, 2 — информационный запрос, 1 — отсутствие запроса на поддержку. Все обращения остаются на рассмотрении человека.
+В этом репозитории находятся сайт Compass (`site/`) и API предварительной оценки обращений (корень репозитория). Сайт сохраняет сообщения, доставляет ответы и ведёт очередь волонтёра. RAG добавляет подсказку по срочности последней реплики. При недоступности RAG обращение остаётся в очереди для ручной оценки.
 
 ## Запуск
 
-Из корня репозитория выполните:
+Из корня репозитория можно поднять только сайт без Ollama:
+
+```sh
+docker compose up --build -d site
+docker compose exec site python run.py --set-password volunteer volunteer
+docker compose exec site python run.py --set-password coordinator coordinator
+```
+
+Откройте http://127.0.0.1:8001/. Для входа сотрудника выберите «Меню → Я сотрудник». База сайта и учётные записи хранятся в томе `site-data`.
+
+Чтобы подключить RAG и Ollama, запустите полный стенд:
 
 ```sh
 docker compose up --build -d
 docker compose logs -f pull-model
 ```
 
-При первом старте сервис pull-model скачивает qwen2.5:3b. Успешное завершение этого контейнера с кодом 0 ожидаемо. Веса хранятся в томе models. Нужен интернет для первой сборки и загрузки. Инференс локальный, для запуска на CPU ключи API не нужны. Swagger доступен по http://localhost:8000/docs. GET /health проверяет доступность API и индекса, даже пока модель загружается. Остановка: `docker compose down`.
+При первом старте `pull-model` скачивает Qwen2.5 3B в том `models`. Дождитесь успешного завершения контейнера и отправьте новую реплику. Сайт вызывает `http://rag:8000/triage` из сети Compose. Swagger доступен по http://127.0.0.1:8000/docs. `GET /health` проверяет API и индекс независимо от состояния модели. Остановка: `docker compose down`.
 
-## Подключение сайта
+## Запуск сайта без Docker
 
-Патч `integration/compass-mvp.patch` ставит каждую новую реплику участника в очередь оценки. В карточке обращения показывается оценка последней реплики. Оценки сохраняются в базе Compass, а приоритет обращения меняется вручную.
-
-Запустите RAG из этого репозитория по инструкции выше. Для локального запуска сайта в Windows понадобятся Python 3.12 и Node.js 24 LTS. Клонируйте `compass-rag` и `compass-mvp` в соседние папки. Из корня чистой локальной копии `compass-mvp` выполните:
+Понадобятся Python 3.12 и Node.js 24 LTS. Из корня репозитория в PowerShell:
 
 ```powershell
-git apply --check ..\compass-rag\integration\compass-mvp.patch
-git apply ..\compass-rag\integration\compass-mvp.patch
+cd site
 npm --prefix frontend ci
 npm --prefix frontend run build
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:COMPASS_RAG_URL = 'http://127.0.0.1:8000/triage'
-.\.venv\Scripts\python.exe run.py --set-password demo-volunteer volunteer
-.\.venv\Scripts\python.exe run.py --port 8001
+.\.venv\Scripts\python.exe run.py --set-password volunteer volunteer
+.\.venv\Scripts\python.exe run.py --set-password coordinator coordinator
+.\.venv\Scripts\python.exe run.py
 ```
 
-Сайт доступен по адресу http://127.0.0.1:8001/. Откройте чат, отправьте две реплики в одном вымышленном обращении и войдите в кабинет под логином `demo-volunteer` с заданным паролем. В очереди должна появиться подсказка по последней реплике.
+Для работы над интерфейсом оставьте Python-сервер на порту 8001 и в другом терминале из `site/` запустите `npm --prefix frontend run dev`. Используйте адрес Vite для просмотра изменений. Для оценки реплик запустите RAG на порту 8000 или задайте другой адрес через `COMPASS_RAG_URL`. Дополнительные настройки сайта описаны в [site/README.md](site/README.md).
 
-Бэкенд сайта отправляет JSON на POST http://127.0.0.1:8000/triage (из той же сети Compose — http://rag:8000/triage). Если бэкенд уже в другом Compose-проекте, подключите его и rag к общей Docker-сети. Сначала сохраните обращение в очереди сайта, затем вызывайте сервис. При таймауте или недоступности API оставляйте заявку в очереди для ручного просмотра.
+## API оценки
+
+Шкала: 4 — срочное обращение, 3 — эмоциональная поддержка, 2 — информационный запрос, 1 — отсутствие запроса на поддержку. Приоритет обращения меняет сотрудник или участник через подтверждение срочности.
 
 Пример для PowerShell:
 

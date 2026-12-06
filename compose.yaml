@@ -1,4 +1,13 @@
 services:
+  site:
+    build: ./site
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      COMPASS_RAG_URL: "${COMPASS_RAG_URL:-http://rag:8000/triage}"
+      COMPASS_PUBLIC_URL: "${COMPASS_PUBLIC_URL:-}"
+    volumes:
+      - site-data:/app/data
   ollama:
     image: ollama/ollama:0.6.8
     volumes:
@@ -41,5 +50,6 @@ services:
       timeout: 4s
       retries: 20
 volumes:
+  site-data:
   models:
   shadow-models:

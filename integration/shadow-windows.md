@@ -6,7 +6,7 @@
 
 ## Нативная Ollama
 
-Понадобятся Python 3.12 и установленная Ollama. Репозитории `compass-rag` и `compass-mvp` лежат рядом. Для каждого блока откройте отдельный терминал PowerShell в VS Code. Сначала переключите RAG на ветку PR.
+Понадобятся Python 3.12 и установленная Ollama. Сайт находится в каталоге `site/` этого репозитория. Для каждого блока откройте отдельный терминал PowerShell в VS Code. Выполняйте команды RAG из корня репозитория.
 
 ```powershell
 git fetch origin refs/heads/agent-e/shadow-qwen7b
@@ -97,12 +97,12 @@ $rows | Group-Object Status | Select-Object Name, Count
 
 ## Подключение MVP
 
-Запустите сайт с существующим `integration/compass-mvp.patch` согласно [README](../README.md#подключение-сайта). Если патч уже применён, запускайте сайт с имеющимися файлами. Перед тестом убедитесь, что бэкенд сайта обращается к базовому `/triage` и создал SQLite БД. Из корня RAG запустите наблюдатель в отдельном терминале.
+Запустите сайт из каталога `site/` согласно [README](../README.md#запуск-сайта-без-docker). Перед тестом убедитесь, что бэкенд сайта обращается к базовому `/triage` и создал SQLite БД. Из корня RAG запустите наблюдатель в отдельном терминале.
 
 ```powershell
 $resultDir = Join-Path $env:LOCALAPPDATA 'Compass-shadow'
 New-Item -ItemType Directory -Force -Path $resultDir | Out-Null
-py -3.12 .\shadow_observer.py --mvp-db ..\compass-mvp\data\compass.sqlite3 `
+py -3.12 .\shadow_observer.py --mvp-db site\data\compass.sqlite3 `
     --results-db (Join-Path $resultDir 'shadow-local.sqlite3')
 ```
 
@@ -121,7 +121,7 @@ from pathlib import Path
 import sqlite3
 
 results = Path(os.environ["LOCALAPPDATA"], "Compass-shadow", "shadow-local.sqlite3").as_uri() + "?mode=ro"
-mvp = Path("../compass-mvp/data/compass.sqlite3").resolve().as_uri() + "?mode=ro"
+mvp = Path("site/data/compass.sqlite3").resolve().as_uri() + "?mode=ro"
 with sqlite3.connect(results, uri=True) as db:
     db.execute("ATTACH DATABASE ? AS live", (mvp,))
     for row in db.execute("""
@@ -146,7 +146,7 @@ Compose запускает обе Ollama в отдельных контейне�
 
 ```powershell
 $env:SHADOW_OLLAMA_URL = 'http://shadow-ollama:11434'
-docker compose --profile shadow up --build -d
+docker compose --profile shadow up --build -d ollama pull-model rag shadow-ollama
 docker compose --profile shadow ps
 # После перехода shadow-ollama в healthy
 docker compose --profile shadow exec shadow-ollama ollama pull qwen2.5:7b
