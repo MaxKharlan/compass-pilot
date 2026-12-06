@@ -19,6 +19,19 @@ CREATE TABLE IF NOT EXISTS rag_reviews (
 )
 """
 
+OUTBOX_SCHEMA = """
+CREATE TABLE IF NOT EXISTS outbox (
+    id INTEGER PRIMARY KEY,
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+    kind TEXT NOT NULL CHECK(kind IN ('urgent', 'waiting', 'reply_overdue')),
+    created_at INTEGER NOT NULL,
+    next_attempt_at INTEGER NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    delivered_at INTEGER,
+    delivery_channel TEXT
+)
+"""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS staff (
     username TEXT PRIMARY KEY,
@@ -58,16 +71,6 @@ CREATE TABLE IF NOT EXISTS messages (
     request_id TEXT NOT NULL,
     UNIQUE(ticket_id, sender, request_id)
 );
-CREATE TABLE IF NOT EXISTS outbox (
-    id INTEGER PRIMARY KEY,
-    ticket_id INTEGER NOT NULL REFERENCES tickets(id),
-    kind TEXT NOT NULL CHECK(kind IN ('urgent', 'waiting')),
-    created_at INTEGER NOT NULL,
-    next_attempt_at INTEGER NOT NULL,
-    attempts INTEGER NOT NULL DEFAULT 0,
-    delivered_at INTEGER,
-    delivery_channel TEXT
-);
 CREATE TABLE IF NOT EXISTS priority_history (
     id INTEGER PRIMARY KEY,
     ticket_id INTEGER NOT NULL REFERENCES tickets(id),
@@ -77,8 +80,6 @@ CREATE TABLE IF NOT EXISTS priority_history (
 );
 CREATE INDEX IF NOT EXISTS idx_queue ON tickets(closed_at, urgent, created_at);
 CREATE INDEX IF NOT EXISTS idx_messages_ticket ON messages(ticket_id, id);
-CREATE INDEX IF NOT EXISTS idx_outbox_pending ON outbox(delivered_at, next_attempt_at);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_waiting ON outbox(ticket_id) WHERE kind = 'waiting';
 """
 
 
@@ -115,6 +116,7 @@ def initialize():
         connection.executescript(SCHEMA)
     options = json.loads((CONFIG / "quick_options.json").read_text(encoding="utf-8"))
     with connect(write=True) as connection:
+        initialize_outbox(connection)
         initialize_rag_reviews(connection)
         connection.execute("DELETE FROM quick_options WHERE parent_id IS NOT NULL")
         connection.execute("DELETE FROM quick_options")
@@ -123,6 +125,24 @@ def initialize():
             for index, child in enumerate(option["children"]):
                 insert_option(connection, child, option["id"], index)
         connection.execute("DELETE FROM staff_sessions WHERE expires_at <= ?", (int(time.time()),))
+
+
+def initialize_outbox(connection):
+    schema = connection.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'outbox'"
+    ).fetchone()
+    if schema and "'reply_overdue'" not in schema["sql"]:
+        # SQLite requires rebuilding the table to extend its CHECK constraint.
+        connection.execute("ALTER TABLE outbox RENAME TO outbox_legacy")
+        connection.execute(OUTBOX_SCHEMA)
+        columns = "id, ticket_id, kind, created_at, next_attempt_at, attempts, delivered_at, delivery_channel"
+        connection.execute(f"INSERT INTO outbox ({columns}) SELECT {columns} FROM outbox_legacy")
+        connection.execute("DROP TABLE outbox_legacy")
+    else:
+        connection.execute(OUTBOX_SCHEMA)
+    connection.execute("CREATE INDEX IF NOT EXISTS idx_outbox_pending ON outbox(delivered_at, next_attempt_at)")
+    connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_waiting ON outbox(ticket_id) WHERE kind = 'waiting'")
+    connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_reply ON outbox(ticket_id) WHERE kind = 'reply_overdue'")
 
 
 def initialize_rag_reviews(connection):

@@ -1,4 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+
+import { Icon } from "./Chrome.jsx";
 
 export async function api(path, payload) {
   const options = { cache: "no-store" };
@@ -83,43 +85,11 @@ export function duration(seconds) {
   return `${Math.floor(minutes / 60)} ч ${minutes % 60} мин`;
 }
 
-export function Header({ staff = false, user, onLogout }) {
-  const menu = useRef(null);
-  const summary = useRef(null);
-  function close() {
-    menu.current.open = false;
-  }
+const dateFormat = new Intl.DateTimeFormat("ru", { day: "numeric", month: "long", year: "numeric" });
 
-  return (
-    <header className="topbar">
-      <div className="top-inner">
-        <a className="brand" href="/"><span className="brand-icon" aria-hidden="true" />COMPASS</a>
-        <details className="site-menu" ref={menu} onKeyDown={(event) => {
-          if (event.key === "Escape" && menu.current.open) {
-            close();
-            summary.current.focus();
-          }
-        }}>
-          <summary className="button subtle menu-trigger" ref={summary}>
-            <span className="menu-icon" aria-hidden="true" />Меню
-          </summary>
-          <nav className="navigation-panel" aria-label="Разделы COMPASS">
-            <div className="navigation-links">
-              <a href="/#chat" onClick={close}>Получить поддержку</a>
-              <a href="/#about" onClick={close}>О COMPASS</a>
-              <a href="/#topics" onClick={close}>О чём поговорить</a>
-              <a href="/#team" onClick={close}>Команда</a>
-              <a href="/#faq" onClick={close}>Частые вопросы</a>
-              <a href="/volunteer" onClick={close}>{staff && user ? "Очередь обращений" : "Я сотрудник"}</a>
-              {staff && <a href="/coordinator" onClick={close}>Уведомления координатора</a>}
-              <a href="/qr" onClick={close}>QR и ссылка</a>
-              {user && <button className="button subtle" type="button" onClick={onLogout}>Выйти</button>}
-            </div>
-          </nav>
-        </details>
-      </div>
-    </header>
-  );
+function dayLabel(seconds) {
+  const date = new Date(seconds * 1000);
+  return date.toDateString() === new Date().toDateString() ? "Сегодня" : dateFormat.format(date);
 }
 
 export function Messages({ messages, ownSender, className, greeting }) {
@@ -139,14 +109,19 @@ export function Messages({ messages, ownSender, className, greeting }) {
       tabIndex={0} aria-label="Переписка">
       <div className="message-stack" role="log" aria-label="Сообщения" aria-live="polite">
         {greeting && <div className="message-row"><div className="bubble welcome">{greeting}</div></div>}
-        {messages.map((message) => (
-          <div key={message.id} className={`message-row${message.sender === ownSender ? " own" : ""}`}>
-            <div className="bubble">{message.body}</div>
-            <time className="timestamp" dateTime={new Date(message.sent_at * 1000).toISOString()}>
-              {timeLabel(message.sent_at)}
-            </time>
-          </div>
-        ))}
+        {messages.map((message, index) => {
+          const own = message.sender === ownSender;
+          const date = dayLabel(message.sent_at);
+          return <Fragment key={message.id}>
+            {(!index || dayLabel(messages[index - 1].sent_at) !== date) && <div className="message-date">{date}</div>}
+            <div className={`message-row${own ? " own" : ""}`}>
+              <div className="bubble">{message.body}</div>
+              <div className="message-meta"><span>{own ? "Вы" : message.sender === "guest" ? "Участник" : "Волонтёр"}</span>
+                <time className="timestamp" dateTime={new Date(message.sent_at * 1000).toISOString()}>{timeLabel(message.sent_at)}</time>
+              </div>
+            </div>
+          </Fragment>;
+        })}
       </div>
     </div>
   );
@@ -183,9 +158,9 @@ export function Compose({ id, label, text, setText, disabled, busy, awaitingSess
       <label className="sr-only" htmlFor={id}>{label}</label>
       <textarea id={id} ref={fieldRef} rows={1} maxLength={4000} value={text}
         disabled={disabled} enterKeyHint="send" onChange={(event) => setText(event.target.value)}
-        onKeyDown={handleEnter} placeholder="Напишите сообщение…" />
-      <button className="button primary" type="submit" disabled={!canSend} onMouseDown={(event) => event.preventDefault()}>
-        Отправить <span aria-hidden="true">↗</span>
+        onKeyDown={handleEnter} placeholder={id === "chat-text" ? "Сообщение" : "Ваш ответ"} />
+      <button className="button primary" type="submit" aria-label="Отправить" disabled={!canSend} onMouseDown={(event) => event.preventDefault()}>
+        <span className="send-label">Отправить</span><Icon name="send" size={20}/>
       </button>
     </form>
   );

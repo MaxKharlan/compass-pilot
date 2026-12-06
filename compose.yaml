@@ -1,15 +1,20 @@
 services:
   site:
     build: ./site
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:8001:8001"
+      - "127.0.0.1:${SITE_PORT:-8001}:8001"
     environment:
       COMPASS_RAG_URL: "${COMPASS_RAG_URL:-http://rag:8000/triage}"
       COMPASS_PUBLIC_URL: "${COMPASS_PUBLIC_URL:-}"
+      COMPASS_TRUSTED_PROXY: "${COMPASS_TRUSTED_PROXY:-127.0.0.1}"
+      COMPASS_ALERT_SECONDS: "${COMPASS_ALERT_SECONDS:-480}"
+      COMPASS_TARGET_SECONDS: "${COMPASS_TARGET_SECONDS:-600}"
     volumes:
       - site-data:/app/data
   ollama:
     image: ollama/ollama:0.6.8
+    restart: unless-stopped
     volumes:
       - models:/root/.ollama
     healthcheck:
@@ -28,8 +33,9 @@ services:
     restart: on-failure
   rag:
     build: .
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${RAG_PORT:-8000}:8000"
     environment:
       MODEL: "${MODEL:-qwen2.5:3b}"
       OLLAMA_URL: http://ollama:11434

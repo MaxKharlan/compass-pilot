@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Remove the project owner's co-author line from local commit messages."""
+
+import re
+import sys
+from pathlib import Path
+
+message = Path(sys.argv[1])
+original = message.read_bytes()
+owner_trailer = re.compile(
+    rb"^Co-authored-by:[ \t]*(?:[^<>\r\n]*<harlan_max@mail\.ru>|harlan_max@mail\.ru)[ \t]*\r?(?:\n|$)",
+    re.IGNORECASE | re.MULTILINE,
+)
+cleaned = owner_trailer.sub(b"", original)
+if cleaned != original:
+    message.write_bytes(cleaned)

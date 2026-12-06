@@ -1,23 +1,31 @@
 import { useCallback, useEffect, useState } from "react";
 import Queue from "./Queue.jsx";
-import { api, Header, timeLabel, useAction, usePolling } from "./shared.jsx";
+import { Icon, Layout } from "./Chrome.jsx";
+import { api, timeLabel, useAction, usePolling } from "./shared.jsx";
+import "./staff.css";
 
-function Login({ inbox, busy, onLogin }) {
+function Login({ inbox, busy, onLogin, feedback }) {
   return (
-    <section className="login-card">
-      <h1>{inbox ? "Кабинет координатора" : "Вход для сотрудников"}</h1>
-      <form className="login-form" onSubmit={(event) => {
-        event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        onLogin({ username: data.get("username"), password: data.get("password") });
-      }}>
-        <label htmlFor="username">Логин</label>
-        <input id="username" name="username" autoComplete="username" required maxLength={32} />
-        <label htmlFor="password">Пароль</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={128} />
-        <button className="button primary" type="submit" disabled={busy}>Войти</button>
-      </form>
-    </section>
+    <main className="staff-login">
+      <section className="staff-login-card">
+        <span className="staff-login-icon"><Icon name="lock" size={25} /></span>
+        <h1>{inbox ? "Вход для координатора" : "Вход для сотрудников"}</h1>
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          onLogin({ username: data.get("username"), password: data.get("password") });
+        }}>
+          <label htmlFor="username">Логин</label>
+          <input id="username" name="username" autoComplete="username" autoCapitalize="none" required maxLength={32} />
+          <label htmlFor="password">Пароль</label>
+          <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={128} />
+          {feedback && <p className="staff-notice" role="alert">{feedback}</p>}
+          <button className="staff-button staff-primary" type="submit" disabled={busy}>
+            {busy ? "Входим…" : "Войти"}
+          </button>
+        </form>
+      </section>
+    </main>
   );
 }
 
@@ -47,25 +55,23 @@ function Inbox({ onExpired }) {
   usePolling(refresh, 2200);
 
   return (
-    <>
-      <div className="staff-intro"><div>
+    <main className="staff-main">
+      <header className="staff-page-head">
         <h1>Уведомления координатора</h1>
         {snapshot && <p>{snapshot.channel === "demo" ? "Тестовый почтовый ящик" : "Доставка на почту координатора"}</p>}
-      </div></div>
-      {feedback && <p className="staff-feedback" role="status">{feedback}</p>}
-      {snapshot && <div className="inbox-list">
-        {!snapshot.events.length && <p className="empty-state">Уведомлений пока нет.</p>}
+      </header>
+      {feedback && <p className="staff-notice" role="status">{feedback}</p>}
+      {!snapshot && !feedback && <p className="staff-empty" role="status">Загружаем уведомления…</p>}
+      {snapshot && <div className="staff-alerts">
+        {!snapshot.events.length && <p className="staff-empty">Уведомлений пока нет</p>}
         {snapshot.events.map((event) => (
-          <article className="inbox-row" key={event.id}>
-            <div>
-              <a href={`/volunteer?ticket=${event.ticket_id}`}>{event.title} #{event.ticket_id}</a>
-              <p>Создано в {timeLabel(event.created_at)}</p>
-            </div>
-            <span className="badge">{deliveryStatus(event)}</span>
-          </article>
+          <a className="staff-alert-row" key={event.id} href={`/volunteer?ticket=${event.ticket_id}`}>
+            <span><strong>{event.title}</strong><small>Обращение № {event.ticket_id}, {new Date(event.created_at * 1000).toLocaleDateString("ru-RU")}, {timeLabel(event.created_at)}</small></span>
+            <span className="staff-row-status">{deliveryStatus(event)}</span><Icon name="right" size={16} />
+          </a>
         ))}
       </div>}
-    </>
+    </main>
   );
 }
 
@@ -114,16 +120,26 @@ export default function Staff({ inbox }) {
     });
   }
 
-  return (
-    <>
-      <Header staff user={user} onLogout={logout} />
-      <main className="staff-layout">
-        {user === null && <Login inbox={inbox} busy={busy} onLogin={login} />}
-        {feedback && <p className="staff-feedback" role="status">{feedback}</p>}
-        {user && !inbox && <Queue user={user} onExpired={onExpired} />}
-        {user && inbox && (user.role === "coordinator" ? <Inbox onExpired={onExpired} /> :
-          <p className="staff-feedback" role="status">Для входа в этот раздел нужна учётная запись координатора.</p>)}
-      </main>
-    </>
-  );
+  if (!user) {
+    const back = <a className="staff-back" href="/"><Icon name="left" size={16} />К чату</a>;
+    return <Layout variant="utility" rail={back} mobileBack={{ href: "/", label: "К чату" }}>
+      {user === undefined ? <main className="staff-main"><p className="staff-empty" role="status">Проверяем вход…</p></main> :
+        <Login inbox={inbox} busy={busy} onLogin={login} feedback={feedback} />}
+    </Layout>;
+  }
+  const role = user.role === "coordinator" ? "Координатор" : "Волонтёр";
+  const profile = <div className="staff-profile">
+    <span className="staff-profile-icon"><Icon name="person" size={20} /></span>
+    <span><strong>{role}</strong><small>На смене</small></span>
+  </div>;
+  const layoutProps = { user, onLogout: logout, railFooter: profile, mobileLabel: "На смене" };
+  if (!inbox) return <Queue user={user} onExpired={onExpired} layoutProps={layoutProps} sessionFeedback={feedback} />;
+  return <Layout {...layoutProps} variant="staff" rail={<a className="staff-back" href="/volunteer"><Icon name="left" size={17} />К очереди</a>}>
+    {feedback && <p className="staff-notice" role="status">{feedback}</p>}
+    {user.role === "coordinator" ? <Inbox onExpired={onExpired} /> :
+      <main className="staff-main"><header className="staff-page-head"><h1>Уведомления координатора</h1></header>
+        <p className="staff-empty">Для входа в этот раздел нужна учётная запись координатора.</p>
+        <a className="staff-button" href="/volunteer">К очереди обращений</a>
+      </main>}
+  </Layout>;
 }

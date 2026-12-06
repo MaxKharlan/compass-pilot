@@ -5,7 +5,7 @@ const minimumHeight = 150;
 const maximumHeight = 1000;
 const keyboardStep = 24;
 
-export default function ChatConversation({ messages, greeting, background, children }) {
+export default function ChatConversation({ messages, greeting, suggestions, children }) {
   const viewport = useRef(null);
   const pointer = useRef(null);
   const [height, setHeight] = useState(null);
@@ -48,14 +48,11 @@ export default function ChatConversation({ messages, greeting, background, child
 
   return (
     <>
-      <div className="chat-viewport" ref={viewport} id="chat-viewport"
+      <div className={`chat-viewport${height === null ? "" : " resized"}`} ref={viewport} id="chat-viewport"
         style={height === null ? undefined : { "--chat-height": `${height}px` }}>
-        <div className="background-copy" aria-hidden="true">
-          {background.slice(0, 4).map((line, index) => <span key={index}>{line}</span>)}
-        </div>
         <Messages messages={messages} ownSender="guest" greeting={greeting} className="conversation" />
+        {suggestions}
       </div>
-      {children}
       <div className="chat-resize" role="separator" aria-label="Высота чата"
         aria-orientation="horizontal" aria-controls="chat-viewport"
         aria-valuemin={minimumHeight} aria-valuemax={maximumHeight}
@@ -65,6 +62,7 @@ export default function ChatConversation({ messages, greeting, background, child
         onPointerCancel={stop} onLostPointerCapture={stop} onKeyDown={resizeByKey}>
         <span aria-hidden="true" />
       </div>
+      {children}
     </>
   );
 }

@@ -1,115 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, Compose, duration, messagePayload, Messages, timeLabel, useAction, usePolling } from "./shared.jsx";
+import { Icon, Layout } from "./Chrome.jsx";
+import TicketDetail from "./TicketDetail.jsx";
+import { api, duration, timeLabel, useAction, usePolling } from "./shared.jsx";
 
 const ticketPath = (id) => `/api/staff/tickets/${id}`;
+const ticketPreview = (ticket) => ticket.preview || ticket.topic || (ticket.urgent ? "Запрошена срочная помощь" : "Обращение без сообщения");
 
-function TicketList({ queue, selected, filter, onSelect, onFilter, busy }) {
-  const active = queue.tickets.filter((ticket) => !ticket.closed_at);
-  const visible = queue.tickets.filter((ticket) => Boolean(ticket.closed_at) === (filter === "closed"));
-  const waiting = active.filter((ticket) =>
-    !ticket.first_read_at && queue.now - ticket.created_at >= queue.alert_seconds).length;
-
-  return (
-    <>
-      <dl className="summary" aria-label="Активные обращения">
-        <div><dt>В очереди</dt><dd>{active.filter((ticket) => !ticket.assigned_to).length}</dd></div>
-        <div><dt>Срочные</dt><dd className="critical">{active.filter((ticket) => ticket.urgent).length}</dd></div>
-        <div><dt>Долго ждут</dt><dd>{waiting}</dd></div>
-      </dl>
-      <section className="queue-panel" aria-labelledby="queue-title">
-        <header className="queue-header">
-          <h2 id="queue-title">Обращения</h2>
-          <select aria-label="Показать обращения" value={filter} disabled={busy}
-            onChange={(event) => onFilter(event.target.value)}>
-            <option value="open">Активные</option>
-            <option value="closed">Закрытые</option>
-          </select>
-        </header>
-        <div className="ticket-list">
-          {visible.length === 0 && <p className="empty-state">Здесь пока нет обращений.</p>}
-          {visible.map((ticket) => {
-            const age = queue.now - ticket.created_at;
-            const overdue = !ticket.closed_at && !ticket.first_read_at && age >= queue.alert_seconds;
-            const timing = ticket.closed_at ? `Закрыто в ${timeLabel(ticket.closed_at)}` :
-              ticket.first_read_at ? `Прочитано в ${timeLabel(ticket.first_read_at)}` : duration(age);
-            return (
-              <button key={ticket.id} type="button" className="ticket-item" aria-pressed={selected === ticket.id}
-                disabled={busy} onClick={() => onSelect(ticket.id)}>
-                <span className="ticket-topline"><strong>Обращение #{ticket.id}</strong><time>{timing}</time></span>
-                <span className="ticket-preview">{ticket.preview ?? ticket.topic ?? "Запрошена срочная поддержка"}</span>
-                <span className="ticket-tags">
-                  {ticket.rag_state && <span className="badge">
-                    {ticket.rag_level ? `Оценка RAG · ${ticket.rag_level}/4` :
-                      ticket.rag_state === "pending" ? "RAG оценивает" : "Нужна оценка волонтёра"}
-                  </span>}
-                  {Boolean(ticket.urgent) && <span className="badge critical">Срочно</span>}
-                  {overdue && <span className="badge wait">
-                    {age >= queue.target_seconds ? "Срок прочтения истёк" : "Долго ждёт"}
-                  </span>}
-                  {!ticket.closed_at && ticket.assigned_to && <span className="badge">В работе</span>}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-    </>
-  );
-}
-
-function TicketDetail({ snapshot, user, busy, onAction, instructions }) {
-  const [draft, setDraft] = useState("");
-  const pending = useRef(null);
-  const { ticket, messages } = snapshot;
-  const own = ticket.assigned_to === user.username;
-  const open = !ticket.closed_at;
-  const meta = [
-    ticket.topic, ticket.urgent ? "Срочное" : null,
-    ticket.first_read_at ? `Прочитано в ${timeLabel(ticket.first_read_at)}` : null,
-    ticket.first_reply_at ? `Ответ в ${timeLabel(ticket.first_reply_at)}` : null,
-    ticket.closed_at ? "Закрыто" : null,
-    open && ticket.assigned_to && !own ? `В работе у ${ticket.assigned_to}` : null,
-  ].filter(Boolean);
-
-  function send() {
-    if (busy || !draft.trim()) return;
-    onAction("message", messagePayload(pending, draft.trim()), () => {
-      pending.current = null;
-      setDraft((current) => current === draft ? "" : current);
-    });
-  }
-
-  return (
-    <div>
-      <div className="detail-header">
-        <div><h2>Обращение #{ticket.id}</h2><div className="muted">{meta.join(" · ")}</div></div>
-        <div className="detail-actions">
-          {open && !ticket.assigned_to && <button className="button compact primary" disabled={busy}
-            onClick={() => onAction("take")}>Взять в работу</button>}
-          {open && own && <>
-            {!ticket.first_read_at && <button className="button compact primary" disabled={busy}
-              onClick={() => onAction("read")}>Отметить прочтение</button>}
-            <button className={`button compact ${ticket.urgent ? "subtle" : "danger"}`} disabled={busy}
-              onClick={() => onAction("priority", { urgent: !ticket.urgent })}>
-              {ticket.urgent ? "Обычный приоритет" : "Пометить срочным"}
-            </button>
-            {Boolean(ticket.first_read_at) && <button className="button compact subtle" disabled={busy}
-              onClick={() => onAction("close")}>Завершить</button>}
-          </>}
-        </div>
-      </div>
-      <Messages messages={messages} ownSender="volunteer" className="detail-conversation"
-        greeting={!messages.length && ticket.urgent ? "Пользователь запросил срочную поддержку. Сообщение пока не добавлено." : ""} />
-      <div className="detail-footer">
-        {open && own && <Compose id="reply-text" label="Ответ пользователю" text={draft}
-          setText={setDraft} busy={busy} onSend={send} />}
-        <details>
-          <summary>Инструкция волонтёра</summary>
-          <ol>{instructions.map((line, index) => <li key={index}>{line}</li>)}</ol>
-        </details>
-      </div>
-    </div>
-  );
+function triageLabel(ticket) {
+  if (!ticket?.rag_state) return "";
+  if (ticket.rag_state === "pending") return "RAG оценивает сообщение";
+  if (ticket.rag_level) return `Подсказка RAG по срочности · ${ticket.rag_level}/4`;
+  return "Нужна оценка волонтёра";
 }
 
 function linkedTicket() {
@@ -117,23 +18,125 @@ function linkedTicket() {
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export default function Queue({ user, onExpired }) {
+function QueueFilters({ filter, count, onFilter }) {
+  return <nav className="staff-filters" aria-label="Состояние обращений">
+    {[["open", "Активные", "inbox"], ["closed", "Закрытые", "archive"]].map(([value, label, icon]) => (
+      <button key={value} type="button" aria-pressed={filter === value} onClick={() => onFilter(value)}>
+        <Icon name={icon} size={19} />{label}{value === "open" && count !== undefined && <b>{count}</b>}
+      </button>
+    ))}
+  </nav>;
+}
+
+function QueueSection({ title, urgent, tickets, queue, onSelect, recent }) {
+  if (!tickets.length) return null;
+  return <section className={`staff-queue-section${urgent ? " staff-urgent-section" : ""}`}>
+    <h2>{urgent && <Icon name="flag" size={17} />}{title}</h2>
+    {tickets.map((ticket) => {
+      const age = Math.max(0, queue.now - ticket.created_at);
+      const waiting = !ticket.closed_at && !ticket.first_read_at && age >= queue.alert_seconds;
+      const overdue = !ticket.closed_at && !ticket.first_reply_at && age >= queue.target_seconds;
+      const timing = ticket.closed_at ? `Закрыто в ${timeLabel(ticket.closed_at)}` :
+        ticket.first_read_at ? `Прочитано в ${timeLabel(ticket.first_read_at)}` : `Ожидает прочтения ${duration(age)}`;
+      const status = ticket.closed_at ? "Закрыто" : ticket.assigned_to ? "В работе" : "Ожидает";
+      return <button className={`staff-ticket${urgent ? " urgent" : ""}${recent === ticket.id ? " recent" : ""}`}
+        type="button" key={ticket.id} onClick={() => onSelect(ticket.id)}>
+        <span className="staff-ticket-id"><strong>№ {ticket.id}</strong>
+          <time dateTime={new Date(ticket.created_at * 1000).toISOString()} title={timing}>{timeLabel(ticket.created_at)}</time></span>
+        <span className="staff-ticket-content"><span className="staff-ticket-preview">{ticketPreview(ticket)}</span>
+          {ticket.rag_state && <span className="staff-triage">{triageLabel(ticket)}</span>}
+          {(overdue || waiting) && <small>{overdue ? "Нет первого ответа" : "Ожидает прочтения"} · {duration(age)}</small>}
+        </span>
+        <span className={`staff-row-status${ticket.assigned_to && !ticket.closed_at ? " assigned" : ""}`}>{status}</span>
+        <Icon name="right" size={15} />
+      </button>;
+    })}
+  </section>;
+}
+
+function DetailRail({ visible, selected, onSelect, onBack, filter, busy }) {
+  return <div className="staff-detail-nav">
+    <button type="button" className="staff-back" onClick={onBack}><Icon name="left" size={16} />К очереди</button>
+    <h2>{filter === "closed" ? "Закрытые обращения" : "Активные обращения"}</h2>
+    <nav className="staff-mini-list" aria-label="Открыть другое обращение">
+      {visible.map((ticket) => <button type="button" key={ticket.id} disabled={busy} aria-current={ticket.id === selected ? "page" : undefined} onClick={() => onSelect(ticket.id)}>
+        <span className="staff-mini-top"><b>№ {ticket.id}{Boolean(ticket.urgent) && <em>Срочно</em>}</b><time>{timeLabel(ticket.created_at)}</time></span>
+        <span className="staff-mini-preview">{ticketPreview(ticket)}</span>
+      </button>)}
+    </nav>
+  </div>;
+}
+
+function QueueHome({ queue, filter, filters, onSelect, recent, feedback }) {
+  const active = queue?.tickets.filter((ticket) => !ticket.closed_at) || [];
+  const visible = filter === "closed" ? queue?.tickets.filter((ticket) => ticket.closed_at) || [] : active;
+  const waiting = active.filter((ticket) => !ticket.assigned_to).length;
+  const waitingVerb = waiting % 10 === 1 && waiting % 100 !== 11 ? "ждёт" : "ждут";
+  const content = { queue, onSelect, recent };
+  return <main className="staff-main">
+    <header className="staff-page-head">
+      <h1>{filter === "closed" ? "Закрытые обращения" : "Очередь обращений"}</h1>
+      {queue && filter === "open" && <p>{waiting} {waitingVerb} назначения, {active.length - waiting} в работе</p>}
+    </header>
+    <div className="staff-mobile-filters">{filters}</div>
+    {feedback && <p className="staff-notice" role="alert">{feedback}</p>}
+    {!queue && !feedback && <p className="staff-empty" role="status">Загружаем очередь…</p>}
+    {queue && (visible.length === 0 ? <p className="staff-empty">{filter === "closed" ? "Закрытых обращений пока нет" : "Активных обращений пока нет"}</p> :
+      filter === "closed" ? <QueueSection {...content} title="Архив" tickets={visible} /> : <>
+        <QueueSection {...content} title="Срочные" urgent tickets={visible.filter((ticket) => ticket.urgent)} />
+        <QueueSection {...content} title="Обычные" tickets={visible.filter((ticket) => !ticket.urgent)} />
+      </>)}
+  </main>;
+}
+
+export default function Queue({ user, onExpired, layoutProps, sessionFeedback }) {
   const [queue, setQueue] = useState(null);
   const [selected, setSelected] = useState(linkedTicket);
+  const [recent, setRecent] = useState(null);
   const [snapshot, setSnapshot] = useState(null);
   const [filter, setFilter] = useState("open");
+  const [drafts, setDrafts] = useState({});
   const [feedback, setFeedback] = useState("");
   const { busy, guard, run } = useAction();
-  const detail = useRef(null);
-  const scrollToDetail = useRef(false);
-  const snapshotId = snapshot?.ticket.id;
+  const selectedRef = useRef(selected);
+
+  const select = useCallback((id) => {
+    if (id === selectedRef.current) return;
+    selectedRef.current = id;
+    guard.current.version += 1;
+    setSnapshot(null);
+    setSelected(id);
+    if (id) setRecent(id);
+    setFeedback("");
+  }, [guard]);
 
   useEffect(() => {
-    if (snapshotId && scrollToDetail.current) {
-      scrollToDetail.current = false;
-      if (matchMedia("(max-width: 680px)").matches) detail.current?.scrollIntoView({ block: "start" });
-    }
-  }, [snapshotId]);
+    const sync = () => select(linkedTicket());
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [select]);
+
+  function openTicket(id) {
+    if (busy || id === selectedRef.current) return;
+    const url = new URL(location.href);
+    url.searchParams.set("ticket", id);
+    // Adjacent tickets share one history entry so Back always returns to the queue.
+    if (selectedRef.current) history.replaceState(history.state, "", url);
+    else history.pushState({ compassQueue: true }, "", url);
+    select(id);
+  }
+
+  const clearLink = useCallback(() => {
+    const url = new URL(location.href);
+    url.searchParams.delete("ticket");
+    history.replaceState(null, "", url);
+    select(null);
+  }, [select]);
+
+  function backToQueue() {
+    if (history.state?.compassQueue) history.back();
+    else clearLink();
+  }
 
   const refresh = useCallback(async (active) => {
     if (guard.current.busy) return;
@@ -145,8 +148,8 @@ export default function Queue({ user, onExpired }) {
       setQueue(data);
       if (!selected) return;
       if (!data.tickets.some((ticket) => ticket.id === selected)) {
-        setSelected(null);
-        setSnapshot(null);
+        clearLink();
+        setFeedback("Это обращение больше недоступно.");
         return;
       }
       const latest = await api(ticketPath(selected));
@@ -156,21 +159,13 @@ export default function Queue({ user, onExpired }) {
     } catch (error) {
       if (!fresh()) return;
       if (error.status === 401) onExpired();
-      else if (error.status === 404) {
-        setSelected(null);
-        setSnapshot(null);
+      else {
+        if (error.status === 404) clearLink();
+        setFeedback(error.message);
       }
-      setFeedback(error.message);
     }
-  }, [guard, onExpired, selected]);
+  }, [clearLink, guard, onExpired, selected]);
   usePolling(refresh, 2200);
-
-  function changeSelection(id) {
-    if (id === selected) return;
-    guard.current.version += 1;
-    setSnapshot(null);
-    setSelected(id);
-  }
 
   async function onAction(command, payload = {}, after) {
     if (!selected) return;
@@ -178,8 +173,10 @@ export default function Queue({ user, onExpired }) {
       setFeedback("");
       try {
         const updated = await api(`${ticketPath(selected)}/${command}`, payload);
-        setSnapshot(updated);
-        if (command === "close") setFilter("closed");
+        if (selected === selectedRef.current) {
+          setSnapshot(updated);
+          if (command === "close") setFilter("closed");
+        }
         after?.();
         setQueue(await api("/api/staff/queue"));
       } catch (error) {
@@ -189,31 +186,22 @@ export default function Queue({ user, onExpired }) {
     });
   }
 
-  return (
-    <>
-      <div className="staff-intro">
-        <div><h1>Очередь обращений</h1><p>Кабинет волонтёра</p></div>
-        <a className="button subtle" href="/qr">QR для участников</a>
-      </div>
-      {feedback && <p className="staff-feedback" role="status">{feedback}</p>}
-      {queue && (
-        <div className="workspace">
-          <TicketList queue={queue} selected={selected} filter={filter} busy={busy}
-            onFilter={(value) => {
-              setFilter(value);
-              changeSelection(null);
-            }}
-            onSelect={(id) => {
-              scrollToDetail.current = true;
-              changeSelection(id);
-            }} />
-          <section className="detail-panel" aria-label="Выбранное обращение" ref={detail}>
-            {snapshot ? <TicketDetail key={snapshot.ticket.id} snapshot={snapshot} user={user}
-              busy={busy} onAction={onAction} instructions={queue.instructions} /> :
-              <div className="detail-empty">{selected ? "Загрузка обращения…" : "Выберите обращение, чтобы открыть переписку."}</div>}
-          </section>
-        </div>
-      )}
-    </>
-  );
+  function setDraft(value) {
+    setDrafts((current) => ({
+      ...current, [selected]: typeof value === "function" ? value(current[selected] || "") : value,
+    }));
+  }
+  const filters = <QueueFilters filter={filter} onFilter={setFilter} count={queue?.tickets.filter((t) => !t.closed_at).length} />;
+  const visible = queue?.tickets.filter((t) => Boolean(t.closed_at) === (filter === "closed")) || [];
+  const notice = sessionFeedback || feedback;
+  return <Layout {...layoutProps} variant={selected ? "detail" : "staff"}
+    rail={selected ? <DetailRail visible={visible} selected={selected} onSelect={openTicket} onBack={backToQueue} filter={filter} busy={busy} /> : filters}
+    mobileBack={selected ? { label: "Очередь", onClick: backToQueue } : undefined}>
+    {selected ? snapshot ? <TicketDetail key={selected} snapshot={snapshot} user={user} busy={busy} onAction={onAction}
+      feedback={notice} draft={drafts[selected] || ""} setDraft={setDraft} instructions={queue?.instructions || []}
+      triage={triageLabel(queue?.tickets.find((ticket) => ticket.id === selected))} /> :
+      <main className="staff-main">{notice ? <p className="staff-notice" role="alert">{notice}</p> :
+        <p className="staff-empty" role="status">Загружаем обращение…</p>}</main> :
+      <QueueHome queue={queue} filter={filter} filters={filters} onSelect={openTicket} recent={recent} feedback={notice} />}
+  </Layout>;
 }

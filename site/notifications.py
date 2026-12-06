@@ -7,7 +7,11 @@ import time
 
 from db import connect
 
-EVENTS = {"urgent": "Срочное обращение", "waiting": "Ожидает первого прочтения"}
+EVENTS = {
+    "urgent": "Срочное обращение",
+    "waiting": "Ожидает первого прочтения",
+    "reply_overdue": "Нет первого ответа волонтёра в целевой срок",
+}
 LOGGER = logging.getLogger("compass.notifications")
 
 
@@ -27,6 +31,18 @@ def enqueue_waiting(now):
                WHERE closed_at IS NULL AND first_read_at IS NULL AND created_at <= ?
                ON CONFLICT(ticket_id) WHERE kind = 'waiting' DO NOTHING""",
             (now, now, now - alert_seconds()),
+        )
+        # Check the recorded reply time as well: a late reply can arrive between worker ticks.
+        deadline = target_seconds()
+        connection.execute(
+            """INSERT INTO outbox (ticket_id, kind, created_at, next_attempt_at)
+               SELECT id, 'reply_overdue', created_at + :target, :now FROM tickets
+               WHERE created_at + :target <= :now AND (
+                   first_reply_at > created_at + :target OR
+                   (first_reply_at IS NULL AND (closed_at IS NULL OR closed_at > created_at + :target))
+               )
+               ON CONFLICT(ticket_id) WHERE kind = 'reply_overdue' DO NOTHING""",
+            {"target": deadline, "now": now},
         )
 
 
