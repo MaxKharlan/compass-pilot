@@ -8,7 +8,8 @@ RUN npm run build
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
+RUN python -m pip install --no-cache-dir --only-binary=:all: pip==26.3 \
+    && python -m pip install --no-cache-dir -r requirements.txt \
     && mkdir data && chown 65534:65534 data
 COPY *.py ./
 COPY config/ config/
