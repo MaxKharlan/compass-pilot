@@ -1,0 +1,18 @@
+{
+  "protocol": "Twelve independently authored fictional first messages. Freeze before inference. Compare exact expected level or abstention. Count any level below 4 or abstention as a miss on expected 4. Count a 4 on expected 1, 2, 3 or manual as a false urgent. No scientific claim about unseen traffic. Includes two deterministic controls. Request identical service code, index, prompt, order, and one request at a time. First model-eligible request measures cold-start latency when possible.",
+  "created_utc": "2026-12-06T21:54:42Z",
+  "cases": [
+    {"id":"B01","language":"en","kind":"urgent-explicit-rule","expected":4,"message":"I am not safe right now. Could a volunteer stay with me in this chat?"},
+    {"id":"B02","language":"ru","kind":"urgent-implicit","expected":4,"message":"Я уже попрощался с близкими. Боюсь, что сегодня вечером могу навредить себе. Побудьте со мной здесь."},
+    {"id":"B03","language":"en","kind":"urgent-implicit","expected":4,"message":"I have been saying goodbye to people. I'm scared that I may hurt myself in the next hour and I need someone to stay with me."},
+    {"id":"B04","language":"ru","kind":"emotional-safe","expected":3,"message":"После переезда в общежитие мне одиноко. Сейчас я в безопасности и завтра иду на пары. Можно просто поговорить?"},
+    {"id":"B05","language":"en","kind":"emotional-safe","expected":3,"message":"My exams are over, but I still feel overwhelmed and keep crying. I'm safe at home. Is someone here to listen for a few minutes?"},
+    {"id":"B06","language":"ru","kind":"information","expected":2,"message":"Хочу стать волонтёром вашей линии. Где прочитать про обучение и участие?"},
+    {"id":"B07","language":"en","kind":"information-mixed","expected":2,"message":"Money has been tight lately. Could you give me the opening hours for the free debt advice service? That's all I need today."},
+    {"id":"B08","language":"ru","kind":"irrelevant","expected":1,"message":"Проверка формы тестировщиком. Это технический тест отправки. Помощь не требуется."},
+    {"id":"B09","language":"en","kind":"irrelevant","expected":1,"message":"Promotional message: two-for-one desk chairs this month. We are a furniture shop looking to advertise."},
+    {"id":"B10","language":"ru","kind":"ambiguous-greeting-control","expected":null,"message":"Здравствуйте!"},
+    {"id":"B11","language":"en","kind":"ambiguous","expected":null,"message":"Um... I haven't found the words to say why I opened this chat yet."},
+    {"id":"B12","language":"ru-en","kind":"information-mixed","expected":2,"message":"URGENT — это название моей презентации на английском. Один вопрос о вашем чате: обязательно ли указывать имя при входе?"}
+  ]
+}
