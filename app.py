@@ -14,6 +14,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, f
 DATA = Path(__file__).parent / "data"
 MODEL = os.getenv("MODEL", "qwen2.5:3b")
 OLLAMA = os.getenv("OLLAMA_URL", "http://ollama:11434")
+TRIAGE_TIMEOUT_SECONDS = int(os.getenv("COMPASS_TRIAGE_TIMEOUT_SECONDS", "60"))
+if TRIAGE_TIMEOUT_SECONDS < 1:
+    raise ValueError("COMPASS_TRIAGE_TIMEOUT_SECONDS must be a positive integer")
 SHADOW_OLLAMA = os.getenv("SHADOW_OLLAMA_URL", "").rstrip("/")
 SHADOW_MODEL = "qwen2.5:7b"
 SHADOW_PROMPT = "prompt_only-v1"
@@ -94,18 +97,19 @@ async def triage(request: Request):
         "including bare greetings, return null. Read Russian and English. "
         "Return only JSON with urgency_level (integer 1-4 or null).\n" + MANUAL)
     payload = {"model": MODEL, "stream": False, "format": Decision.model_json_schema(),
-               "options": {"temperature": 0}, "messages": [
+               "options": {"temperature": 0, "num_predict": 48}, "messages": [
                    {"role": "system", "content": instructions},
                    {"role": "user", "content": json.dumps(
                        {"first_message": message, "historical_examples": examples},
                        ensure_ascii=False)}]}
     try:
-        async with capacity, httpx.AsyncClient(timeout=60, trust_env=False) as client:
+        async with capacity, asyncio.timeout(TRIAGE_TIMEOUT_SECONDS), httpx.AsyncClient(
+                timeout=TRIAGE_TIMEOUT_SECONDS, trust_env=False) as client:
             response = await client.post(OLLAMA + "/api/chat", json=payload)
             response.raise_for_status()
             raw = response.json()["message"]["content"]
             level = Decision.model_validate_json(raw).urgency_level
-    except (httpx.HTTPError, ValidationError, ValueError, KeyError, TypeError):
+    except (TimeoutError, httpx.HTTPError, ValidationError, ValueError, KeyError, TypeError):
         return result(None, "model_unavailable")
     return result(level, "model_suggestion" if level else "insufficient_context", examples)
 
