@@ -204,3 +204,51 @@
   .staff-alert-row > .staff-row-status { grid-area: 2/1; }
   .staff-alert-row > svg { grid-area: 1/2/3/3; }
 }
+
+.coordinator .staff-page-head { padding-bottom: 20px; border-bottom: 0; }
+.coordinator-nav {
+  display: flex; flex-wrap: wrap; column-gap: clamp(12px, 2.8vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.coordinator-nav a {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 8px 0;
+  border-bottom: 2px solid transparent; text-decoration: none; color: var(--muted);
+  font-size: 15px; font-weight: 565;
+}
+.coordinator-nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+.coordinator-report, .coordinator-inbox { margin: 30px 0 0; }
+.coordinator-report { max-width: 860px; }
+.coordinator h2 { font-size: clamp(21px, 2vw, 28px); letter-spacing: -.035em; }
+.coordinator-zone, .coordinator-inbox > p { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.coordinator-fields { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 22px 0 26px; }
+.coordinator-fields > label, .coordinator-field { display: grid; align-content: start; gap: 6px; max-width: 100%; font-size: 14px; font-weight: 575; }
+.coordinator-fields :is(input, select) { font-weight: 450; max-width: 100%; }
+.coordinator-fields input[type=number] { width: 7em; }
+.coordinator-results { border-top: 1px solid var(--line); padding-top: 22px; }
+.coordinator-result-head, .coordinator-asof { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.coordinator-result-head h2 { font-size: 18px; }
+.coordinator-count { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.coordinator-count strong { margin-right: 3px; color: var(--ink); font-size: 34px; font-weight: 630; font-variant-numeric: tabular-nums; }
+.coordinator-empty { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.coordinator-metrics { margin-top: 16px; width: 100%; border-collapse: collapse; font-size: 16px; }
+.coordinator-metrics :is(th,td) { text-align: right; padding: 13px 10px; border-bottom: 1px solid var(--line); }
+.coordinator-metrics th:first-child { text-align: left; padding-left: 0; }
+.coordinator-metrics thead th { color: var(--muted); font-size: 14px; font-weight: 570; }
+.coordinator-metrics tbody th { font-weight: 480; }
+.coordinator-metrics td { font-weight: 630; font-variant-numeric: tabular-nums; }
+.coordinator-metrics td small { display: block; color: var(--muted); font-size: 13px; font-weight: 450; }
+.coordinator-asof, .coordinator-method { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.coordinator-method { line-height: 1.5; max-width: 76ch; }
+.coordinator-method summary { width: fit-content; padding-block: 9px; color: var(--accent); }
+.coordinator-method p + p { margin-top: 6px; }
+
+@media (max-width: 520px) {
+  .coordinator-nav { column-gap: 13px; }
+  .coordinator-nav a { font-size: 14px; }
+  .coordinator-report, .coordinator-inbox { margin-top: 22px; }
+  .coordinator-fields { display: grid; margin: 18px 0 20px; }
+  .coordinator-fields input[type=number] { width: 100%; }
+  .coordinator-metrics { font-size: 14px; }
+  .coordinator-metrics thead th { font-size: 13px; }
+  .coordinator-metrics :is(td,th) { padding: 12px 4px; }
+}

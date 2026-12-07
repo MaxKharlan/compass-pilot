@@ -80,6 +80,8 @@ CREATE TABLE IF NOT EXISTS priority_history (
 );
 CREATE INDEX IF NOT EXISTS idx_queue ON tickets(closed_at, urgent, created_at);
 CREATE INDEX IF NOT EXISTS idx_messages_ticket ON messages(ticket_id, id);
+CREATE INDEX IF NOT EXISTS idx_tickets_created ON tickets(created_at);
+CREATE INDEX IF NOT EXISTS idx_priority_urgent_ticket ON priority_history(ticket_id) WHERE urgent = 1;
 """
 
 
@@ -141,6 +143,7 @@ def initialize_outbox(connection):
     else:
         connection.execute(OUTBOX_SCHEMA)
     connection.execute("CREATE INDEX IF NOT EXISTS idx_outbox_pending ON outbox(delivered_at, next_attempt_at)")
+    connection.execute("CREATE INDEX IF NOT EXISTS idx_outbox_urgent_ticket ON outbox(ticket_id) WHERE kind = 'urgent'")
     connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_waiting ON outbox(ticket_id) WHERE kind = 'waiting'")
     connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_reply ON outbox(ticket_id) WHERE kind = 'reply_overdue'")
 

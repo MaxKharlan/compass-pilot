@@ -51,7 +51,7 @@ function BrandMenu({ user, onLogout }) {
       <a href="/#chat">Анонимный чат</a><a href="/#about">О Compass</a><a href="/#topics">О чём поговорить</a>
       <a href="/#team">Команда</a><a href="/#faq">Частые вопросы</a><a href="/qr">QR и ссылка</a>
       <a href="/volunteer">{user ? "Очередь обращений" : "Вход для сотрудников"}</a>
-      {user?.role === "coordinator" && <a href="/coordinator">Уведомления координатора</a>}
+      {user?.role === "coordinator" && <a href="/coordinator">Кабинет координатора</a>}
       {user && onLogout && <button onClick={onLogout} type="button">Выйти</button>}
     </nav>
   </details>;

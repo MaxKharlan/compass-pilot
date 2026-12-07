@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import Queue from "./Queue.jsx";
+import CoordinatorReport from "./CoordinatorReport.jsx";
 import { Icon, Layout } from "./Chrome.jsx";
 import { api, timeLabel, useAction, usePolling } from "./shared.jsx";
 import "./staff.css";
@@ -55,11 +56,9 @@ function Inbox({ onExpired }) {
   usePolling(refresh, 2200);
 
   return (
-    <main className="staff-main">
-      <header className="staff-page-head">
-        <h1>Уведомления координатора</h1>
-        {snapshot && <p>{snapshot.channel === "demo" ? "Тестовый почтовый ящик" : "Доставка на почту координатора"}</p>}
-      </header>
+    <section className="coordinator-inbox">
+      <h2>Уведомления координатора</h2>
+      {snapshot && <p>{snapshot.channel === "demo" ? "Тестовый почтовый ящик" : "Доставка на почту координатора"}</p>}
       {feedback && <p className="staff-notice" role="status">{feedback}</p>}
       {!snapshot && !feedback && <p className="staff-empty" role="status">Загружаем уведомления…</p>}
       {snapshot && <div className="staff-alerts">
@@ -71,8 +70,32 @@ function Inbox({ onExpired }) {
           </a>
         ))}
       </div>}
-    </main>
+    </section>
   );
+}
+
+const sections = { inbox: "Уведомления", shift: "Сводка по смене", quarter: "Квартальный отчёт" };
+function currentSection() {
+  const section = window.location.hash.slice(1);
+  return Object.hasOwn(sections, section) ? section : "inbox";
+}
+
+function Coordinator({ onExpired }) {
+  const [section, setSection] = useState(currentSection);
+  useEffect(() => {
+    const navigate = () => setSection(currentSection());
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  return <main className="staff-main coordinator">
+    <header className="staff-page-head"><h1>Кабинет координатора</h1></header>
+    <nav className="coordinator-nav" aria-label="Разделы кабинета">
+      {Object.entries(sections).map(([id, label]) => <a key={id} href={"#" + id}
+        aria-current={section === id ? "page" : undefined}>{label}</a>)}
+    </nav>
+    {section === "inbox" ? <Inbox onExpired={onExpired}/> :
+      <CoordinatorReport key={section} quarterly={section === "quarter"} onExpired={onExpired}/>}
+  </main>;
 }
 
 export default function Staff({ inbox }) {
@@ -136,7 +159,7 @@ export default function Staff({ inbox }) {
   if (!inbox) return <Queue user={user} onExpired={onExpired} layoutProps={layoutProps} sessionFeedback={feedback} />;
   return <Layout {...layoutProps} variant="staff" rail={<a className="staff-back" href="/volunteer"><Icon name="left" size={17} />К очереди</a>}>
     {feedback && <p className="staff-notice" role="status">{feedback}</p>}
-    {user.role === "coordinator" ? <Inbox onExpired={onExpired} /> :
+    {user.role === "coordinator" ? <Coordinator onExpired={onExpired} /> :
       <main className="staff-main"><header className="staff-page-head"><h1>Уведомления координатора</h1></header>
         <p className="staff-empty">Для входа в этот раздел нужна учётная запись координатора.</p>
         <a className="staff-button" href="/volunteer">К очереди обращений</a>
