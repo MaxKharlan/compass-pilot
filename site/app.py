@@ -488,11 +488,14 @@ def close_ticket(ticket_id: int, request: Request):
         return conversation(connection, visible_ticket(connection, ticket_id, user))
 
 
+def require_coordinator(request):
+    if staff_user(request)["role"] != "coordinator":
+        raise HTTPException(403, "Этот раздел доступен координатору.")
+
+
 @app.get("/api/coordinator/inbox")
 def inbox(request: Request):
-    user = staff_user(request)
-    if user["role"] != "coordinator":
-        raise HTTPException(403, "Этот раздел доступен координатору.")
+    require_coordinator(request)
     with connect() as connection:
         events = connection.execute(
             """SELECT id, ticket_id, kind, created_at, attempts, delivered_at, delivery_channel
@@ -500,3 +503,38 @@ def inbox(request: Request):
         ).fetchall()
     return {"events": [{**dict(event), "title": EVENTS[event["kind"]]} for event in events],
             "channel": "email" if os.getenv("COMPASS_SMTP_HOST") else "demo"}
+
+
+@app.get("/api/coordinator/report")
+def coordinator_report(request: Request, start: int, end: int):
+    require_coordinator(request)
+    if not (0 <= start < end <= 253402300800 and end - start <= 93 * 86400):
+        raise HTTPException(422, "Выберите период от одной секунды до 93 дней.")
+    now = int(time.time())
+    with connect() as connection:
+        counts = connection.execute(
+            """WITH arrivals AS (
+                   SELECT id, created_at, urgent, first_read_at, first_reply_at, closed_at
+                   FROM tickets WHERE created_at >= :start AND created_at < :end AND created_at <= :now
+               ), urgent_arrivals AS (
+                   SELECT first_read_at - created_at AS read_seconds,
+                          first_reply_at - created_at AS reply_seconds,
+                          COALESCE(closed_at, :now) - created_at AS elapsed_seconds
+                   FROM arrivals AS t
+                   WHERE t.urgent = 1 OR EXISTS (
+                       SELECT 1 FROM priority_history WHERE ticket_id = t.id AND urgent = 1
+                   ) OR EXISTS (
+                       SELECT 1 FROM outbox WHERE ticket_id = t.id AND kind = 'urgent'
+                   )
+               )
+               SELECT (SELECT COUNT(*) FROM arrivals) AS total, COUNT(*) AS urgent,
+                      COUNT(*) FILTER (WHERE read_seconds <= 600) AS read_within_10m,
+                      COUNT(*) FILTER (WHERE reply_seconds <= 600) AS reply_within_10m,
+                      COUNT(*) FILTER (WHERE COALESCE(read_seconds, elapsed_seconds) > 3600) AS read_over_1h,
+                      COUNT(*) FILTER (WHERE COALESCE(reply_seconds, elapsed_seconds) > 3600) AS reply_over_1h,
+                      COUNT(*) FILTER (WHERE read_seconds IS NULL) AS unread,
+                      COUNT(*) FILTER (WHERE reply_seconds IS NULL) AS unanswered
+               FROM urgent_arrivals""",
+            {"start": start, "end": end, "now": now},
+        ).fetchone()
+    return {"start": start, "end": end, "as_of": now, **dict(counts)}

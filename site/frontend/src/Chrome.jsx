@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const paths = {
+  clock: <><circle cx="12" cy="12" r="8.3"/><path d="M12 6.8v5.6l3.9 2.4"/></>,
+  report: <><path d="M5 19.3h14.2M6.5 15.6v-3m5.4 3V7.5m5.4 8.1v-5.3"/></>,
+  download: <><path d="M12 3.8v10m-3.8-3.6L12 14l3.8-3.8M4.6 16v3.7h14.8V16"/></>,
+  refresh: <><path d="M19.5 11a7.5 7.5 0 1 0-1.6 5.7M19.5 5.6V11h-5.4"/></>,
   person: <><circle cx="12" cy="8" r="3.3"/><path d="M5 19c.6-3.3 3-5.1 7-5.1s6.4 1.8 7 5.1"/></>,
   lock: <><rect x="5.5" y="10" width="13" height="10" rx="2.4"/><path d="M8.7 10V7.2a3.3 3.3 0 0 1 6.6 0V10m-3.3 4v2"/></>,
   urgent: <><circle cx="12" cy="12" r="9"/><path d="M12 7.6v5.7m0 3h.01"/></>,
@@ -51,7 +55,7 @@ function BrandMenu({ user, onLogout }) {
       <a href="/#chat">Анонимный чат</a><a href="/#about">О Compass</a><a href="/#topics">О чём поговорить</a>
       <a href="/#team">Команда</a><a href="/#faq">Частые вопросы</a><a href="/qr">QR и ссылка</a>
       <a href="/volunteer">{user ? "Очередь обращений" : "Вход для сотрудников"}</a>
-      {user?.role === "coordinator" && <a href="/coordinator">Уведомления координатора</a>}
+      {user?.role === "coordinator" && <a href="/coordinator">Кабинет координатора</a>}
       {user && onLogout && <button onClick={onLogout} type="button">Выйти</button>}
     </nav>
   </details>;
@@ -96,7 +100,12 @@ export function Layout({ variant = "utility", rail, railFooter, mobileLabel, mob
   }
   const control = <ThemeSwitch theme={theme} onChange={choose}/>;
   return <div className={`app-shell shell-${variant}`}>
-    <a className="skip-link" href="#workspace">К содержанию</a>
+    <a className="skip-link" href="#workspace" onClick={event => {
+      event.preventDefault();
+      const workspace = document.getElementById("workspace");
+      workspace.focus({ preventScroll: true });
+      workspace.scrollIntoView({ block: "start" });
+    }}>К содержанию</a>
     <header className="shell-mobile">
       {mobileBack ? <MobileBack link={mobileBack}/> : <BrandMenu user={user} onLogout={onLogout}/>}
       <div className="mobile-tools">{mobileLabel && <span className="mobile-status">

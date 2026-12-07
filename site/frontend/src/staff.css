@@ -204,3 +204,120 @@
   .staff-alert-row > .staff-row-status { grid-area: 2/1; }
   .staff-alert-row > svg { grid-area: 1/2/3/3; }
 }
+
+.coordinator {
+  --report-wash: #e4e5e7;
+  --report-metal: linear-gradient(118deg, #f8f8f9 0%, #e6e7e9 42%, #c8cace 100%);
+  padding-block-start: 42px;
+}
+:root[data-theme="dark"] .coordinator {
+  --report-wash: #323336;
+  --report-metal: linear-gradient(118deg, #3e3f42 0%, #303134 48%, #242527 100%);
+}
+.coordinator:has(.coordinator-report) {
+  background: linear-gradient(172deg, var(--report-wash), var(--paper) 76%) top / 100% 270px no-repeat, var(--paper);
+}
+.coordinator-inbox, .coordinator-report { max-width: 880px; }
+.report-rail-nav { display: grid; gap: 5px; margin: 20px -8px; }
+.report-rail-nav a, .report-switch a {
+  display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 11px;
+  color: var(--rail-muted); text-decoration: none; line-height: 1.25; border-radius: 9px;
+}
+.report-rail-nav a[aria-current] {
+  color: var(--ink); background: var(--surface); font-weight: 580;
+  box-shadow: inset 2.5px 0 var(--accent), 0 1px 3px #15191c13;
+}
+.report-rail-nav svg { color: var(--accent); }
+.report-switch { display: none; }
+.coordinator .staff-page-head { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.coordinator .staff-page-head p { font-size: 15px; margin-top: 9px; }
+.coordinator-fields {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px;
+  padding: 16px 0 22px; border-bottom: 1px solid var(--line);
+}
+.coordinator-fields > label, .coordinator-field {
+  display: grid; align-content: start; gap: 5px; min-width: 0;
+  color: var(--muted); font-size: 13px; font-weight: 560;
+}
+.coordinator-fields :is(input, select) { min-width: 0; width: 100%; font-size: 15px; font-weight: 460; }
+.quarter-fields input { max-width: 7em; }
+.coordinator-results { margin-top: 24px; }
+.report-cohort { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.report-cohort > svg { color: var(--accent); align-self: center; }
+.report-cohort h2 { font-size: 18px; font-weight: 610; letter-spacing: -.025em; }
+.coordinator-count { margin-left: auto; font-size: 14px; color: var(--muted); }
+.coordinator-count b { color: var(--ink); font-weight: 650; }
+.coordinator-empty { margin: 9px 0 0; font-size: 14px; color: var(--muted); }
+.report-timely {
+  margin-top: 12px; padding: 18px 22px 20px; border-radius: 12px;
+  background: var(--report-metal); color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.report-timely h3 {
+  display: flex; align-items: center; gap: 7px; margin: 0 0 15px;
+  color: var(--accent); font-size: 14px; font-weight: 610;
+}
+.report-timely dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 0; }
+.report-outcome { min-width: 0; }
+.report-outcome dt { color: var(--ink); font-size: 15px; }
+.report-outcome dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 11px; margin: 2px 0 0; }
+.report-outcome strong { font-size: clamp(32px, 4vw, 52px); font-weight: 630; line-height: 1.1; letter-spacing: -.05em; }
+.report-outcome dd span { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; }
+.report-meter { flex: 0 0 100%; margin-top: 10px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 15%, transparent); overflow: hidden; }
+.report-meter i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.report-waits { width: 100%; border-collapse: collapse; margin: 15px 0 0; }
+.report-waits :is(td,th) { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.report-waits th:first-child { text-align: left; padding-left: 1px; }
+.report-waits thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.report-waits tbody th { font-weight: 480; }
+.report-waits td { font-weight: 630; font-variant-numeric: tabular-nums; }
+.report-actions, .report-updated { display: flex; flex-wrap: wrap; align-items: center; }
+.report-actions { justify-content: space-between; gap: 0 18px; margin-top: 16px; }
+.report-updated { gap: 3px; color: var(--muted); font-size: 13px; }
+.report-refresh {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 9px; background: none; color: var(--accent);
+}
+.report-refresh:hover { background: var(--soft); }
+.coordinator-method { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.48; max-width: 78ch; }
+.coordinator-method summary { padding-block: 12px; width: fit-content; color: var(--accent); }
+.coordinator-method p + p { margin-top: 5px; }
+
+@media (max-width: 740px) {
+  .coordinator { padding: 15px 18px 20px; }
+  .report-switch {
+    display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 19px;
+    background: var(--soft); border-radius: 11px; max-width: 100%;
+  }
+  .report-switch a {
+    flex: 1 1 auto; justify-content: center; gap: 5px; padding: 4px 9px;
+    font-size: 13px; color: var(--muted); min-height: 38px; border-radius: 8px;
+  }
+  .report-switch a[aria-current] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 4px #14161921; }
+  .coordinator .staff-page-head { padding-bottom: 13px; }
+  .coordinator .staff-page-head h1 { font-size: clamp(28px, 8.1vw, 38px); }
+  .coordinator .staff-page-head p { margin-top: 6px; font-size: 13px; }
+  .coordinator-fields { gap: 7px 10px; padding: 11px 0 13px; }
+  .coordinator-fields :is(input, select) { padding: 7px 8px; min-height: 40px; }
+  .quarter-fields { display: grid; grid-template-columns: 76px minmax(0, 200px); }
+  .shift-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .shift-fields:has(input[type=datetime-local]) { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  .coordinator-results { margin-top: 13px; }
+  .report-cohort { gap: 4px 6px; }
+  .report-cohort h2 { font-size: 16px; }
+  .coordinator-count { font-size: 12px; }
+  .report-timely { margin-top: 8px; padding: 12px 14px 14px; }
+  .report-timely h3 { margin-bottom: 10px; font-size: 13px; }
+  .report-timely dl { gap: 21px; }
+  .report-outcome dt, .report-outcome dd span { font-size: 13px; }
+  .report-outcome dd { gap: 0 8px; margin: 1px 0 0; }
+  .report-waits { margin-top: 6px; font-size: 14px; }
+  .report-waits :is(td,th) { padding: 9px 3px; }
+  .report-actions { margin-top: 12px; }
+  .report-actions .staff-primary { font-size: 13px; }
+  .report-updated { font-size: 12px; }
+  .coordinator-method { margin-top: 0; font-size: 13px; }
+}
+@media (max-width: 370px) {
+  .cohort-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
