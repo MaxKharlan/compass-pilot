@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./shared.jsx";
+import { Icon } from "./Chrome.jsx";
 
 const HOUR = 3600;
 const MOSCOW_OFFSET = 3 * HOUR;
@@ -122,28 +123,43 @@ function ReportResult({ start, end, quarterly, onExpired }) {
     <button className="staff-button" onClick={refresh}>Повторить запрос</button></div>;
   if (!report) return <p className="staff-empty" role="status">Загружаем отчёт…</p>;
   return <section className="coordinator-results" aria-label="Результаты за период">
-    <div className="coordinator-result-head">
-      <div>
-        <h2>Срочные обращения</h2>
-        <p className="coordinator-count"><strong>{report.urgent}</strong> из {report.total} поступивших</p>
-      </div>
-      {quarterly && <button className="staff-button" onClick={() => downloadQuarter(report)}>Скачать CSV</button>}
+    <div className="report-cohort">
+      <Icon name="flag" size={16}/>
+      <h2>Срочные обращения</h2>
+      <p className="coordinator-count"><b>{report.urgent}</b> из {report.total}<span className="cohort-description"> поступивших</span></p>
     </div>
     {!report.urgent && <p className="coordinator-empty">{report.total
       ? "Среди поступивших обращений нет помеченных срочными." : "За этот период обращений не поступало."}</p>}
-    <table className="coordinator-metrics">
-      <caption className="sr-only">Сроки прочтения и первого ответа по срочным обращениям</caption>
-      <thead><tr><th scope="col">Срок</th><th scope="col">Прочтение</th><th scope="col">Первый ответ</th></tr></thead>
-      <tbody>{measures.map((row, i) => <tr key={row.read}>
-        <th scope="row">{row.label}</th>
-        {[row.read, row.reply].map(key => <td key={key}>{report[key]}
-          {i === 0 && report.urgent > 0 && <small>{percent.format(report[key] / report.urgent)}</small>}
-        </td>)}
+    <section className="report-timely" aria-label="Срочные обращения за первые 10 минут">
+      <h3><Icon name="clock" size={15}/>За первые 10 минут</h3>
+      <dl>
+        {[["Прочитали", "read_within_10m"], ["Ответили", "reply_within_10m"]].map(([label, key]) => {
+          const fraction = report.urgent ? report[key] / report.urgent : 0;
+          return <div key={key} className="report-outcome">
+            <dt>{label}</dt>
+            <dd><strong>{report[key]}</strong>{report.urgent > 0 && <span>{percent.format(fraction)}</span>}
+              <div className="report-meter" aria-hidden="true"><i style={{ width: fraction * 100 + "%" }}/></div>
+            </dd>
+          </div>;
+        })}
+      </dl>
+    </section>
+    <table className="report-waits">
+      <caption className="sr-only">Длительное ожидание и обращения без отметки</caption>
+      <thead><tr><th scope="col">Ожидание</th><th scope="col">Прочтение</th><th scope="col">Ответ</th></tr></thead>
+      <tbody>{measures.slice(1).map(row => <tr key={row.read}>
+        <th scope="row">{row.read === "unread" ? "Без отметки" : "Больше часа"}</th>
+        <td>{report[row.read]}</td><td>{report[row.reply]}</td>
       </tr>)}</tbody>
     </table>
-    <div className="coordinator-asof">
-      <span>Данные на {stamp(report.as_of)} МСК</span>
-      <button className="staff-button" onClick={refresh}>Обновить</button>
+    <div className="report-actions">
+      {quarterly && <button className="staff-button staff-primary" onClick={() => downloadQuarter(report)}>
+        <Icon name="download" size={17}/>Скачать CSV</button>}
+      <div className="report-updated">
+        <time dateTime={new Date(report.as_of * 1000).toISOString()}>Данные на {stamp(report.as_of)} МСК</time>
+        <button className="report-refresh" onClick={refresh} aria-label="Обновить" title="Обновить">
+          <Icon name="refresh" size={16}/></button>
+      </div>
     </div>
     <details className="coordinator-method"><summary>Как считаются показатели</summary>
       {method.map(line => <p key={line}>{line}</p>)}
@@ -169,16 +185,18 @@ export default function CoordinatorReport({ quarterly, onExpired }) {
   else if (end - start > 93 * 24 * HOUR) error = "Выберите период не длиннее 93 дней.";
 
   return <section className="coordinator-report">
-    <h2>{quarterly ? "Квартальный отчёт для донора" : "Сводка по смене"}</h2>
-    <p className="coordinator-zone">Московское время (UTC+03:00)</p>
-    <div className="coordinator-fields">
+    <header className="staff-page-head">
+      <h1>{quarterly ? "Квартальный отчёт" : "Сводка по смене"}</h1>
+      <p>{quarterly && "Для донора · "}Московское время (UTC+03:00)</p>
+    </header>
+    <div className={"coordinator-fields " + (quarterly ? "quarter-fields" : "shift-fields")}>
       {quarterly ? <>
         <label>Год<input type="number" value={period.year} min="1971" max="9999"
           onChange={event => set("year", event.target.value)}/></label>
         <div className="coordinator-field"><label htmlFor="report-quarter">Квартал</label>
         <select id="report-quarter" value={period.quarter} onChange={event => set("quarter", event.target.value)}>
-          <option value="1">I · январь — март</option><option value="2">II · апрель — июнь</option>
-          <option value="3">III · июль — сентябрь</option><option value="4">IV · октябрь — декабрь</option>
+          <option value="1">I · янв — мар</option><option value="2">II · апр — июн</option>
+          <option value="3">III · июл — сен</option><option value="4">IV · окт — дек</option>
         </select></div>
       </> : <>
         <div className="coordinator-field"><label htmlFor="report-shift">Смена</label>

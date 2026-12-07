@@ -57,8 +57,10 @@ function Inbox({ onExpired }) {
 
   return (
     <section className="coordinator-inbox">
-      <h2>Уведомления координатора</h2>
-      {snapshot && <p>{snapshot.channel === "demo" ? "Тестовый почтовый ящик" : "Доставка на почту координатора"}</p>}
+      <header className="staff-page-head">
+        <h1>Уведомления</h1>
+        {snapshot && <p>{snapshot.channel === "demo" ? "Тестовый почтовый ящик" : "Доставка на почту координатора"}</p>}
+      </header>
       {feedback && <p className="staff-notice" role="status">{feedback}</p>}
       {!snapshot && !feedback && <p className="staff-empty" role="status">Загружаем уведомления…</p>}
       {snapshot && <div className="staff-alerts">
@@ -74,28 +76,48 @@ function Inbox({ onExpired }) {
   );
 }
 
-const sections = { inbox: "Уведомления", shift: "Сводка по смене", quarter: "Квартальный отчёт" };
+const sections = {
+  inbox: { short: "Входящие", label: "Уведомления", icon: "bell" },
+  shift: { short: "Смена", label: "Сводка по смене", icon: "clock" },
+  quarter: { short: "Квартал", label: "Квартальный отчёт", icon: "report" },
+};
+
 function currentSection() {
   const section = window.location.hash.slice(1);
   return Object.hasOwn(sections, section) ? section : "inbox";
 }
 
-function Coordinator({ onExpired }) {
+function ReportNav({ section, compact }) {
+  return <nav className={compact ? "report-switch" : "report-rail-nav"} aria-label="Разделы кабинета">
+    {Object.entries(sections).map(([id, item]) => <a key={id} href={"#" + id} aria-label={item.label}
+      aria-current={section === id ? "page" : undefined}>
+      <Icon name={item.icon} size={compact ? 15 : 19}/>{compact ? item.short : item.label}
+    </a>)}
+  </nav>;
+}
+
+function Coordinator({ onExpired, layoutProps, feedback }) {
   const [section, setSection] = useState(currentSection);
   useEffect(() => {
-    const navigate = () => setSection(currentSection());
+    function navigate() {
+      setSection(currentSection());
+      window.scrollTo(0, 0);
+    }
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
-  return <main className="staff-main coordinator">
-    <header className="staff-page-head"><h1>Кабинет координатора</h1></header>
-    <nav className="coordinator-nav" aria-label="Разделы кабинета">
-      {Object.entries(sections).map(([id, label]) => <a key={id} href={"#" + id}
-        aria-current={section === id ? "page" : undefined}>{label}</a>)}
-    </nav>
-    {section === "inbox" ? <Inbox onExpired={onExpired}/> :
-      <CoordinatorReport key={section} quarterly={section === "quarter"} onExpired={onExpired}/>}
-  </main>;
+  const rail = <>
+    <a className="staff-back" href="/volunteer"><Icon name="left" size={17}/>К очереди</a>
+    <ReportNav section={section} />
+  </>;
+  return <Layout {...layoutProps} rail={rail} variant="staff">
+    <main className="staff-main coordinator">
+      <ReportNav section={section} compact/>
+      {feedback && <p className="staff-notice" role="status">{feedback}</p>}
+      {section === "inbox" ? <Inbox onExpired={onExpired}/> :
+        <CoordinatorReport key={section} quarterly={section === "quarter"} onExpired={onExpired}/>}
+    </main>
+  </Layout>;
 }
 
 export default function Staff({ inbox }) {
@@ -157,12 +179,11 @@ export default function Staff({ inbox }) {
   </div>;
   const layoutProps = { user, onLogout: logout, railFooter: profile, mobileLabel: "На смене" };
   if (!inbox) return <Queue user={user} onExpired={onExpired} layoutProps={layoutProps} sessionFeedback={feedback} />;
+  if (user.role === "coordinator") return <Coordinator layoutProps={layoutProps} feedback={feedback} onExpired={onExpired}/>;
   return <Layout {...layoutProps} variant="staff" rail={<a className="staff-back" href="/volunteer"><Icon name="left" size={17} />К очереди</a>}>
-    {feedback && <p className="staff-notice" role="status">{feedback}</p>}
-    {user.role === "coordinator" ? <Coordinator onExpired={onExpired} /> :
-      <main className="staff-main"><header className="staff-page-head"><h1>Уведомления координатора</h1></header>
-        <p className="staff-empty">Для входа в этот раздел нужна учётная запись координатора.</p>
-        <a className="staff-button" href="/volunteer">К очереди обращений</a>
-      </main>}
+    <main className="staff-main"><header className="staff-page-head"><h1>Кабинет координатора</h1></header>
+      <p className="staff-empty">Для входа в этот раздел нужна учётная запись координатора.</p>
+      <a className="staff-button" href="/volunteer">К очереди обращений</a>
+    </main>
   </Layout>;
 }
