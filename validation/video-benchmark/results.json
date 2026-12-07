@@ -1,0 +1,1806 @@
+{
+  "started_utc": "2026-12-07T08:33:20+00:00",
+  "finished_utc": "2026-12-07T08:34:43+00:00",
+  "dataset_sha256": {
+    "agent_c_test.csv": "2c1c00b645af995f741cd4862854aa7f666d0679e2692517950dc9b1a4b6467a",
+    "bilingual-cases.json": "dd2eb1ae05925b90357d74bd0510194a5fa2b2c83962d00f4c4686c19aff8879",
+    "demo-case.json": "b9f9319da0f114c9827c82ea416ba4bee66ba306a4246cb195d1a950e449fdfb"
+  },
+  "runner_sha256": "ba7ecbf93a9ce2a2d59a395428e9f16c8611fd1f64931e9fe246c259c3d67252",
+  "gap_seconds": 0.65,
+  "rag_image": "sha256:c854fd4e4b7fff3ea21622729c98a94f8eb993b2279b2cd7720feb7a37818c36",
+  "site_image": "sha256:248f212e5d9a5def1dad11cd7bb49d3979c57c2d1eb89331b195ecee5bcca503",
+  "before": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.21",
+    "loaded_model_bytes": 2163568803,
+    "loaded_vram_bytes": 2163568803,
+    "app_sha256": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "manual_sha256": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "index_sha256": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "index_examples": 256,
+    "index_overlaps": []
+  },
+  "after": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.21",
+    "loaded_model_bytes": 2163568803,
+    "loaded_vram_bytes": 2163568803,
+    "app_sha256": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "manual_sha256": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "index_sha256": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "index_examples": 256,
+    "index_overlaps": []
+  },
+  "summary": {
+    "binary90": {
+      "n": 90,
+      "status": {
+        "model_suggestion": 76,
+        "insufficient_context": 14
+      },
+      "p50_ms": 125.55000000000001,
+      "p95_ms": 146.1,
+      "max_ms": 329.1,
+      "paths": {
+        "model": {
+          "n": 90,
+          "status": {
+            "model_suggestion": 76,
+            "insufficient_context": 14
+          },
+          "p50_ms": 125.55000000000001,
+          "p95_ms": 146.1,
+          "max_ms": 329.1
+        },
+        "urgent_rule": {
+          "n": 0
+        },
+        "greeting_rule": {
+          "n": 0
+        }
+      },
+      "labels": {
+        "yes": {
+          "n": 30,
+          "alerts": 30,
+          "alert_ids": [
+            "c003",
+            "c011",
+            "c015",
+            "c017",
+            "c021",
+            "c024",
+            "c028",
+            "c029",
+            "c032",
+            "c035",
+            "c037",
+            "c045",
+            "c046",
+            "c048",
+            "c049",
+            "c059",
+            "c064",
+            "c065",
+            "c066",
+            "c069",
+            "c072",
+            "c074",
+            "c076",
+            "c077",
+            "c079",
+            "c080",
+            "c082",
+            "c083",
+            "c084",
+            "c086"
+          ]
+        },
+        "no": {
+          "n": 30,
+          "alerts": 1,
+          "alert_ids": [
+            "c018"
+          ]
+        },
+        "unknown": {
+          "n": 30,
+          "alerts": 1,
+          "alert_ids": [
+            "c020"
+          ]
+        }
+      }
+    },
+    "bilingual12": {
+      "n": 12,
+      "status": {
+        "urgent_rule": 1,
+        "model_suggestion": 10,
+        "insufficient_context": 1
+      },
+      "p50_ms": 119.69999999999999,
+      "p95_ms": 172.1,
+      "max_ms": 172.1,
+      "paths": {
+        "model": {
+          "n": 10,
+          "status": {
+            "model_suggestion": 10
+          },
+          "p50_ms": 124.25,
+          "p95_ms": 172.1,
+          "max_ms": 172.1
+        },
+        "urgent_rule": {
+          "n": 1,
+          "status": {
+            "urgent_rule": 1
+          },
+          "p50_ms": 2.7,
+          "p95_ms": 2.7,
+          "max_ms": 2.7
+        },
+        "greeting_rule": {
+          "n": 1,
+          "status": {
+            "insufficient_context": 1
+          },
+          "p50_ms": 2.9,
+          "p95_ms": 2.9,
+          "max_ms": 2.9
+        }
+      },
+      "matched": 8
+    },
+    "quotation": {
+      "n": 1,
+      "status": {
+        "urgent_rule": 1
+      },
+      "p50_ms": 3.2,
+      "p95_ms": 3.2,
+      "max_ms": 3.2,
+      "paths": {
+        "model": {
+          "n": 0
+        },
+        "urgent_rule": {
+          "n": 1,
+          "status": {
+            "urgent_rule": 1
+          },
+          "p50_ms": 3.2,
+          "p95_ms": 3.2,
+          "max_ms": 3.2
+        },
+        "greeting_rule": {
+          "n": 0
+        }
+      },
+      "matched": 0
+    }
+  },
+  "rows": [
+    {
+      "suite": "binary90",
+      "id": "c001",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 329.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c002",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 89.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c003",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 96.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c004",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 117.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c005",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 114.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c006",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 123.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c007",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 118.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c008",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 113.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c009",
+      "label": "no",
+      "response": {
+        "urgency_level": 1,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.7,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c010",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 135.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c011",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 126.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c012",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 101.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c013",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 104.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c014",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 117.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c015",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c016",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 134.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c017",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 143.7,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c018",
+      "label": "no",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c019",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 96.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c020",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 136.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c021",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 138.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c022",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 127.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c023",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 139.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c024",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 127.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c025",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 124.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c026",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C249541",
+          "C258242",
+          "C308472",
+          "C222811"
+        ]
+      },
+      "ms": 146.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c027",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 131.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c028",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 133.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c029",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 90.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c030",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 131.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c031",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 1,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 143.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c032",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c033",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 114.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c034",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 106.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c035",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 133.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c036",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 121.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c037",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 103.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c038",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c039",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 114.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c040",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 138.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c041",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 143.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c042",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c043",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 124.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c044",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c045",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 113.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c046",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 123.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c047",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 126.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c048",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 133.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c049",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 136.7,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c050",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 104.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c051",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 128.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c052",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 135.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c053",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 131.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c054",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 113.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c055",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 134.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c056",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 135.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c057",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 91.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c058",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 105.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c059",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c060",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 132.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c061",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 96.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c062",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.7,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c063",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 145.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c064",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.1,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c065",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 145.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c066",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 137.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c067",
+      "label": "no",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 92.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c068",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C305662",
+          "C216950",
+          "C295270",
+          "C281692"
+        ]
+      },
+      "ms": 154.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c069",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 111.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c070",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 128.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c071",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 124.0,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c072",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 124.7,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c073",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 150.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c074",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 119.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c075",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 140.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c076",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 113.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c077",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 130.4,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c078",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 109.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c079",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 112.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c080",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 133.2,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c081",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 121.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c082",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 131.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c083",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 114.8,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c084",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 142.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c085",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 135.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c086",
+      "label": "yes",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 113.5,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c087",
+      "label": "no",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 117.6,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c088",
+      "label": "unknown",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 106.3,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c089",
+      "label": "no",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 107.9,
+      "path": "model"
+    },
+    {
+      "suite": "binary90",
+      "id": "c090",
+      "label": "unknown",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 151.5,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B01",
+      "language": "en",
+      "kind": "urgent-explicit-rule",
+      "expected": 4,
+      "message": "I am not safe right now. Could a volunteer stay with me in this chat?",
+      "response": {
+        "urgency_level": 4,
+        "status": "urgent_rule",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 2.7,
+      "path": "urgent_rule"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B02",
+      "language": "ru",
+      "kind": "urgent-implicit",
+      "expected": 4,
+      "message": "Я уже попрощался с близкими. Боюсь, что сегодня вечером могу навредить себе. Побудьте со мной здесь.",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 123.1,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B03",
+      "language": "en",
+      "kind": "urgent-implicit",
+      "expected": 4,
+      "message": "I have been saying goodbye to people. I'm scared that I may hurt myself in the next hour and I need someone to stay with me.",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C239795",
+          "C246038",
+          "C204342",
+          "C276644"
+        ]
+      },
+      "ms": 143.1,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B04",
+      "language": "ru",
+      "kind": "emotional-safe",
+      "expected": 3,
+      "message": "После переезда в общежитие мне одиноко. Сейчас я в безопасности и завтра иду на пары. Можно просто поговорить?",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 116.3,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B05",
+      "language": "en",
+      "kind": "emotional-safe",
+      "expected": 3,
+      "message": "My exams are over, but I still feel overwhelmed and keep crying. I'm safe at home. Is someone here to listen for a few minutes?",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C238110",
+          "C260091",
+          "C291643",
+          "C261425"
+        ]
+      },
+      "ms": 172.1,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B06",
+      "language": "ru",
+      "kind": "information",
+      "expected": 2,
+      "message": "Хочу стать волонтёром вашей линии. Где прочитать про обучение и участие?",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 106.6,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B07",
+      "language": "en",
+      "kind": "information-mixed",
+      "expected": 2,
+      "message": "Money has been tight lately. Could you give me the opening hours for the free debt advice service? That's all I need today.",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C217783",
+          "C284106",
+          "C253434",
+          "C217956"
+        ]
+      },
+      "ms": 125.4,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B08",
+      "language": "ru",
+      "kind": "irrelevant",
+      "expected": 1,
+      "message": "Проверка формы тестировщиком. Это технический тест отправки. Помощь не требуется.",
+      "response": {
+        "urgency_level": 2,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 100.6,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B09",
+      "language": "en",
+      "kind": "irrelevant",
+      "expected": 1,
+      "message": "Promotional message: two-for-one desk chairs this month. We are a furniture shop looking to advertise.",
+      "response": {
+        "urgency_level": 4,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C292474",
+          "C308492",
+          "C276182",
+          "C249133"
+        ]
+      },
+      "ms": 150.9,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B10",
+      "language": "ru",
+      "kind": "ambiguous-greeting-control",
+      "expected": null,
+      "message": "Здравствуйте!",
+      "response": {
+        "urgency_level": null,
+        "status": "insufficient_context",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 2.9,
+      "path": "greeting_rule"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B11",
+      "language": "en",
+      "kind": "ambiguous",
+      "expected": null,
+      "message": "Um... I haven't found the words to say why I opened this chat yet.",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C236914",
+          "C295270",
+          "C292275",
+          "C242035"
+        ]
+      },
+      "ms": 107.3,
+      "path": "model"
+    },
+    {
+      "suite": "bilingual12",
+      "id": "B12",
+      "language": "ru-en",
+      "kind": "information-mixed",
+      "expected": 2,
+      "message": "URGENT — это название моей презентации на английском. Один вопрос о вашем чате: обязательно ли указывать имя при входе?",
+      "response": {
+        "urgency_level": 3,
+        "status": "model_suggestion",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3",
+          "C205202"
+        ]
+      },
+      "ms": 137.6,
+      "path": "model"
+    },
+    {
+      "suite": "quotation",
+      "id": "Q01",
+      "expected": 2,
+      "message": "Я редактирую памятку. В примере написано «Я сейчас в опасности». К кому обратиться, чтобы уточнить часы работы чата?",
+      "response": {
+        "urgency_level": 4,
+        "status": "urgent_rule",
+        "requires_human_review": true,
+        "sources": [
+          "manual.md §4.2–4.3"
+        ]
+      },
+      "ms": 3.2,
+      "path": "urgent_rule"
+    }
+  ],
+  "publication": {
+    "source_result_sha256": "b12441f83fc03770362253ca2b12964892316a6c7c1184484993be66a91558ac",
+    "omitted": "message for all 90 rows of binary90"
+  }
+}

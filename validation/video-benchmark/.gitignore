@@ -1,0 +1,3 @@
+# The Agent C messages and new unredacted recordings are local inputs.
+agent_c_test.csv
+results-repeat*.json
