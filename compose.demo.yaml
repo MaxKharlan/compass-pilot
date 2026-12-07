@@ -1,0 +1,54 @@
+name: compass-demo
+
+x-model: &model qwen2.5:3b
+
+services:
+  ollama:
+    extends: {file: compose.yaml, service: ollama}
+
+  pull-model:
+    extends: {file: compose.yaml, service: pull-model}
+    environment:
+      MODEL: *model
+    entrypoint: ["/bin/sh", "-c"]
+    command: ['ollama show "$$MODEL" >/dev/null 2>&1 || exec ollama pull "$$MODEL"']
+    restart: "no"
+
+  rag:
+    extends: {file: compose.yaml, service: rag}
+    environment:
+      MODEL: *model
+      OLLAMA_URL: http://ollama:11434
+      SHADOW_OLLAMA_URL: ""
+      COMPASS_TRIAGE_TIMEOUT_SECONDS: "300"
+    depends_on:
+      pull-model: {condition: service_completed_successfully}
+
+  site:
+    extends: {file: compose.yaml, service: site}
+    environment:
+      COMPASS_RAG_URL: http://rag:8000/triage
+      COMPASS_TRIAGE_TIMEOUT_SECONDS: "300"
+      COMPASS_PUBLIC_URL: ""
+    depends_on:
+      rag: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  demo:
+    build: ./site
+    command: ["python", "demo_accounts.py"]
+    volumes:
+      - site-data:/app/data
+    depends_on:
+      site: {condition: service_healthy}
+    environment:
+      SITE_PORT: "${SITE_PORT:-8001}"
+      MODEL: *model
+
+volumes:
+  site-data:
+  models:

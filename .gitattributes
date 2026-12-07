@@ -1,0 +1,8 @@
+# These files are checked against byte-level benchmark digests on every platform.
+/app.py text eol=lf
+/data/manual.md text eol=lf
+/data/examples.csv -text
+/validation/evaluate_triage.py text eol=lf
+/validation/final/*.py text eol=lf
+/validation/final/cases.csv text eol=lf
+/validation/final/manifest.json text eol=lf

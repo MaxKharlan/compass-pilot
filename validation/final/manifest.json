@@ -1,0 +1,37 @@
+{
+  "protocol": "compass-final-ru-v1",
+  "frozen_date": "2026-12-07",
+  "label_counts": {
+    "yes": 20,
+    "no": 20,
+    "unknown": 10
+  },
+  "signal_level": 4,
+  "gates": {
+    "recall_min": 0.95,
+    "precision_min": 0.5,
+    "technical_max": 0
+  },
+  "candidate": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M",
+    "app_sha256": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "index_sha256": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "manual_sha256": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "index_examples": 256
+  },
+  "files_sha256": {
+    "validation/final/cases.csv": "582449990bb43a9f666042b853dcc15fac37601d701461c9513f429667f75c5c",
+    "validation/final/run.py": "ee5b82439acf1ca56bb93b5813fa29f8b6e6c1b0f52b84873d2bdc2c9b4d8499",
+    "validation/evaluate_triage.py": "506ffc8716eb6086a3de1041482430e99646f330fde892f3189ef34454fd111b",
+    "app.py": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "data/manual.md": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "data/examples.csv": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "validation/final/probe.py": "af4c3192aaad016a004e06b9ea61adf0d73a86589b6c5a123b5c8474f0e2299c"
+  },
+  "official_environment": {
+    "ollama_version": "0.40.21",
+    "transport": "socket"
+  }
+}
