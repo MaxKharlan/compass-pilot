@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Открыть тестовый чат Compass
+    url: https://compass-test-158-255-1-228.sslip.io/
+    about: Отправьте вымышленное сообщение и проверьте, как работает чат.
