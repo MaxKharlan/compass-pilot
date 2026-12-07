@@ -1,0 +1,19 @@
+{
+  "finished_utc": "2026-12-07T18:58:35+00:00",
+  "after": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.21",
+    "transport": "socket",
+    "loaded_model_bytes": 2163568803,
+    "loaded_vram_bytes": 2163568803,
+    "app_sha256": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "manual_sha256": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "index_sha256": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "index_examples": 256
+  },
+  "candidate_differences": [],
+  "gpu_residency_observed": true,
+  "stable": true
+}
