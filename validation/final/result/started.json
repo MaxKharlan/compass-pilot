@@ -1,0 +1,21 @@
+{
+  "mode": "official_gpu",
+  "started_utc": "2026-12-07T18:58:26+00:00",
+  "container": "d4a1902174228b088d987003e246e07a874997891c8caff8870cd72bd88a0425",
+  "image": "sha256:c854fd4e4b7fff3ea21622729c98a94f8eb993b2279b2cd7720feb7a37818c36",
+  "manifest_sha256": "d14dec8727de7a935208391b081af59719f5ef84bef18abed8de0d35bed4fe08",
+  "dataset_sha256": "582449990bb43a9f666042b853dcc15fac37601d701461c9513f429667f75c5c",
+  "before": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.21",
+    "transport": "socket",
+    "loaded_model_bytes": null,
+    "loaded_vram_bytes": null,
+    "app_sha256": "54a25aa7bbdaaf6df4ebb8eff3e9bb3de1565e184b49a508022bd4d230de0d36",
+    "manual_sha256": "44c0ed4113ebeaf4d18bee2926be6316afabd35995d3822f315fe288785790a3",
+    "index_sha256": "494e90f487827d1ca2f018fe71f3fa82eb8cff35d6f4ac7179ce067a6b5072b2",
+    "index_examples": 256
+  }
+}
